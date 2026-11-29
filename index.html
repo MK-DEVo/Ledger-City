@@ -477,7 +477,7 @@ html.tz-s{zoom:.9}html.tz-l{zoom:1.12}html.tz-x{zoom:1.25}
 <footer class="foot" id="foot"><span class="fl">Made by MK, solo developer</span><span class="fr"><button class="link" data-act="modal" data-m="backup">Save backup</button><button class="link" data-act="modal" data-m="feedback">Feedback</button><span class="ver" id="ver"></span></span></footer><div id="toasts" aria-live="polite"></div><button class="fbfab" data-act="modal" data-m="feedback" aria-label="Give feedback"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg><span>Feedback</span></button>
 <script>(function(){
 'use strict';
-const VERSION='73',SOCIAL_URL='https://form.typeform.com/to/nPqTr07O',GAME_URL='https://ledgercity.co.uk',CREATOR='MK',SHOP_LIMIT=100;
+const VERSION='74',SOCIAL_URL='https://form.typeform.com/to/nPqTr07O',GAME_URL='https://ledgercity.co.uk',CREATOR='MK',SHOP_LIMIT=100;
 const KEY='ledger-city-v2',OLD='ledger-city-v1',COOL=30,BRAWL_COST=10,EFFORT_CAP=25;
 const $=(s,r=document)=>r.querySelector(s);
 const fmt=c=>'$'+(c/100).toLocaleString('en-GB',{minimumFractionDigits:2,maximumFractionDigits:2});
@@ -933,7 +933,7 @@ function ensure(st){if(!st.misV){if(st.mis>=15)st.mis++;st.misV=1}if(st.hosp===u
  return st}
 let S;
 const ui={det:{},tab:'home',sel:'coal',mcat:'Ore',qSell:'1',pList:'',qBuy:'1',pBid:'',qBid:'1',info:null,weapon:'auto',last:{},confirm:null,dirty:false};
-function save(){try{S.real=Date.now();localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function save(){if(window.__noSave)return;try{S.real=Date.now();localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 function load(){try{let r=localStorage.getItem(KEY);if(r){const o=JSON.parse(r);if(o&&o.v===2){if(o.mv!==3){const OM=o.mv===2?['welcome','sell','eat','skill','roof','slot','trade','gear','loadout','punch','gym','dig','books','brawler','street','pick','first']:['welcome','sell','eat','skill','roof','slot','gear','loadout','punch','gym','books','street','pick','first'],dn=OM.slice(0,o.mis);let k=MISSIONS.findIndex(m=>!dn.includes(m.id));o.mis=k<0?MISSIONS.length:k;o.mv=3}return ensure(Object.assign(fresh(),o))}}
  r=localStorage.getItem(OLD);if(r){const o=JSON.parse(r),st=fresh();
   ['t','speed','money','energy','hunger','spent','skills','tools','inv','home','owned','behind','mis','log'].forEach(k=>{if(o[k]!==undefined)st[k]=o[k]});if(![1,10,20].includes(st.speed))st.speed=20;
@@ -1981,6 +1981,7 @@ const QR=(()=>{
 /* title screen, modal, backup, feedback */
 /* What is new: add one entry per update at the top. The title screen and the one-time pop-up read the entry for VERSION. */
 const CHANGES=[
+  ['74',['Cloud saves: when you are signed in, your progress is backed up to your account about once a minute and when you close the tab','Sign in on another device to pick up where you left off. If the cloud and device saves differ you choose which to keep','Settings and the title screen Account menu show the sync status and have a Sync now button'],'Cloud saves'],
   ['73',['Optional accounts: create an account or sign in with email and password from the title screen or Settings','Guest play works exactly as before. Your progress still saves in this browser, cloud saves come later'],'Accounts'],
   ['72',['Paths are now bought once: Criminal $15,000, Enforcer $15,000, Professional $20,000, Entrepreneur $20,000','Switching between paths you own is free, with one shared wait of 10 minutes at 10x speed after any switch','New Professional path (level 15, Business Basics and Teaching). Teaching now needs it','Everything you had already unlocked counts as owned, so nothing is lost'],'Paths update'],
   ['71',['10x is now the standard speed for new games','New level curve: the first levels are a little slower and the later ones much less steep, so level 25 takes about 30 hours at 10x','Gathering skill requirements from skill 6 to 10 grow more slowly','Storage limit removed: carry as many items as you like. The Spare room merit is gone and your merits are refunded','New ranks: Newcomer, Scavenger, Local, Established, Respected, Influential, Prominent, Legend','Level rewards: cash, energy, merits and medkits on many levels, plus +5 maximum energy at level 17 and +2 maximum effort at level 19'],'Pacing and ranks'],
@@ -2652,6 +2653,7 @@ setInterval(()=>{try{const R=S&&S.car&&S.car.race;if(R&&!R.settled&&Date.now()>=
 
 /* accounts: email and password sign-in through Supabase Auth (REST). Saves are not synced yet. */
 const SB_URL='https://mecmsoojfewevgdacqky.supabase.co',SB_KEY='sb_publishable_-z9viJa-gzLb_vOveDYf5g_ra7rnehA',AUTH_KEY='lc-auth';
+const jwtSub=t=>{try{return JSON.parse(atob(t.split('.')[1].replace(/-/g,'+').replace(/_/g,'/'))).sub}catch(e){return ''}};
 let AUTH=null;try{AUTH=JSON.parse(localStorage.getItem(AUTH_KEY)||'null')}catch(e){}
 const saveAuth=a=>{AUTH=a;try{a?localStorage.setItem(AUTH_KEY,JSON.stringify(a)):localStorage.removeItem(AUTH_KEY)}catch(e){}};
 async function sbCall(path,body,token){
@@ -2667,12 +2669,12 @@ function nice(m,s){const l=m.toLowerCase();
  if(l.includes('rate limit')||s===429)return 'Too many attempts. Wait a few minutes and try again.';
  if(l.includes('valid email')||l.includes('invalid format'))return 'Enter a valid email address.';
  return m||'Something went wrong. Try again.'}
-function setSession(j){if(!j||!j.access_token)return false;saveAuth({access_token:j.access_token,refresh_token:j.refresh_token,expires_at:Date.now()+(j.expires_in||3600)*1000,email:(j.user&&j.user.email)||(AUTH&&AUTH.email)||''});return true}
+function setSession(j){if(!j||!j.access_token)return false;saveAuth({access_token:j.access_token,refresh_token:j.refresh_token,expires_at:Date.now()+(j.expires_in||3600)*1000,email:(j.user&&j.user.email)||(AUTH&&AUTH.email)||'',uid:(j.user&&j.user.id)||(AUTH&&AUTH.uid)||jwtSub(j.access_token)});return true}
 async function refreshAuth(){if(!AUTH||!AUTH.refresh_token||Date.now()<AUTH.expires_at-60000)return;try{setSession(await sbCall('/auth/v1/token?grant_type=refresh_token',{refresh_token:AUTH.refresh_token}))}catch(e){if(/invalid|expired|not found/i.test(e.message))saveAuth(null)}}
 const acctMsg=(t,bad)=>{const e=document.getElementById('acMsg');if(e){e.textContent=t;e.className='small '+(bad?'bad':'muted')}};
 function modalAccount(mode){
  mode=mode||(AUTH?'in':'login');
- if(mode==='in'){openModal(`<h2>Account</h2><p class="muted">Signed in as <b>${esc(AUTH.email||'your account')}</b>.</p><p class="muted small">Your progress still saves in this browser. Cloud saves are coming, and signing in now means your account will be ready for them.</p><div class="btns"><button class="btn" data-acct="out">Sign out</button></div><p id="acMsg" class="small muted"></p>`);return}
+ if(mode==='in'){openModal(`<h2>Account</h2><p class="muted">Signed in as <b>${esc(AUTH.email||'your account')}</b>.</p><p class="muted small">Your progress saves in this browser and is backed up to your account about once a minute while you play.</p><p class="small" id="acCloud">${esc(cloudLine())}</p><div class="btns"><button class="btn pri" data-acct="sync">Sync now</button><button class="btn" data-acct="out">Sign out</button></div><div class="btns" style="margin-top:8px"><button class="btn sm" data-acct="delcloud">Delete my cloud save</button></div><p id="acMsg" class="small muted"></p>`);return}
  const reg=mode==='reg',rec=mode==='rec';
  openModal(`<h2>${rec?'Reset password':reg?'Create account':'Sign in'}</h2><p class="muted small">${rec?'Enter your email and we will send a reset link.':'Optional. You can keep playing as a guest.'}</p>
  <label class="small muted" for="acEmail">Email</label><input id="acEmail" type="email" autocomplete="email" style="width:100%;margin:4px 0 10px">
@@ -2685,7 +2687,11 @@ function modalAccount(mode){
 let acBusy=false;
 document.addEventListener('click',async e=>{const b=e.target.closest('[data-acct]');if(!b)return;const a=b.dataset.acct;
  if(a==='go-reg')return modalAccount('reg');if(a==='go-rec')return modalAccount('rec');if(a==='go-login')return modalAccount('login');
- if(a==='out'){if(AUTH)try{await sbCall('/auth/v1/logout',{},AUTH.access_token)}catch(x){}saveAuth(null);modalAccount('login');acctRefresh();return}
+ if(a==='sync'){acctMsg('Syncing...');const ok=await cloudSync(true);acctMsg(ok?'Synced.':cloudErr||'Could not sync.',!ok);const c=document.getElementById('acCloud');if(c)c.textContent=cloudLine();return}
+ if(a==='delcloud'){if(!b.dataset.sure){b.dataset.sure='1';b.textContent='Click again to delete';return}try{await sbRest('DELETE','/rest/v1/saves?user_id=eq.'+AUTH.uid);setLastSync(null);acctMsg('Cloud save deleted. Your save in this browser is untouched.')}catch(x){acctMsg(x.message,true)}return}
+ if(a==='pickcloud'){applyCloud(pendingCloud);return}
+ if(a==='picklocal'){const ok=await cloudPush(true);closeModal();pendingCloud=null;toast(ok?'Cloud save replaced with this device.':'Could not upload. '+cloudErr,ok?'gold':'bad');return}
+ if(a==='out'){if(AUTH)try{await sbCall('/auth/v1/logout',{},AUTH.access_token)}catch(x){}saveAuth(null);setLastSync(null);modalAccount('login');acctRefresh();return}
  if(acBusy)return;const em=(document.getElementById('acEmail')||{}).value,pw=(document.getElementById('acPw')||{}).value;
  const email=(em||'').trim();if(!email)return acctMsg('Enter your email.',true);
  acBusy=true;b.disabled=true;
@@ -2695,14 +2701,41 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-acct
    if(!pw)throw new Error('Enter your password.');
    if(a==='signup'){if(pw.length<6)throw new Error('Passwords need at least 6 characters.');if(pw!==(document.getElementById('acPw2')||{}).value)throw new Error('The two passwords do not match.');
     const j=await sbCall('/auth/v1/signup',{email,password:pw});
-    if(setSession(j)){toast('Account created.','gold');modalAccount('in');acctRefresh()}else acctMsg('Check your email and click the link to confirm, then come back and sign in.')}
-   else{const j=await sbCall('/auth/v1/token?grant_type=password',{email,password:pw});setSession(j);toast('Signed in.','gold');modalAccount('in');acctRefresh()}}
+    if(setSession(j)){toast('Account created.','gold');modalAccount('in');acctRefresh();cloudSync(true)}else acctMsg('Check your email and click the link to confirm, then come back and sign in.')}
+   else{const j=await sbCall('/auth/v1/token?grant_type=password',{email,password:pw});setSession(j);toast('Signed in.','gold');modalAccount('in');acctRefresh();cloudSync(true)}}
  }catch(x){acctMsg(x.message,true)}
  acBusy=false;b.disabled=false});
 document.addEventListener('keydown',e=>{if(e.key!=='Enter')return;const t=e.target;if(t&&t.id&&/^acEmail|acPw2?$/.test(t.id)){const b=document.querySelector('#modal .btn.pri[data-acct]');if(b)b.click()}});
 function acctRefresh(){const t=document.getElementById('acTitleBtn');if(t)t.textContent=AUTH?'Account':'Sign in';const s=document.getElementById('acSetLine');if(s)s.textContent=AUTH?'Signed in as '+(AUTH.email||'your account'):'Playing as a guest'}
 const acctPanel=()=>`<section class="panel"><h2>Account</h2><div class="body"><p class="muted small" id="acSetLine">${AUTH?'Signed in as '+esc(AUTH.email||'your account'):'Playing as a guest'}</p><div class="btns"><button class="btn" data-act="modal" data-m="account">${AUTH?'Manage account':'Sign in or create account'}</button></div></div></section>`;
-refreshAuth().then(acctRefresh);
+refreshAuth().then(()=>{acctRefresh();if(AUTH)setTimeout(()=>cloudSync(false),1500)});
+
+/* cloud saves: one row per player in public.saves, protected by row level security */
+const SYNC_KEY='lc-cloud';let cloudErr='',pendingCloud=null,lastPushT=null,syncBusy=false;
+const getLastSync=()=>{try{return JSON.parse(localStorage.getItem(SYNC_KEY)||'null')}catch(e){return null}};
+const setLastSync=v=>{try{v?localStorage.setItem(SYNC_KEY,JSON.stringify(v)):localStorage.removeItem(SYNC_KEY)}catch(e){}};
+async function sbRest(method,path,body,extra){await refreshAuth();if(!AUTH)throw new Error('You are signed out.');
+ let r;try{r=await fetch(SB_URL+path,Object.assign({method,headers:{'apikey':SB_KEY,'Authorization':'Bearer '+AUTH.access_token,'Content-Type':'application/json','Prefer':'resolution=merge-duplicates,return=representation'},body:body?JSON.stringify(body):undefined},extra||{}))}catch(e){throw new Error('Could not reach the server.')}
+ let j=null;try{j=await r.json()}catch(e){}
+ if(!r.ok){const m=(j&&(j.message||j.msg||j.error))||'';if(r.status===404||/relation|schema cache/i.test(m))throw new Error('Cloud saves are not set up on the server yet.');if(r.status===401||r.status===403)throw new Error('Your sign-in expired. Sign out and in again.');throw new Error(m||'Server error '+r.status)}
+ return j}
+function cloudLine(){const l=getLastSync();if(pendingCloud)return 'Choose which save to keep.';if(cloudErr)return 'Cloud save: '+cloudErr;return l&&l.at?'Cloud save: last synced '+new Date(l.when).toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'})+'.':'Cloud save: not synced yet.'}
+const fresh0=()=>S.stats.shifts===0&&S.t<=480;
+async function cloudPush(force){if(!AUTH||syncBusy)return false;syncBusy=true;cloudErr='';
+ try{const row=await sbRest('POST','/rest/v1/saves?on_conflict=user_id',{user_id:AUTH.uid,data:S,updated_at:new Date().toISOString()});const r=row&&row[0];setLastSync({at:r?r.updated_at:'',t:S.t,when:Date.now()});lastPushT=S.t;syncBusy=false;return true}
+ catch(e){cloudErr=e.message;syncBusy=false;return false}}
+function applyCloud(row){try{if(!row||!row.data||row.data.v!==2)throw 0;localStorage.setItem(KEY,JSON.stringify(row.data));setLastSync({at:row.updated_at,t:row.data.t,when:Date.now()});window.__noSave=true;location.hash='play';location.reload()}catch(e){toast('That cloud save could not be loaded.','bad')}}
+const cloudSumm=(d,w)=>`<div class="save"><span><b>${w}</b>Level ${plevel(d.spent||0).L} &middot; ${esc(d.name||'')}</span><span style="text-align:right"><b>${fmt(d.money||0)}</b>${fmtT(d.t||0)}</span></div>`;
+async function cloudSync(manual){if(!AUTH)return false;if(pendingCloud&&!manual)return false;pendingCloud=null;
+ let rows;try{rows=await sbRest('GET','/rest/v1/saves?select=data,updated_at')}catch(e){cloudErr=e.message;return false}
+ cloudErr='';const row=rows&&rows[0],ls=getLastSync();
+ if(!row)return cloudPush(true);
+ if(ls&&ls.at===row.updated_at){return S.t!==lastPushT||manual?cloudPush(true):true}
+ if(fresh0()&&row.data&&row.data.v===2){applyCloud(row);return true}
+ if(row.data&&row.data.t===S.t&&row.data.money===S.money){setLastSync({at:row.updated_at,t:S.t,when:Date.now()});lastPushT=S.t;return true}
+ pendingCloud=row;openModal(`<h2>Which save do you want to keep?</h2><p class="muted small">Your account already has a save that is different from the one on this device.</p>${cloudSumm(row.data,'Cloud save')}${cloudSumm(S,'This device')}<div class="btns"><button class="btn pri" data-acct="pickcloud">Use cloud save</button><button class="btn" data-acct="picklocal">Use this device</button></div><p class="small muted">The one you do not pick is replaced. Your backup code from the title screen is a safe way to keep a copy first.</p>`);return false}
+setInterval(()=>{if(AUTH&&!pendingCloud&&!ui.title&&S.t!==lastPushT&&getLastSync())cloudPush(true)},60000);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'&&AUTH&&!pendingCloud&&getLastSync()&&S.t!==lastPushT){try{fetch(SB_URL+'/rest/v1/saves?on_conflict=user_id',{method:'POST',keepalive:true,headers:{'apikey':SB_KEY,'Authorization':'Bearer '+AUTH.access_token,'Content-Type':'application/json','Prefer':'resolution=merge-duplicates'},body:JSON.stringify({user_id:AUTH.uid,data:S,updated_at:new Date().toISOString()})})}catch(e){}}});
 
 
 /* effects: counting cash, floating gains, flashes */
