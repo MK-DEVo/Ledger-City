@@ -477,7 +477,7 @@ html.tz-s{zoom:.9}html.tz-l{zoom:1.12}html.tz-x{zoom:1.25}
 <footer class="foot" id="foot"><span class="fl">Made by MK, solo developer</span><span class="fr"><button class="link" data-act="modal" data-m="backup">Save backup</button><button class="link" data-act="modal" data-m="feedback">Feedback</button><span class="ver" id="ver"></span></span></footer><div id="toasts" aria-live="polite"></div><button class="fbfab" data-act="modal" data-m="feedback" aria-label="Give feedback"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg><span>Feedback</span></button>
 <script>(function(){
 'use strict';
-const VERSION='74',SOCIAL_URL='https://form.typeform.com/to/nPqTr07O',GAME_URL='https://ledgercity.co.uk',CREATOR='MK',SHOP_LIMIT=100;
+const VERSION='77',SOCIAL_URL='https://form.typeform.com/to/nPqTr07O',GAME_URL='https://ledgercity.co.uk',CREATOR='MK',SHOP_LIMIT=100;
 const KEY='ledger-city-v2',OLD='ledger-city-v1',COOL=30,BRAWL_COST=10,EFFORT_CAP=25;
 const $=(s,r=document)=>r.querySelector(s);
 const fmt=c=>'$'+(c/100).toLocaleString('en-GB',{minimumFractionDigits:2,maximumFractionDigits:2});
@@ -699,6 +699,11 @@ const MISSIONS=[
   steps:()=>[['Reach player level 5 to unlock Foraging',plevel(S.spent).L>=5,J]],
   tip:()=>plevel(S.spent).L>=5?'':'About '+shiftsTo(5)+' more shifts at 3 effort each. Level XP counts energy once and effort twice.',
   bar:lvlBar(5),cond:()=>plevel(S.spent).L>=5},
+ {id:'prize',t:'Win the pot',reward:{cash:70000,energy:20},
+  body:`Prize fights are the real brawls. Each fighter puts in half the pool and the winner takes it all. Your opponent matches your level and gym stats, so the Back-alley bout is a fair fight.`,
+  steps:()=>[['Reach level '+PRIZE_LV.p100,plevel(S.spent).L>=PRIZE_LV.p100||S.brawl.pz.w>=1,BR],['Have '+fmt(PRIZES[0].pool/2)+' for the stake and '+BRAWL_COST+' energy',S.money>=PRIZES[0].pool/2&&S.energy>=BRAWL_COST||S.brawl.pz.w>=1,BR],['Win a prize fight in the Brawl tab',S.brawl.pz.w>=1,BR]],
+  tip:()=>S.brawl.pz.w>=1?'':'Equip your best gear and use Dodge to dodge a big hit (it works 4 times in 5) and keep bandages loaded.',
+  bar:()=>[Math.min(1,S.brawl.pz.w),1,'Prize fights won'],cond:()=>S.brawl.pz.w>=1},
  {id:'brawler',t:'Brawler',reward:{cash:60000,energy:30},
   body:()=>`One win is luck. Five is a habit. Each fight costs ${BRAWL_COST} energy and every victory pays $100, and your gym stats make each fight easier: Strength hits harder, Dexterity lands more shots, Defence takes less damage and Speed gives bonus hits.`,
   steps:()=>[['Win 5 brawls against the training dummy',S.brawl.wins>=5,BR]],
@@ -709,11 +714,6 @@ const MISSIONS=[
   steps:()=>[['Own a medkit: buy one at the Pharmacy, or on the Market',(S.inv.smallkit||0)+(S.inv.medkit||0)+(S.inv.morphine||0)>0||S.stats.meds>=1,CT],['Use a medkit from your Inventory (you need to be missing some life, or be in hospital)',S.stats.meds>=1,INV]],
   tip:()=>S.stats.meds>=1?'':'Win the training dummy fights with a spare medkit in your pocket. If you ever lose, a medkit gets you out sooner.',
   bar:()=>[Math.min(1,S.stats.meds),1,'Medkits used'],cond:()=>S.stats.meds>=1},
- {id:'prize',t:'Win the pot',reward:{cash:70000,energy:20},
-  body:`Prize fights are the real brawls. Each fighter puts in half the pool and the winner takes it all. Your opponent matches your level and gym stats, so the Back-alley bout is a fair fight.`,
-  steps:()=>[['Have '+fmt(PRIZES[0].pool/2)+' for the stake and '+BRAWL_COST+' energy',S.money>=PRIZES[0].pool/2&&S.energy>=BRAWL_COST||S.brawl.pz.w>=1,BR],['Win a prize fight in the Brawl tab',S.brawl.pz.w>=1,BR]],
-  tip:()=>S.brawl.pz.w>=1?'':'Equip your best gear and use Dodge to dodge a big hit (it works 4 times in 5) and keep bandages loaded.',
-  bar:()=>[Math.min(1,S.brawl.pz.w),1,'Prize fights won'],cond:()=>S.brawl.pz.w>=1},
  {id:'mkreg',t:'Market regular',reward:{cash:0,energy:150},
   body:`The Market is where Ledger City sets its prices, and traders who watch it earn more than people who only work. Make 30 sales and 10 purchases there. Counting starts when this mission begins, so earlier trades do not count.`,
   steps:()=>{const d=mkDone();return [['Make 30 market sales ('+d[0]+' of 30)',d[0]>=30,MK],['Make 10 market purchases ('+d[1]+' of 10)',d[1]>=10,MK]]},
@@ -894,7 +894,7 @@ const trkCur=k=>{const n=trkN(k);return n<TRKL[k].length?TRKL[k][n]:null};
 const trkSum=()=>Object.keys(TRK).reduce((a,k)=>a+trkN(k),0);
 const trkOpen=k=>k==='main'||(k==='crime'?!!S.paths.unlocked.criminal||trkN('main')>=TRK.main.ids.indexOf('street')+1:k==='car'?plevel(S.spent).L>=10:plevel(S.spent).L>=15);
 const allCur=()=>Object.keys(TRK).filter(trkOpen).map(k=>({k,m:trkCur(k)})).filter(x=>x.m);
-function curM(){const a=allCur();return a.find(x=>x.m.cond())||a[0]||null}
+function curM(){const a=allCur();return (S.pin&&a.find(x=>x.k===S.pin))||a.find(x=>x.m.cond())||a[0]||null}
 
 
 ['sell','skill','gear','gym','brawler','prize','dig','biz','first','c_ce100'].forEach(id=>{const m=MISSIONS.find(x=>x.id===id||x.id==='ce100'&&id==='c_ce100');if(m)m.reward.effort=10});
@@ -975,8 +975,13 @@ function rollDrop(id){const{list,tot}=dropsFor(id);let r=Math.random()*tot;for(c
 function evOf(id){const{list,tot}=dropsFor(id),t=tierOf(S.skills[id].lvl);let h=0,e=0;for(let s=t.min;s<=t.max;s++){h+=1/s}for(let s=t.min;s<=t.max;s++)e+=s/s/h;e=(t.max-t.min+1)/h;return list.reduce((a,d)=>a+d.w/tot*ITEMS[d.item].base,0)*e}
 function addSkill(id){const k=S.skills[id];if(k.lvl>=10)return;k.xp++;if(k.xp>=skillNeed(k.lvl)){k.xp-=skillNeed(k.lvl);k.lvl++}}
 const LVL_REW={2:{c:250},3:{c:250,e:20},5:{c:100,m:1},7:{kit:3},8:{c:500,e:20},9:{c:500,e:50},10:{c:2000},11:{c:500,e:20},12:{c:1000,e:20},13:{c:1000,e:20},15:{c:5000},16:{c:2000,e:20},17:{bE:5},18:{c:5000,e:100},19:{bF:2},20:{c:20000},25:{c:25000}};
-function lvlReward(L){const r=LVL_REW[L];if(!r)return;const p=[];if(r.c){gain(r.c);p.push('$'+r.c.toLocaleString('en-US'))}if(r.e){S.energy=Math.min(cap(),S.energy+r.e);p.push(r.e+' energy')}if(r.m){S.bonM=(S.bonM||0)+r.m;p.push(r.m+' merit')}if(r.kit){S.inv.medkit=(S.inv.medkit||0)+r.kit;p.push(r.kit+' medkits')}if(r.bE){S.bonE=(S.bonE||0)+r.bE;p.push('+'+r.bE+' maximum energy, permanently')}if(r.bF){S.bonF=(S.bonF||0)+r.bF;p.push('+'+r.bF+' maximum effort, permanently')}toast('Level '+L+' reward: '+p.join(', ')+'.','gold');addLog('Level '+L+' reward: '+p.join(', ')+'.')}
-function levelCheck(L0){const L1=plevel(S.spent).L;if(L1>L0){const from=(S.rewTo===undefined?L0:S.rewTo);for(let L=from+1;L<=L1;L++)lvlReward(L);S.rewTo=Math.max(S.rewTo||0,L1);toast('Level '+L1+'. Rank: '+rankOf(L1),'level');fxFlash('level');for(const k in JOBS)if(JOBS[k].lvl>L0&&JOBS[k].lvl<=L1)toast(JOBS[k].n+' is now unlocked.','gold')}}
+function lvlReward(L){const r=LVL_REW[L];if(!r)return '';const p=[];if(r.c){gain(r.c);p.push('$'+r.c.toLocaleString('en-US'))}if(r.e){S.energy=Math.min(cap(),S.energy+r.e);p.push(r.e+' energy')}if(r.m){S.bonM=(S.bonM||0)+r.m;p.push(r.m+' merit')}if(r.kit){S.inv.medkit=(S.inv.medkit||0)+r.kit;p.push(r.kit+' medkits')}if(r.bE){S.bonE=(S.bonE||0)+r.bE;p.push('+'+r.bE+' maximum energy, permanently')}if(r.bF){S.bonF=(S.bonF||0)+r.bF;p.push('+'+r.bF+' maximum effort, permanently')}toast('Level '+L+' reward: '+p.join(', ')+'.','gold');addLog('Level '+L+' reward: '+p.join(', ')+'.');return p.join(', ')}
+const PRIZE_LV={p100:5,p500:10,p1000:15};
+const LVL_UNLOCKS=[[2,'Studio ($7,500)'],[5,'Foraging, the Apartment ($37,500) and the $100 prize fights'],[8,'Townhouse ($80,000)'],[10,'Mining, the Library, the Dealership, Garage and Circuit, and the $500 prize fights'],[11,'House ($150,000)'],[15,'Business teacher, the Professional, Criminal and Enforcer paths, the Manor, and the $1,000 prize fights'],[20,'Estate ($750,000) and the Entrepreneur path'],[25,'The ending: level 25 and $1,000,000 net worth'],[26,'Skyline penthouse ($2,000,000)']];
+function levelModal(L1,got){if(ui.title||ui.end)return;const m=document.getElementById('modal');if(m&&!m.hidden)return;
+ const here=LVL_UNLOCKS.filter(u=>u[0]===L1).map(u=>u[1]),nx=LVL_UNLOCKS.find(u=>u[0]>L1);
+ openModal(`<h2>Level ${L1}</h2><p class="muted">Rank: <b>${rankOf(L1)}</b></p>${got.length?`<div class="sec">Reward</div><div>${got.map(esc).join('<br>')}</div>`:''}${here.length?`<div class="sec">Unlocked now</div><div>${here.map(esc).join('<br>')}</div>`:''}${nx?`<div class="sec">Next unlock, level ${nx[0]}</div><div class="muted">${esc(nx[1])}</div>`:''}<div class="btns" style="margin-top:12px"><button class="btn pri" data-act="closemodal">Continue</button></div>`)}
+function levelCheck(L0){const L1=plevel(S.spent).L;if(L1>L0){const from=(S.rewTo===undefined?L0:S.rewTo),got=[];for(let L=from+1;L<=L1;L++){const t=lvlReward(L);if(t)got.push((L1>L0+1?'Level '+L+': ':'')+t)}S.rewTo=Math.max(S.rewTo||0,L1);toast('Level '+L1+'. Rank: '+rankOf(L1),'level');fxFlash('level');for(const k in JOBS)if(JOBS[k].lvl>L0&&JOBS[k].lvl<=L1)toast(JOBS[k].n+' is now unlocked.','gold');for(const id in PRIZE_LV)if(PRIZE_LV[id]>L0&&PRIZE_LV[id]<=L1){const pz=PRIZES.find(x=>x.id===id);if(pz)toast('Prize fights unlocked: '+pz.n+'.','gold')}try{levelModal(L1,got)}catch(e){}}}
 function work(id,times){
  if(hospBlock())return;
  if(JOBS[id].special)return teach(id,times);
@@ -1321,7 +1326,7 @@ function missionPanel(k){k=k||'main';const T=TRK[k],L=TRKL[k],n=trkN(k);
  const steps=st.map((x,j)=>{const cur=j===i,acts=cur?x.slice(2).map((a,q)=>`<button class="btn ${q?'':'pri'} sm" data-act="tab" data-tab="${a[0]}">${a[1]}</button>`).join(''):'';
   return `<li class="${x[1]?'done':cur?'cur':''}"><i class="ck">${x[1]?'&#10003;':j+1}</i><div><span>${x[0]}</span>${acts?`<div class="btns">${acts}</div>`:''}</div></li>`}).join('');
  const list=L.map((q,j)=>`<li class="${j<n?'done':j===n?'cur':''}"><i class="ck">${j<n?'&#10003;':j+1}</i><span>${j<=n?q.t:'Locked'}</span><em>${j<n?'Claimed':rw(q.reward)}</em></li>`).join('');
- return `<section class="panel mis"><h2><span>${k==='main'?'Mission':T.n+' mission'} ${n+1} of ${L.length}</span><span class="chip">Reward ${rw(m.reward)}</span></h2><div class="body"><h3>${m.t}</h3><p>${mText(m.body)}</p>
+ return `<section class="panel mis"><h2><span>${k==='main'?'Mission':T.n+' mission'} ${n+1} of ${L.length}</span><span class="chip">Reward ${rw(m.reward)}</span></h2><div class="body"><div class="btns"><button class="btn sm ${S.pin===k?'pri':''}" data-act="pintrk" data-t="${k}">${S.pin===k?'Tracking this line':'Track this line'}</button></div><h3>${m.t}</h3><p>${mText(m.body)}</p>
  ${b?`<div class="mbar"><div><b>${b[2]||'Progress'}</b><span>${Math.min(b[0],b[1]).toLocaleString()} / ${b[1].toLocaleString()}</span></div><div class="tr"><i style="width:${pct}%"></i></div></div>`:''}
  <ol class="steps">${steps}</ol>
  ${done?'':tip?`<div class="tip"><b>Tip</b><span>${tip}</span></div>`:''}
@@ -1640,7 +1645,7 @@ const BAND_HEAL=10;
 function rollIntent(prev){const r=Math.random()*100;let k=r<40?'jab':r<75?'hay':'guard';if(k==='guard'&&prev==='guard')k='jab';return k}
 function equipBand(){const n=S.inv.bandage||0;if(!n)return toast('You have no bandages. Buy some at the Pharmacy in the City tab.','bad');takeInv('bandage',n);S.bandKit=(S.bandKit||0)+n;toast('Loaded '+n+' bandage'+(n>1?'s':'')+' into your loadout.')}
 function unequipBand(){const n=S.bandKit||0;if(!n)return;S.bandKit=0;S.inv.bandage=(S.inv.bandage||0)+n;toast('Returned '+n+' bandage'+(n>1?'s':'')+' to your inventory.')}
-function fightNew(pid,nid){const pr=PRIZES.find(x=>x.id===pid)||null,np=pr?(npcOf(nid)||NPCS.find(x=>x.p===pr.tier)):null;if(hospBlock())return;if(jailed())return toast('You are in jail.','bad');if(S.life<1)return toast('You are too hurt to fight. Use a bandage or wait for your life to recover.','bad');
+function fightNew(pid,nid){const pr=PRIZES.find(x=>x.id===pid)||null,np=pr?(npcOf(nid)||NPCS.find(x=>x.p===pr.tier)):null;if(pr&&plevel(S.spent).L<PRIZE_LV[pr.id])return toast('The '+pr.n+' unlocks at level '+PRIZE_LV[pr.id]+'.','bad');if(hospBlock())return;if(jailed())return toast('You are in jail.','bad');if(S.life<1)return toast('You are too hurt to fight. Use a bandage or wait for your life to recover.','bad');
  if(S.energy<BRAWL_COST)return toast('Fighting costs '+BRAWL_COST+' energy. You have '+Math.floor(S.energy)+'.','bad');const L0=plevel(S.spent).L;if(pr&&S.money<pr.pool/2)return toast('The stake for this fight is '+fmt(pr.pool/2)+'. You do not have enough cash.','bad');S.energy-=BRAWL_COST;S.spent+=BRAWL_COST;S.brawl.n=(S.brawl.n||0)+1;if(pr){pay(pr.pool/2);S.brawl.pz.t++}levelCheck(L0);const eh=np?npcHp(np):DUMMY_HP;
  const g=S.loadout.gun;ui.fight={r:1,php:Math.min(S.life,maxLife()),pmax:maxLife(),ehp:eh,emax:eh,prize:pr,npc:np,ds:np?npcAtk(np):1,arm:np?(np.arm||0):0,name:np?np.n:'Training dummy',ammo:g?(FIRE[g]||[5,10])[1]:0,buff:1,intent:rollIntent(),log:[],over:false,res:null,dealt:0,took:0,fx:null}}
 const foe=f=>f.npc?f.npc.n:'The dummy';
@@ -1713,7 +1718,7 @@ const hpBar=(v,m,cls,nm)=>`<div class="row small"><span>${cls==='lf'?'You':(nm||
 function actCard(k,t,sub,dis){return `<button class="act ${dis?'dis':''}" data-act="bact" data-k="${k}"><b>${t}</b><span>${sub}</span></button>`}
 function npcRow(n,p){const gear=[n.g.melee,n.g.gun,n.g.head,n.g.body,n.g.legs].filter(Boolean).map(i=>ITEMS[i].n).join(', '),lab=npcLab(n);
  return `<div class="npc"><div class="npcf">${figure(n.g,{skin:n.skin,shirt:n.shirt})}</div><div class="npci"><div class="row"><b>${n.n}</b><span class="chip ${lab==='Easy'?'ok':lab==='Hard'||lab==='Very hard'?'warn':''}">${lab}</span></div><div class="small muted">${n.bio}</div><div class="small muted">About ${npcHp(n)} health. Haymaker about ${Math.round(34*npcAtk(n))}. Armour ${npcProt(n)}%. Carries: ${gear}.</div><button class="btn pri sm" data-act="fnew" data-p="${p.id}" data-n="${n.id}">Fight ${n.n.split(' ')[0]} for ${fmt(p.pool/2)}</button></div></div>`}
-function prizeCards(){const sc=PRIZES.map(p=>`<div class="prize"><div class="ph"><b>${p.n}</b><span class="chip">${NPCS.filter(n=>n.p===p.tier).length} fighters</span></div><div class="pp">${fmt(p.pool)}<small>prize pool</small></div><div class="small muted">Each fighter puts in ${fmt(p.pool/2)}. Winner takes the pool. Pick who you want to face.</div>${NPCS.filter(n=>n.p===p.tier).map(n=>npcRow(n,p)).join('')}</div>`).join('');
+function prizeCards(){const sc=PRIZES.map(p=>plevel(S.spent).L<PRIZE_LV[p.id]?`<div class="prize" style="opacity:.6"><div class="ph"><b>${p.n}</b><span class="chip warn">Unlocks at level ${PRIZE_LV[p.id]}</span></div><div class="pp">${fmt(p.pool)}<small>prize pool</small></div><div class="small muted">${NPCS.filter(n=>n.p===p.tier).length} fighters wait here once you reach level ${PRIZE_LV[p.id]}.</div></div>`:`<div class="prize"><div class="ph"><b>${p.n}</b><span class="chip">${NPCS.filter(n=>n.p===p.tier).length} fighters</span></div><div class="pp">${fmt(p.pool)}<small>prize pool</small></div><div class="small muted">Each fighter puts in ${fmt(p.pool/2)}. Winner takes the pool. Pick who you want to face.</div>${NPCS.filter(n=>n.p===p.tier).map(n=>npcRow(n,p)).join('')}</div>`).join('');
  const z=S.brawl.pz;return `<section class="panel" style="grid-column:1/-1"><h2><span>Prize fights</span><span class="chip">Record ${z.w} won / ${z.l} lost</span></h2><div class="body"><p class="muted">Nine named fighters across three pools. The better the pool, the better their gear and the harder they hit. Put up half the pool and win to take it all. Lose or run out of rounds and your stake is gone. Every fight also costs ${BRAWL_COST} energy.</p><div class="prizes">${sc}</div></div></section>`}
 const cs0=()=>({power:0});
 function tabBrawl(){const f=ui.fight,cs=combatStats(),g=S.loadout.gun,m=S.loadout.melee,l=S.brawl.last;
@@ -1910,7 +1915,7 @@ const GUIDE=[
  ['train','Gym, brawl and loadout',()=>[
   ['What are battle stats?','Strength, Defence, Speed and Dexterity. Train them in the Gym with energy. Better gyms train faster, and the Sports Science course adds up to 15%.'],
   ['How does the brawl work?','Each fight costs '+BRAWL_COST+' energy. You fight the training dummy for up to ten rounds. It shows what it will do next: jab, haymaker or guard. Shoot to deal ranged damage, Rush to land three melee swings, Dodge to skip your attack and avoid the next hit (it works 4 times in 5), or Bandage to heal 10 life using a bandage from your loadout. Prize fights pit you against nine named fighters in three pools.'],
-  ['What are prize fights?','Three matches with a pool of $100, $500 and $1,000. Each fighter puts in half. Your opponent scales with your level and gym stats, so it stays a fair fight, and bigger pools are tougher. Win and you take the whole pool. Lose and your stake is gone.'],
+  ['What are prize fights?','Three matches with a pool of $100, $500 and $1,000. They unlock at levels 5, 10 and 15. Each fighter puts in half. Your opponent scales with your level and gym stats, so it stays a fair fight, and bigger pools are tougher. Win and you take the whole pool. Lose and your stake is gone.'],
   ['What happens if I lose?','Your life drops to 25% of its maximum. Losing costs nothing else.'],
   ['What is the loadout?','Equip a gun, a melee weapon and armour in the Loadout tab. Your character figure shows what you wear. Better gear means more damage and less damage taken.'],
   ['Guns run out of bullets?','Reloading costs $20 and uses a turn.']]],
@@ -1981,6 +1986,9 @@ const QR=(()=>{
 /* title screen, modal, backup, feedback */
 /* What is new: add one entry per update at the top. The title screen and the one-time pop-up read the entry for VERSION. */
 const CHANGES=[
+  ['77',['New Leaderboard tab: join to show your name, level, net worth and total earned, and see the top 50 by net worth, level or total earned. Needs an account, and scores are not verified yet','Every mission line has a Track this line button that pins it to the tracker at the top','The Win the pot mission now comes right after A new trade, so it no longer waits for level 5 on its own'],'Leaderboard'],
+  ['76',['Prize fights now unlock by pool: the $100 pool at level 5, the $500 pool at level 10 and the $1,000 pool at level 15','The Win the pot mission now asks you to reach level 5 first'],'Prize pool levels'],
+  ['75',['New level-up screen: shows your reward, what unlocked and what comes next','Prize fight opponents now unlock by level: the tougher fighters in each pool are locked until you reach them, and you are told when one opens','Clearer message when cloud saves fail because of a permission problem'],'Level-up screen'],
   ['74',['Cloud saves: when you are signed in, your progress is backed up to your account about once a minute and when you close the tab','Sign in on another device to pick up where you left off. If the cloud and device saves differ you choose which to keep','Settings and the title screen Account menu show the sync status and have a Sync now button'],'Cloud saves'],
   ['73',['Optional accounts: create an account or sign in with email and password from the title screen or Settings','Guest play works exactly as before. Your progress still saves in this browser, cloud saves come later'],'Accounts'],
   ['72',['Paths are now bought once: Criminal $15,000, Enforcer $15,000, Professional $20,000, Entrepreneur $20,000','Switching between paths you own is free, with one shared wait of 10 minutes at 10x speed after any switch','New Professional path (level 15, Business Basics and Teaching). Teaching now needs it','Everything you had already unlocked counts as owned, so nothing is lost'],'Paths update'],
@@ -2504,11 +2512,11 @@ Object.assign(PI,{car:'<path d="M4 11l2-5h12l2 5h1.5v6H20v2h-3v-2H7v2H4v-2H2.5v-
  badge:'<path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17l-6.1 3.6 1.4-6.8L2.2 9.1l6.9-.8z"/>',
  lock:'<path fill-rule="evenodd" d="M7 10V7a5 5 0 0 1 10 0v3h2v12H5V10zm2 0h6V7a3 3 0 0 0-6 0z"/>',
  path:'<path d="M12 2l5 5h-4v5.6l5.7 5.7L21 16v6h-6l2.3-2.3L12 14.4l-5.3 5.3L9 22H3v-6l2.3 2.3L11 12.6V7H7z"/>'});
-const NAVI={dealership:'bag',garage:'wrench',circuit:'path',missions:'badge',home:'house',guide:'info',profile:'user',settings:'cog',jobs:'brief',education:'edu',workshop:'wrench',city:'hall',market:'market',inventory:'bag',library:'book',charity:'heart',hospital:'cross',gym:'gym',loadout:'shield',brawl:'fist',crime:'skull',bounties:'badge',jail:'lock',housing:'house',rentals:'house',paths:'path',ach:'cup'};
+const NAVI={dealership:'bag',garage:'wrench',circuit:'path',missions:'badge',home:'house',guide:'info',profile:'user',settings:'cog',jobs:'brief',education:'edu',workshop:'wrench',city:'hall',market:'market',inventory:'bag',library:'book',charity:'heart',hospital:'cross',gym:'gym',loadout:'shield',brawl:'fist',crime:'skull',bounties:'badge',jail:'lock',housing:'house',rentals:'house',paths:'path',ach:'cup',leaderboard:'cup'};
 const nic=k=>`<svg class="ni" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor">${PI[NAVI[k]]||''}</svg>`;
 let _navc={};try{_navc=JSON.parse(localStorage.getItem('lc-navc')||'{}')}catch(e){}
 groups=function(){const P=S.paths.unlocked,law=[];if(P.criminal)law.push(['crime','Crime']);if(P.enf)law.push(['bounties','Enforcer']);law.push(['jail','Jail']);
- return [['',[['home','Home'],['missions','Missions'],['profile','Profile']]],['Work',[['jobs','Jobs'],['education','Education'],['workshop','Workshop']]],['Trade',[['city','City'],['market','Market'],['inventory','Inventory']]],['City services',[['library','Library'],['hospital','Hospital'],['charity','Charity']]],['Fight',[['gym','Gym'],['loadout','Loadout'],['brawl','Brawl']]],['Cars',[['dealership','Dealership'],['garage','Garage'],['circuit','Circuit']]],['Crime and law',law],['Living',[['housing','Housing'],['rentals','Rentals'],['paths','Paths'],['ach','Achievements']]]]};
+ return [['',[['home','Home'],['missions','Missions'],['profile','Profile']]],['Work',[['jobs','Jobs'],['education','Education'],['workshop','Workshop']]],['Trade',[['city','City'],['market','Market'],['inventory','Inventory']]],['City services',[['library','Library'],['hospital','Hospital'],['charity','Charity']]],['Fight',[['gym','Gym'],['loadout','Loadout'],['brawl','Brawl']]],['Cars',[['dealership','Dealership'],['garage','Garage'],['circuit','Circuit']]],['Crime and law',law],['Living',[['housing','Housing'],['rentals','Rentals'],['paths','Paths'],['ach','Achievements'],['leaderboard','Leaderboard']]]]};
 function navBadge(k,ms,done){
  if(k==='home'&&trkCur('main')&&trkCur('main').cond())return '<i class="dot" title="Mission ready"></i>';
  if(k==='missions'&&allCur().some(x=>x.k!=='main'&&x.m.cond()))return '<i class="dot" title="Mission ready"></i>';
@@ -2717,7 +2725,7 @@ const setLastSync=v=>{try{v?localStorage.setItem(SYNC_KEY,JSON.stringify(v)):loc
 async function sbRest(method,path,body,extra){await refreshAuth();if(!AUTH)throw new Error('You are signed out.');
  let r;try{r=await fetch(SB_URL+path,Object.assign({method,headers:{'apikey':SB_KEY,'Authorization':'Bearer '+AUTH.access_token,'Content-Type':'application/json','Prefer':'resolution=merge-duplicates,return=representation'},body:body?JSON.stringify(body):undefined},extra||{}))}catch(e){throw new Error('Could not reach the server.')}
  let j=null;try{j=await r.json()}catch(e){}
- if(!r.ok){const m=(j&&(j.message||j.msg||j.error))||'';if(r.status===404||/relation|schema cache/i.test(m))throw new Error('Cloud saves are not set up on the server yet.');if(r.status===401||r.status===403)throw new Error('Your sign-in expired. Sign out and in again.');throw new Error(m||'Server error '+r.status)}
+ if(!r.ok){const m=(j&&(j.message||j.msg||j.error))||'';if(r.status===404||/relation|schema cache/i.test(m))throw new Error('Cloud saves are not set up on the server yet.');if(r.status===401||r.status===403){if(/permission|policy|denied|row-level/i.test(m))throw new Error('Cloud saves are not allowed on the server yet (database permission).');throw new Error('Your sign-in expired. Sign out and in again.')}throw new Error(m||'Server error '+r.status)}
  return j}
 function cloudLine(){const l=getLastSync();if(pendingCloud)return 'Choose which save to keep.';if(cloudErr)return 'Cloud save: '+cloudErr;return l&&l.at?'Cloud save: last synced '+new Date(l.when).toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'})+'.':'Cloud save: not synced yet.'}
 const fresh0=()=>S.stats.shifts===0&&S.t<=480;
@@ -2736,6 +2744,32 @@ async function cloudSync(manual){if(!AUTH)return false;if(pendingCloud&&!manual)
  pendingCloud=row;openModal(`<h2>Which save do you want to keep?</h2><p class="muted small">Your account already has a save that is different from the one on this device.</p>${cloudSumm(row.data,'Cloud save')}${cloudSumm(S,'This device')}<div class="btns"><button class="btn pri" data-acct="pickcloud">Use cloud save</button><button class="btn" data-acct="picklocal">Use this device</button></div><p class="small muted">The one you do not pick is replaced. Your backup code from the title screen is a safe way to keep a copy first.</p>`);return false}
 setInterval(()=>{if(AUTH&&!pendingCloud&&!ui.title&&S.t!==lastPushT&&getLastSync())cloudPush(true)},60000);
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'&&AUTH&&!pendingCloud&&getLastSync()&&S.t!==lastPushT){try{fetch(SB_URL+'/rest/v1/saves?on_conflict=user_id',{method:'POST',keepalive:true,headers:{'apikey':SB_KEY,'Authorization':'Bearer '+AUTH.access_token,'Content-Type':'application/json','Prefer':'resolution=merge-duplicates'},body:JSON.stringify({user_id:AUTH.uid,data:S,updated_at:new Date().toISOString()})})}catch(e){}}});
+
+/* leaderboard: public table public.leaderboard in Supabase. Scores are sent by the browser, so they are unverified. */
+const LB={rows:null,busy:false,err:'',sort:'net_worth',at:0};
+const LB_SORTS=[['net_worth','Net worth'],['level','Level'],['earned','Total earned']];
+async function lbLoad(force){if(LB.busy)return;if(!force&&LB.rows&&Date.now()-LB.at<30000)return;LB.busy=true;LB.err='';
+ try{const r=await fetch(SB_URL+'/rest/v1/leaderboard?select=user_id,name,level,net_worth,earned&order='+LB.sort+'.desc&limit=50',{headers:{'apikey':SB_KEY,'Authorization':'Bearer '+SB_KEY}});
+  const j=await r.json().catch(()=>null);if(!r.ok){LB.err=r.status===404?'The leaderboard is not set up on the server yet.':(j&&j.message)||'Could not load the leaderboard.';LB.rows=null}else{LB.rows=j||[];LB.at=Date.now()}}
+ catch(e){LB.err='Could not reach the server.';LB.rows=null}
+ LB.busy=false;if(ui.tab==='leaderboard'){ui.dirty=true;renderMain()}}
+async function lbPush(){if(!AUTH||!S.lbOn)return false;try{await sbRest('POST','/rest/v1/leaderboard?on_conflict=user_id',{user_id:AUTH.uid,name:String(S.name||'Player').slice(0,24)||'Player',level:plevel(S.spent).L,net_worth:Math.max(0,Math.floor(netWorth()/100)),earned:Math.max(0,Math.floor(S.stats.earned/100)),updated_at:new Date().toISOString()});LB.err='';return true}catch(e){LB.err=e.message;return false}}
+async function lbLeave(){if(!AUTH)return;try{await sbRest('DELETE','/rest/v1/leaderboard?user_id=eq.'+AUTH.uid)}catch(e){LB.err=e.message}}
+function tabLeaderboard(){lbLoad(false);
+ const me=AUTH?AUTH.uid:null,rows=LB.rows||[];
+ const join=!AUTH?`<p class="muted">Sign in from the title screen or Settings to join the leaderboard.</p><div class="btns"><button class="btn pri" data-act="modal" data-m="account">Sign in or create account</button></div>`
+  :S.lbOn?`<p class="muted">You are on the leaderboard as <b>${esc(S.name)}</b>. Your name, level, net worth and total earned are public. Change your name in the Profile tab.</p><div class="btns"><button class="btn" data-lb="leave">Leave the leaderboard</button></div>`
+  :`<p class="muted">Joining makes your character name (<b>${esc(S.name)}</b>), level, net worth and total earned public. Your email is never shown.</p><div class="btns"><button class="btn pri" data-lb="join">Join the leaderboard</button></div>`;
+ const tb=rows.length?rows.map((r,i)=>`<tr class="${r.user_id===me?'me':''}"><td class="num">${i+1}</td><td>${esc(r.name)}${r.user_id===me?' <span class="chip ok">You</span>':''}</td><td>${esc(rankOf(r.level))}</td><td class="num">${r.level}</td><td class="num">${fmt(r.net_worth*100)}</td><td class="num">${fmt(r.earned*100)}</td></tr>`).join(''):`<tr><td colspan="6" class="muted">${LB.busy?'Loading...':LB.err||'Nobody has joined yet. Be the first.'}</td></tr>`;
+ return pageHead('Leaderboard','The top players in Ledger City. Scores are sent by each player\'s browser and are not checked yet, so treat the board as friendly competition.')+
+ `<section class="panel"><h2><span>Your place</span></h2><div class="body">${join}${LB.err&&rows.length?`<p class="small bad">${esc(LB.err)}</p>`:''}</div></section>
+ <section class="panel"><h2><span>Top 50</span><span class="chip">${LB.busy?'Loading':'Updated '+(LB.at?new Date(LB.at).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'}):'never')}</span></h2><div class="body"><div class="btns">${LB_SORTS.map(([k,l])=>`<button class="chip qchip ${LB.sort===k?'on':''}" data-lb="sort" data-k="${k}">${l}</button>`).join('')}<button class="btn sm" data-lb="refresh">Refresh</button></div><div class="tblwrap"><table class="tbl"><thead><tr><th class="num">#</th><th>Player</th><th>Rank</th><th class="num">Level</th><th class="num">Net worth</th><th class="num">Earned</th></tr></thead><tbody>${tb}</tbody></table></div></div></section>`}
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-lb]');if(!b)return;const a=b.dataset.lb;
+ if(a==='sort'){LB.sort=b.dataset.k;LB.rows=null;lbLoad(true);ui.dirty=true;renderMain();return}
+ if(a==='refresh'){lbLoad(true);return}
+ if(a==='join'){S.lbOn=true;save();const ok=await lbPush();toast(ok?'You are on the leaderboard.':'Could not join: '+LB.err,ok?'gold':'bad');if(!ok)S.lbOn=false;save();LB.rows=null;lbLoad(true);ui.dirty=true;renderMain();return}
+ if(a==='leave'){S.lbOn=false;save();await lbLeave();toast('You left the leaderboard.');LB.rows=null;lbLoad(true);ui.dirty=true;renderMain()}});
+setInterval(()=>{if(AUTH&&S.lbOn&&!ui.title)lbPush()},120000);
 
 
 /* effects: counting cash, floating gains, flashes */
@@ -2845,7 +2879,7 @@ function homeCard(h){
 function tabHousing(){return pageHead('Housing','Better homes give more energy and faster regeneration. Each home unlocks at a player level, or after you live one full day in the home before it. Rent and upkeep are charged at midnight game time.')+
  `<div class="grid2">${HOMES.map(homeCard).join('')}</div><section class="panel"><h2>The small print</h2><div class="body"><p class="muted">If you cannot pay rent you move back to the shared room. If you cannot pay upkeep on a home you own, its bonuses pause until you pay. Homes sell for 90% of the price, minus market tax. Homes you own but do not live in can be let out in the Rentals tab.</p></div></section>`}
 
-const TABS={dealership:tabDealership,garage:tabGarage,circuit:tabCircuit,missions:tabMissions,home:()=>{const h=tabHome(),k=h.indexOf('<section');return k<0?h:h.slice(0,k)+dailyPanel()+h.slice(k)},guide:tabGuide,jobs:tabJobs,education:tabEducation,workshop:tabWorkshop,city:tabCity,market:tabMarket,inventory:tabInventory,gym:tabGym,loadout:tabLoadout,brawl:tabBrawl,housing:tabHousing,rentals:tabRentals,paths:tabPaths,crime:tabCrime,jail:tabJail,ach:tabAch,charity:tabCharity,hospital:tabHospital,settings:tabSettings,library:tabLibrary,profile:tabProfile,bounties:tabBounties};
+const TABS={dealership:tabDealership,garage:tabGarage,circuit:tabCircuit,missions:tabMissions,home:()=>{const h=tabHome(),k=h.indexOf('<section');return k<0?h:h.slice(0,k)+dailyPanel()+h.slice(k)},guide:tabGuide,jobs:tabJobs,education:tabEducation,workshop:tabWorkshop,city:tabCity,market:tabMarket,inventory:tabInventory,gym:tabGym,loadout:tabLoadout,brawl:tabBrawl,housing:tabHousing,rentals:tabRentals,paths:tabPaths,crime:tabCrime,jail:tabJail,ach:tabAch,charity:tabCharity,hospital:tabHospital,settings:tabSettings,library:tabLibrary,profile:tabProfile,bounties:tabBounties,leaderboard:tabLeaderboard};
 function renderMain(){const m=$('#main');m.classList.remove('enter');m.innerHTML=TABS[ui.tab]();updateCd();if(ui.gymFx&&ui.tab==='gym')gymAnim();
  if(ui.enter){m.classList.remove('enter');void m.offsetWidth;m.classList.add('enter');ui.enter=false}
  if(ui.popSel){try{const e=m.querySelector(ui.popSel);if(e){e.classList.remove('pop');void e.offsetWidth;e.classList.add('pop')}}catch(x){}ui.popSel=null}}
@@ -2879,6 +2913,7 @@ function act(a,d){
   case 'admgold':if(ui.admin){ui.previewGold=!ui.previewGold;applyBeat();adminPanel()}return;
   case 'focus':if(focusOk(d.id)){S.focus[d.id]=d.item&&FOCUS_ITEMS[d.id].includes(d.item)?d.item:null}break;
   case 'claim':claim(d.t);break;
+  case 'pintrk':S.pin=S.pin===d.t?null:d.t;toast(S.pin?'Now tracking '+TRK[d.t].n+' missions.':'Tracking the next ready mission.');break;
   case 'mtrack':ui.mtrack=d.t;ui.tab=(d.t==='main'&&ui.tab!=='missions')?'home':'missions';ui.place=null;window.scrollTo({top:0});break;
   case 'eat':eat(d.id);break;
   case 'info':ui.info=ui.info===d.id?null:d.id||null;break;
