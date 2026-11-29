@@ -477,7 +477,7 @@ html.tz-s{zoom:.9}html.tz-l{zoom:1.12}html.tz-x{zoom:1.25}
 <footer class="foot" id="foot"><span class="fl">Made by MK, solo developer</span><span class="fr"><button class="link" data-act="modal" data-m="backup">Save backup</button><button class="link" data-act="modal" data-m="feedback">Feedback</button><span class="ver" id="ver"></span></span></footer><div id="toasts" aria-live="polite"></div><button class="fbfab" data-act="modal" data-m="feedback" aria-label="Give feedback"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg><span>Feedback</span></button>
 <script>(function(){
 'use strict';
-const VERSION='71',SOCIAL_URL='https://form.typeform.com/to/nPqTr07O',GAME_URL='https://ledgercity.co.uk',CREATOR='MK',SHOP_LIMIT=100;
+const VERSION='72',SOCIAL_URL='https://form.typeform.com/to/nPqTr07O',GAME_URL='https://ledgercity.co.uk',CREATOR='MK',SHOP_LIMIT=100;
 const KEY='ledger-city-v2',OLD='ledger-city-v1',COOL=30,BRAWL_COST=10,EFFORT_CAP=25;
 const $=(s,r=document)=>r.querySelector(s);
 const fmt=c=>'$'+(c/100).toLocaleString('en-GB',{minimumFractionDigits:2,maximumFractionDigits:2});
@@ -792,8 +792,8 @@ const MISSIONS=[
   tip:()=>'Prize fights count too. Use Dodge and bandages in the Brawl tab.',
   bar:()=>[Math.min(S.brawl.wins,50),50,'Brawls won'],cond:()=>!!S.paths.unlocked.enf},
  {id:'enfp',t:'Switch sides',reward:{cash:200000,energy:30},
-  body:()=>`Open the Paths tab and make Enforcer your active perk. Switching perks costs ${fmt(SWITCH_FEE)}, so save up first. You can come back to Gatherer for free at any time.`,
-  steps:()=>[['Have '+fmt(SWITCH_FEE)+' for the switch fee',S.money>=SWITCH_FEE||S.paths.active==='enf',CT],['Choose Enforcer as your active path',S.paths.active==='enf',PAT]],
+  body:()=>`Open the Paths tab, buy the Enforcer path for ${fmt(PATH_PRICE.enf)} and make it your active path. Once bought you can switch between your paths for free, with a short wait after each switch.`,
+  steps:()=>[['Have '+fmt(PATH_PRICE.enf)+' for the Enforcer path',S.money>=PATH_PRICE.enf||pathOwned('enf'),CT],['Choose Enforcer as your active path',S.paths.active==='enf',PAT]],
   bar:()=>[S.paths.active==='enf'?1:0,1],cond:()=>S.paths.active==='enf'},
  {id:'bnt1',t:'First bounty',reward:{cash:200000,energy:30},
   body:()=>`The Enforcer tab lists wanted criminals. A hunt is a turn-based fight, like Brawl, and costs ${BOUNTY_ENERGY} energy. Start with a mid-level target such as Rico Salt.`,
@@ -909,7 +909,7 @@ function restock(st,first){if(!st.shop)st.shop={};SHOPS.forEach(sh=>{let cur=st.
   const inn=absent.slice(0,k);cur=cur.filter(i=>!out.includes(i)).concat(inn);while(cur.length<sh.show){const o=sh.items.find(i=>!cur.includes(i));if(!o)break;cur.push(o)}}
  const items={};sh.items.filter(i=>cur.includes(i)).forEach(i=>items[i]={n:ri(80,300),off:ri(...(sh.off||[10,40]))});st.shop[sh.id]={items}})}
 function fresh(){const st={v:2,name:'Newcomer',t:480,real:Date.now(),speed:10,money:5000,energy:100,hunger:100,life:100,effort:25,spent:0,
- skills:{farming:{lvl:1,xp:0},foraging:{lvl:1,xp:0},mining:{lvl:1,xp:0},teacher:{lvl:1,xp:0}},tools:{farming:0,foraging:0,mining:0,teacher:0},inv:{},home:'room',owned:{},behind:false,mis:0,foodSlot:null,eCool:0,paths:{unlocked:{gather:true,criminal:false,entre:false,enf:false},active:'gather',used:false},crime:{ce:0,wins:0,fails:0,last:null,by:{}},jail:{until:0,reason:'',mins:0,price:0,inmates:[],seq:1},car:{own:{},races:0,wins:0,cw:{low:0,mid:0,sport:0},vd:0,vc:0,race:null},enf:{tier:{mid:0,high:0,boss:0},cd:{},last:null,wins:0,shifts:0},
+ skills:{farming:{lvl:1,xp:0},foraging:{lvl:1,xp:0},mining:{lvl:1,xp:0},teacher:{lvl:1,xp:0}},tools:{farming:0,foraging:0,mining:0,teacher:0},inv:{},home:'room',owned:{},behind:false,mis:0,foodSlot:null,eCool:0,paths:{unlocked:{gather:true,criminal:false,entre:false,enf:false,prof:false},owned:{gather:true},cd:0,active:'gather',used:false},crime:{ce:0,wins:0,fails:0,last:null,by:{}},jail:{until:0,reason:'',mins:0,price:0,inmates:[],seq:1},car:{own:{},races:0,wins:0,cw:{low:0,mid:0,sport:0},vd:0,vc:0,race:null},enf:{tier:{mid:0,high:0,boss:0},cd:{},last:null,wins:0,shifts:0},
  bs:{str:10,def:10,spd:10,dex:10},gym:0,gyms:[true],loadout:{gun:null,melee:null,head:null,body:null,legs:null},edu:{done:{},cur:null,prog:{}},brawl:{wins:0,losses:0,n:0,last:null,pz:{w:0,l:0,t:0}},daily:{last:'',streak:0},bandKit:0,rent:{},rentTot:0,mb:{},shop:{},shopBuys:{},visits:{},focus:{},beat:null,god:null,cont:[],contNext:0,hosp:null,lib:{bought:0,card:false},intel:0,books:{},bookCd:{},medCd:{},drug:{until:0,tox:0,at:0},misV:2,
  ach:{done:{}},mer:{lv:{}},mv:3,stay:{},profile:{bio:'',motto:'',title:'',skin:2,shirt:0,acc:0,pins:[],id:1000+Math.floor(Math.random()*9000),since:480},
  stats:{shifts:0,gathered:0,sales:0,sold:0,bought:0,meals:0,earned:0,spentCash:0,tax:0,donated:0,contracts:0,meds:0,admits:0,rent:0,trained:0,gear:0,crafted:0,bails:0,taught:0,deals:0,mbuys:0},
@@ -1000,7 +1000,7 @@ function buyTool(id){const j=JOBS[id],nx=j.tools[S.tools[id]+1];if(!nx)return;if
  pay(nx.cost);S.tools[id]++;addLog('Bought '+nx.n+' for '+fmt(nx.cost)+'.');toast(nx.n+' bought. New finds unlocked.')}
 
 const teachOk=()=>JOBS.teacher.reqEdu.every(e=>S.edu.done[e]);
-function teach(id,times){const j=JOBS[id],cost=jobCost(id),L0=plevel(S.spent).L;if(L0<j.lvl)return toast(j.n+' unlocks at player level '+j.lvl+'.','bad');if(!teachOk())return toast('Finish Business Basics and Teaching first.','bad');
+function teach(id,times){const j=JOBS[id],cost=jobCost(id),L0=plevel(S.spent).L;if(L0<j.lvl)return toast(j.n+' unlocks at player level '+j.lvl+'.','bad');if(!teachOk())return toast('Finish Business Basics and Teaching first.','bad');if(S.paths.active!=='prof')return toast('Teaching needs the Professional path. Buy it and switch to it in the Paths tab.','bad');
  let n=0,tot=0;const res={};for(let i=0;i<times;i++){if(S.effort<cost)break;S.effort-=cost;S.spent+=cost*2;let r=Math.random()*100,o=j.outcomes[j.outcomes.length-1];for(const x of j.outcomes){r-=x[2];if(r<=0){o=x;break}}
   gain(o[1]*100);tot+=o[1]*100;res[o[0]]=(res[o[0]]||0)+1;n++;S.stats.shifts++;S.stats.taught++}
  if(!n){toast('Not enough effort. A class costs '+effNum(cost)+'.','bad');return}
@@ -1175,7 +1175,7 @@ function useDrug(id){const x=ITEMS[id],dg=x.drug;if(!dg||!S.inv[id])return;if(ho
 
 
 /* paths, crime, jail, bounties */
-const WS_COMM=0.10,CRIME_EFFORT=4,CRIME_LIFE=100,SWITCH_FEE=250000,BOUNTY_ENERGY=15;
+const WS_COMM=0.10,CRIME_EFFORT=4,CRIME_LIFE=100,SWITCH_FEE=250000,PATH_CD=100,PATH_PRICE={criminal:1500000,enf:1500000,prof:2000000,entre:2000000},BOUNTY_ENERGY=15;
 const PATHS=[
  {id:'gather',n:'Gatherer',blurb:'The starting perk. Farming, foraging and mining are open to you, and what you gather is the most plentiful and easiest to sell on the market.',perks:['Farming, foraging and mining jobs','Switching back to it is always free'],
   need:()=>[['Everyone starts here',true]]},
@@ -1183,16 +1183,21 @@ const PATHS=[
   need:()=>[['Reach level 15 and finish the mission "Word on the street"',S.paths.unlocked.criminal]]},
  {id:'entre',n:'Entrepreneur',blurb:'Build wealth through manufacturing and trade. Study first, then run the market.',perks:['Workshop commission 2% lower (10% down to 8%)','Market listings and buy orders fill about 20% faster','City orders pay 10% more'],
   need:()=>[['Reach level 20',plevel(S.spent).L>=20],['Complete the Business Advanced course',!!S.edu.done.bizadv]]},
+ {id:'prof',n:'Professional',blurb:'Skilled work for pay. Teaching is the first profession, and more are planned.',perks:['Unlocks the Business teacher job','Pays well, but does not make gathering or crime faster'],
+  need:()=>[['Reach level 15',plevel(S.spent).L>=15],['Finish Business Basics and Teaching',teachOk()]]},
  {id:'enf',n:'Enforcer',blurb:'Fight-focused. Hunt wanted criminals for bounties and take patrol shifts.',perks:['Unlocks the Enforcer tab: bounties and patrol shifts','Bail costs 25% less'],
   need:()=>[['Reach level 15',plevel(S.spent).L>=15],['Win 50 brawls',S.brawl.wins>=50]]}];
 const commR=()=>Math.max(0,WS_COMM-(S.paths.active==='entre'?0.02:0));
-function checkPaths(){const L=plevel(S.spent).L,u=S.paths.unlocked;
- if(!u.entre&&L>=20&&S.edu.done.bizadv){u.entre=true;toast('Entrepreneur path unlocked. See the Paths tab.')}
- if(!u.enf&&L>=15&&S.brawl.wins>=50){u.enf=true;toast('Enforcer path unlocked. See the Paths tab.')}}
-function setPath(id){const P=S.paths;if(!P.unlocked[id]||P.active===id)return;
- const fee=(id==='gather'||!P.used)?0:SWITCH_FEE;
- if(fee){if(S.money<fee)return toast('Switching perk costs '+fmt(fee)+'.','bad');pay(fee)}
- if(id!=='gather')P.used=true;P.active=id;const n=PATHS.find(p=>p.id===id).n;addLog('Perk chosen: '+n+'.');toast('Active perk: '+n+(fee?'. Fee '+fmt(fee):''))}
+function ensureOwned(){const P=S.paths;if(P.owned)return;P.owned={gather:true};for(const k in P.unlocked)if(P.unlocked[k])P.owned[k]=true;if(P.cd===undefined)P.cd=0;if(!P.unlocked.prof&&plevel(S.spent).L>=15&&teachOk()){P.unlocked.prof=true;P.owned.prof=true}}
+const pathOwned=id=>{ensureOwned();return !!S.paths.owned[id]};
+function checkPaths(){ensureOwned();const L=plevel(S.spent).L,u=S.paths.unlocked;
+ if(!u.entre&&L>=20&&S.edu.done.bizadv){u.entre=true;toast('Entrepreneur path can now be bought. See the Paths tab.')}
+ if(!u.enf&&L>=15&&S.brawl.wins>=50){u.enf=true;toast('Enforcer path can now be bought. See the Paths tab.')}
+ if(!u.prof&&L>=15&&teachOk()){u.prof=true;toast('Professional path can now be bought. See the Paths tab.')}}
+function buyPath(id){ensureOwned();const P=S.paths,pr=PATH_PRICE[id];if(!pr||!P.unlocked[id]||P.owned[id])return;if(S.money<pr)return toast('That path costs '+fmt(pr)+'.','bad');pay(pr);P.owned[id]=true;const n=PATHS.find(p=>p.id===id).n;addLog('Path bought: '+n+' for '+fmt(pr)+'.');toast('Path bought: '+n+'.','gold');if(P.cd<=S.t)setPath(id)}
+function setPath(id){ensureOwned();const P=S.paths;if(!P.owned[id]||P.active===id)return;
+ if(P.cd>S.t)return toast('You can switch path again in '+mm((P.cd-S.t)/S.speed*60)+'.','bad');
+ P.cd=S.t+PATH_CD;P.used=true;P.active=id;const n=PATHS.find(p=>p.id===id).n;addLog('Path chosen: '+n+'.');toast('Active path: '+n)}
 
 const CRIMES=[
  {id:'pick',eff:3,fee:2000,lvl:0,n:'Pickpocketing',flav:'Work the busy streets and lift whatever you can from careless pockets.',ce:0,gain:1,period:6,phase:.15,fail:[5,15],base:30,
@@ -1349,6 +1354,7 @@ function teacherCard(id){
  const ev=j.outcomes.reduce((a,o)=>a+o[1]*o[2]/100,0)*100;
  const rq=`<ul class="reqs">${reqs.map(r=>`<li class="${r[1]?'ok':''}"><i>${r[1]?'&#10003;':'&#9679;'}</i><span>${r[0]}</span><em>${r[1]?'Done':r[2]}</em></li>`).join('')}</ul>`;
  if(!ok)return `<section class="panel locked"><h2><span>${j.n}</span><span class="chip warn">Locked</span></h2><div class="body"><p class="muted">${j.blurb}</p><div class="sec">Requirements</div>${rq}<div class="btns"><button class="btn sm" data-act="tab" data-tab="education">Open Education</button></div></div></section>`;
+ if(S.paths.active!=='prof')return `<section class="panel locked"><h2><span>${j.n}</span><span class="chip warn">Needs the Professional path</span></h2><div class="body"><p class="muted">${j.blurb}</p><p class="muted">${pathOwned('prof')?'You own the Professional path. Switch to it to teach.':'The Professional path costs '+fmt(PATH_PRICE.prof)+'. Buy it in the Paths tab.'}</p><div class="btns"><button class="btn pri" data-act="tab" data-tab="paths">Open Paths</button></div></div></section>`;
  return `<section class="panel"><h2><span>${j.n}</span><span class="chip">${effNum(cost)} effort per class</span></h2><div class="body"><p class="muted">${j.blurb}</p>
  <div class="btns"><button class="btn pri" data-act="work" data-id="${id}" data-n="1">Teach 1 class</button><button class="btn" data-act="work" data-id="${id}" data-n="5">Teach 5</button><button class="btn wmax" data-lbl="Teach" data-id="${id}" data-act="work" data-n="999">Teach max (${can})</button></div>
  <div class="small muted">${ui.last[id]||'No classes yet.'}</div><div class="sec">Pay depends on the grades</div>
@@ -1460,11 +1466,11 @@ function tabCity(){
 
 
 /* paths, crime, jail, enforcer pages */
-function pathCard(p){const un=S.paths.unlocked[p.id],act=S.paths.active===p.id;
+function pathCard(p){const un=S.paths.unlocked[p.id],act=S.paths.active===p.id,own=pathOwned(p.id),pr=PATH_PRICE[p.id],cd=S.paths.cd>S.t;
  const reqs=p.need().map(([t,ok])=>`<div class="row"><span>${t}</span><span class="chip ${ok?'ok':''}">${ok?'Done':'Not yet'}</span></div>`).join('');
- const btn=!un?'<span class="chip">Locked</span>':act?'<span class="chip ok">Active</span>':`<button class="btn pri" data-act="path" data-id="${p.id}">${p.id==='gather'?'Switch back, free':S.paths.used?'Switch for '+fmt(SWITCH_FEE):'Choose, first switch free'}</button>`;
+ const btn=act?'<span class="chip ok">Active</span>':!own?(un?`<button class="btn pri" data-act="buypath" data-id="${p.id}">Buy for ${fmt(pr)}</button>`:'<span class="chip">Locked</span>'):cd?`<span class="chip">Switch in ${mm((S.paths.cd-S.t)/S.speed*60)}</span>`:`<button class="btn pri" data-act="path" data-id="${p.id}">Switch, free</button>`;
  return `<section class="panel"><h2><span>${p.n}</span>${btn}</h2><div class="body"><p class="muted">${p.blurb}</p><div class="sec">Perks</div>${p.perks.map(x=>`<div>${x}</div>`).join('')}<div class="sec">Requirements</div>${reqs}</div></section>`}
-function tabPaths(){return pageHead('Paths and perks','Your perk decides what work you can do and what you can find. Everyone starts as a Gatherer, which opens farming, foraging and mining. Switching to another perk costs a fee (your first switch is free), and going back to Gatherer is always free. Loot from the other perks cannot be gathered, so those players sell it on the market and buy resources from gatherers.')+
+function tabPaths(){return pageHead('Paths and perks','Your perk decides what work you can do and what you can find. Everyone starts as a Gatherer, which opens farming, foraging and mining. Paths are bought once and then owned. Switching between owned paths is free, with a 10 minute wait at 10x speed after any switch. Loot from the other perks cannot be gathered, so those players sell it on the market and buy resources from gatherers.')+
  `<div class="grid2">${PATHS.map(pathCard).join('')}</div><section class="panel"><h2>Going the study route</h2><div class="body"><p class="muted">There is no separate student path. Education is open to everyone, and the Entrepreneur path is where studying pays off: finish Business Advanced and reach level 20 to unlock it.</p><div class="btns"><button class="btn sm" data-act="tab" data-tab="education">Open Education</button></div></div></section>`}
 function crimeCard(c){
  const rate=crimeRate(c,S.t),fc=[...Array(12)].map((_,i)=>crimeRate(c,S.t+i*60)),mx=Math.max(...fc),bi=fc.indexOf(mx),locked=S.crime.ce<c.ce;
@@ -1909,7 +1915,7 @@ const GUIDE=[
   ['What is the loadout?','Equip a gun, a melee weapon and armour in the Loadout tab. Your character figure shows what you wear. Better gear means more damage and less damage taken.'],
   ['Guns run out of bullets?','Reloading costs $20 and uses a turn.']]],
  ['crime','Crime, paths and jail',()=>[
-  ['How do paths unlock?','Criminal needs level 15 and the "Word on the street" mission. Enforcer needs level 15 and 50 brawl wins. Entrepreneur needs level 20 and the Business Advanced course. Everyone starts with the free Gatherer perk. Pick one active perk in the Paths tab. Your first switch is free, later ones cost a fee, and going back to Gatherer is always free.'],
+  ['How do paths unlock?','Criminal needs level 15 and the "Word on the street" mission. Enforcer needs level 15 and 50 brawl wins. Entrepreneur needs level 20 and the Business Advanced course. Professional needs level 15 plus Business Basics and Teaching. Everyone starts with the free Gatherer perk. Buy a path once (Criminal and Enforcer $15,000, Professional and Entrepreneur $20,000) and you own it. You can switch between owned paths for free, with a 10 minute wait at 10x speed after any switch.'],
   ['Why can I not gather as a criminal?','Farming, foraging and mining need the Gatherer perk. Criminals and enforcers find loot that gatherers cannot, such as phones, pills and seized goods, and sell it on the market to buy what they need.'],
   ['How does crime work?','Each criminal job costs effort and a preparation fee that you pay even if it fails. The success rate swings up and down on a schedule you can read, so strike when it is high. Harder jobs unlock with crime experience. Bailing out prisoners costs money but gives no crime experience. It only counts towards achievements.'],
   ['What happens on a failure?','You lose life, and there is a chance you are arrested. Jail locks you out of most actions until you serve the time or pay bail.'],
@@ -1975,6 +1981,7 @@ const QR=(()=>{
 /* title screen, modal, backup, feedback */
 /* What is new: add one entry per update at the top. The title screen and the one-time pop-up read the entry for VERSION. */
 const CHANGES=[
+  ['72',['Paths are now bought once: Criminal $15,000, Enforcer $15,000, Professional $20,000, Entrepreneur $20,000','Switching between paths you own is free, with one shared wait of 10 minutes at 10x speed after any switch','New Professional path (level 15, Business Basics and Teaching). Teaching now needs it','Everything you had already unlocked counts as owned, so nothing is lost'],'Paths update'],
   ['71',['10x is now the standard speed for new games','New level curve: the first levels are a little slower and the later ones much less steep, so level 25 takes about 30 hours at 10x','Gathering skill requirements from skill 6 to 10 grow more slowly','Storage limit removed: carry as many items as you like. The Spare room merit is gone and your merits are refunded','New ranks: Newcomer, Scavenger, Local, Established, Respected, Influential, Prominent, Legend','Level rewards: cash, energy, merits and medkits on many levels, plus +5 maximum energy at level 17 and +2 maximum effort at level 19'],'Pacing and ranks'],
  ['70',['New icon buttons at the top left: main menu, settings (gear) and profile (person)','New profile banners without the stripes: 9 designs to choose from in Profile, Customise. Classic is free and the rest cost $1,000, $2,000, $5,000 or $10,000 once to unlock'],'Banners and top buttons'],
  ['69',['Garage upgrades cost far more and each one is priced differently: weight reduction and tires are cheap, aerodynamics costs more, engine tuning and driver training cost the most. Every level costs more than the last, and better cars cost more to upgrade','Circuit races now use different tracks: an L-shaped circuit for the economy race, a figure 8 for the mid-range races and a large G-shaped circuit for the sports race','Cars now finish exactly on the start and finish line'],'Garage prices and new tracks'],
@@ -2827,6 +2834,7 @@ function act(a,d){
   case 'pin':pinAch(d.id);break;
   case 'enhreset':if(!need('enhreset'))return;resetEnh();break;
   case 'path':setPath(d.id);break;
+  case 'buypath':buyPath(d.id);break;
   case 'crime':crimeAct(d.id);break;
   case 'bail':bailSelf();break;
   case 'contdel':deliverContract(+d.id);break;
