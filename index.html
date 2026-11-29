@@ -477,7 +477,7 @@ html.tz-s{zoom:.9}html.tz-l{zoom:1.12}html.tz-x{zoom:1.25}
 <footer class="foot" id="foot"><span class="fl">Made by MK, solo developer</span><span class="fr"><button class="link" data-act="modal" data-m="backup">Save backup</button><button class="link" data-act="modal" data-m="feedback">Feedback</button><span class="ver" id="ver"></span></span></footer><div id="toasts" aria-live="polite"></div><button class="fbfab" data-act="modal" data-m="feedback" aria-label="Give feedback"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg><span>Feedback</span></button>
 <script>(function(){
 'use strict';
-const VERSION='70',SOCIAL_URL='https://form.typeform.com/to/nPqTr07O',GAME_URL='https://ledgercity.co.uk',CREATOR='MK',SHOP_LIMIT=100;
+const VERSION='71',SOCIAL_URL='https://form.typeform.com/to/nPqTr07O',GAME_URL='https://ledgercity.co.uk',CREATOR='MK',SHOP_LIMIT=100;
 const KEY='ledger-city-v2',OLD='ledger-city-v1',COOL=30,BRAWL_COST=10,EFFORT_CAP=25;
 const $=(s,r=document)=>r.querySelector(s);
 const fmt=c=>'$'+(c/100).toLocaleString('en-GB',{minimumFractionDigits:2,maximumFractionDigits:2});
@@ -598,18 +598,19 @@ const INTEL_MS=[[30,15],[150,15],[300,15]];
 const eduCut=()=>INTEL_MS.reduce((a,m)=>a+((S.intel||0)>=m[0]?m[1]:0),0);
 const modMins=(c,i)=>Math.max(30,modHrs(c,i)*60-eduCut());
 const RECIPES=[{id:'bandage',inp:{cloth:2,zinc:1},out:'bandage',n:1,cost:5},{id:'tonic',inp:{herbs:3,berries:2},out:'tonic',n:1,cost:5}];
-const RANKS=[[1,'Newcomer'],[3,'Laborer'],[5,'Tradesperson'],[8,'Foreman'],[12,'Contractor'],[16,'Broker'],[20,'Magnate'],[30,'Tycoon']];
+const RANKS=[[1,'Newcomer'],[3,'Scavenger'],[5,'Local'],[8,'Established'],[12,'Respected'],[16,'Influential'],[20,'Prominent'],[30,'Legend']];
 const rankOf=l=>RANKS.filter(r=>l>=r[0]).pop()[1];
 const FOCUS_ITEMS={farming:['wheat','veg'],foraging:['wood','cloth','berries'],mining:['coal','copper','iron']},FOCUS_ENERGY=15,FOCUS_UP=.10;
-const SK_NEED=[1,2,8,17,31,45,50,55,60,65,70],skillNeed=l=>SK_NEED[l]||70;
+const SK_NEED=[1,2,8,17,31,36,39,42,45,48,51],skillNeed=l=>SK_NEED[l]||51;
 const SK_TIERS=[{n:'Novice',from:1,min:1,max:2},{n:'Beginner',from:2,min:1,max:3},{n:'Skilled',from:5,min:2,max:6},{n:'Expert',from:10,min:2,max:10}];
 const tierOf=l=>{let k=0;SK_TIERS.forEach((t,i)=>{if(l>=t.from)k=i});const t=SK_TIERS[k],nx=SK_TIERS[k+1];return{n:t.n,min:t.min,max:t.max,next:nx?nx.from:null,nx:nx||null}};
-function plevel(sp){let L=1,need=100;while(sp>=need){sp-=need;L++;need=Math.round(100*Math.pow(1.18,L-1))}return{L,cur:sp,need}}
+const XPN=(()=>{const a=[0,100];let v=100;for(let L=1;L<400;L++){v*=L<5?1.25:L<10?1.18:L<15?1.13:1.06;a.push(Math.round(v))}return a})();
+function plevel(sp){let L=1,need=XPN[1];while(sp>=need){sp-=need;L++;need=XPN[L]}return{L,cur:sp,need}}
 const hasFood=()=>Object.keys(S.inv).some(i=>ITEMS[i]&&ITEMS[i].food&&S.inv[i]>0);
 const hasPlain=()=>Object.keys(S.inv).some(i=>ITEMS[i]&&ITEMS[i].food&&!ITEMS[i].energy&&S.inv[i]>0);
 const armed=()=>!!(S.loadout.gun||S.loadout.melee);
 const hasWeapon=()=>armed()||Object.keys(S.inv).some(i=>ITEMS[i]&&(ITEMS[i].slot==='gun'||ITEMS[i].slot==='melee')&&S.inv[i]>0);
-const xpTotal=n=>{let t=0;for(let L=1;L<n;L++)t+=Math.round(100*Math.pow(1.18,L-1));return t};
+const xpTotal=n=>{let t=0;for(let L=1;L<n;L++)t+=XPN[L];return t};
 const xpTo=n=>Math.max(0,xpTotal(n)-S.spent),shiftsTo=n=>Math.max(1,Math.ceil(xpTo(n)/6));
 const lvlBar=n=>()=>{const t=xpTotal(n);return[Math.min(S.spent,t),t,'Level XP']};
 const minPrice=f=>Math.min(...SHOPS.flatMap(sh=>sh.items.filter(f).map(i=>Math.round(ITEMS[i].base*0.9))));
@@ -651,7 +652,7 @@ const MISSIONS=[
   tip:()=>{const k=Object.values(S.skills).sort((a,b)=>b.lvl-a.lvl||b.xp-a.xp)[0],n=skillNeed(k.lvl)-k.xp;return maxSkill()>=2?'':'About '+n+' more shift'+(n>1?'s':'')+' in your best job.'},
   bar:()=>[maxSkill(),2,'Best skill level'],cond:()=>maxSkill()>=2},
  {id:'roof',t:'Get a roof',reward:{cash:20000,energy:0},
-  body:`A home of your own raises your energy cap, regeneration and storage. Each home unlocks at a player level, or after you live one full day in the home before it. Rent is charged at midnight game time.`,
+  body:`A home of your own raises your energy cap and regeneration. Each home unlocks at a player level, or after you live one full day in the home before it. Rent is charged at midnight game time.`,
   steps:()=>[['Unlock the Studio: reach level 2, or live one full day in your room',homeOpen(HOMES[1])||S.home!=='room',J],['Save '+fmt(HOMES[1].rent)+' for the first day of rent',S.money>=HOMES[1].rent||S.home!=='room',MK],['Rent the Studio in the Housing tab',S.home!=='room',['housing','Open Housing']]],
   tip:()=>S.home!=='room'||homeOpen(HOMES[1])?'':'You are level '+plevel(S.spent).L+'. Keep working shifts, or wait for midnight in game time.',
   bar:()=>[S.home!=='room'?1:0,1],cond:()=>S.home!=='room'},
@@ -907,7 +908,7 @@ function restock(st,first){if(!st.shop)st.shop={};SHOPS.forEach(sh=>{let cur=st.
  else{const k=Math.max(1,Math.round(sh.show/2)),out=cur.slice().sort(()=>Math.random()-.5).slice(0,k),absent=sh.items.filter(i=>!cur.includes(i)).sort(()=>Math.random()-.5);
   const inn=absent.slice(0,k);cur=cur.filter(i=>!out.includes(i)).concat(inn);while(cur.length<sh.show){const o=sh.items.find(i=>!cur.includes(i));if(!o)break;cur.push(o)}}
  const items={};sh.items.filter(i=>cur.includes(i)).forEach(i=>items[i]={n:ri(80,300),off:ri(...(sh.off||[10,40]))});st.shop[sh.id]={items}})}
-function fresh(){const st={v:2,name:'Newcomer',t:480,real:Date.now(),speed:20,money:5000,energy:100,hunger:100,life:100,effort:25,spent:0,
+function fresh(){const st={v:2,name:'Newcomer',t:480,real:Date.now(),speed:10,money:5000,energy:100,hunger:100,life:100,effort:25,spent:0,
  skills:{farming:{lvl:1,xp:0},foraging:{lvl:1,xp:0},mining:{lvl:1,xp:0},teacher:{lvl:1,xp:0}},tools:{farming:0,foraging:0,mining:0,teacher:0},inv:{},home:'room',owned:{},behind:false,mis:0,foodSlot:null,eCool:0,paths:{unlocked:{gather:true,criminal:false,entre:false,enf:false},active:'gather',used:false},crime:{ce:0,wins:0,fails:0,last:null,by:{}},jail:{until:0,reason:'',mins:0,price:0,inmates:[],seq:1},car:{own:{},races:0,wins:0,cw:{low:0,mid:0,sport:0},vd:0,vc:0,race:null},enf:{tier:{mid:0,high:0,boss:0},cd:{},last:null,wins:0,shifts:0},
  bs:{str:10,def:10,spd:10,dex:10},gym:0,gyms:[true],loadout:{gun:null,melee:null,head:null,body:null,legs:null},edu:{done:{},cur:null,prog:{}},brawl:{wins:0,losses:0,n:0,last:null,pz:{w:0,l:0,t:0}},daily:{last:'',streak:0},bandKit:0,rent:{},rentTot:0,mb:{},shop:{},shopBuys:{},visits:{},focus:{},beat:null,god:null,cont:[],contNext:0,hosp:null,lib:{bought:0,card:false},intel:0,books:{},bookCd:{},medCd:{},drug:{until:0,tox:0,at:0},misV:2,
  ach:{done:{}},mer:{lv:{}},mv:3,stay:{},profile:{bio:'',motto:'',title:'',skin:2,shirt:0,acc:0,pins:[],id:1000+Math.floor(Math.random()*9000),since:480},
@@ -917,7 +918,7 @@ function fresh(){const st={v:2,name:'Newcomer',t:480,real:Date.now(),speed:20,mo
 function ensure(st){if(!st.misV){if(st.mis>=15)st.mis++;st.misV=1}if(st.hosp===undefined)st.hosp=null;if(st.intel===undefined)st.intel=0;if(st.mk&&!st.mk.bk){st.mk.bk=1;['b1','b2','b3'].forEach(k=>{if(ITEMS[k]){st.mk.price[k]=Math.round(ITEMS[k].base*1.6);st.mk.stock[k]=Math.round(eqOf(k)/1.8)}})}if(!st.lib)st.lib={bought:0,card:false};if(st.books){Object.keys(st.books).forEach(k=>{if(st.books[k])st.inv[k]=(st.inv[k]||0)+1});delete st.books}if(!st.bookCd)st.bookCd={};if(!st.medCd)st.medCd={};if(!st.drug)st.drug={until:0,tox:0,at:0};if(st.beat===undefined)st.beat=null;if(st.god===undefined)st.god=null;if(st.stats&&st.stats.donated===undefined)st.stats.donated=0;if(!st.focus)st.focus={};if(!st.visits)st.visits={};if(!st.shopBuys)st.shopBuys={};for(const id in ITEMS){if(!st.mk.price[id]){st.mk.price[id]=ITEMS[id].base;st.mk.book[id]=null}}
  {const mk=st.mk;if(!mk.stock)mk.stock={};if(!mk.dem)mk.dem={};if(!mk.sup)mk.sup={};if(!mk.ev)mk.ev=[];for(const id in ITEMS){if(mk.stock[id]===undefined)mk.stock[id]=eqOf(id);if(mk.dem[id]===undefined)mk.dem[id]=1;if(mk.sup[id]===undefined)mk.sup[id]=1}}
  let moved=false;for(const id in ITEMS){const b=ITEMS[id].base,p=st.mk.price[id];if(p<b*.4||p>b*2.2){st.mk.price[id]=Math.round(clamp(p,b*.4,b*2.2));st.mk.book[id]=null;moved=true}}
- if(!st.mk.orders)st.mk.orders=[];if(![1,10,20].includes(st.speed))st.speed=20;if(st.effort===undefined)st.effort=EFFORT_CAP;if(Object.values(st.mk.book).some(b=>!b))refreshBooks(st);
+ if(!st.mk.orders)st.mk.orders=[];if(![1,10,20].includes(st.speed))st.speed=10;if(st.effort===undefined)st.effort=EFFORT_CAP;if(Object.values(st.mk.book).some(b=>!b))refreshBooks(st);
  const d=fresh();['paths','crime','jail','enf','ach','mer','stay','profile'].forEach(k=>{if(!st[k])st[k]=d[k]});st.stats=Object.assign(d.stats,st.stats);if(!st.cont)st.cont=[];if(st.contNext===undefined)st.contNext=0;if(!st.paths.unlocked)st.paths.unlocked={};st.paths.unlocked.gather=true;if(st.paths.used===undefined)st.paths.used=!!(st.paths.active&&st.paths.active!=='gather');if(!st.paths.active)st.paths.active='gather';
  for(const k in JOBS){if(!st.skills[k])st.skills[k]={lvl:1,xp:0};if(st.tools[k]===undefined)st.tools[k]=0}
  if(!st.edu.prog)st.edu.prog={};COURSES.forEach(c=>{if(st.edu.done[c.id])st.edu.prog[c.id]=c.mods.length;else if(st.edu.prog[c.id]>=c.mods.length)st.edu.done[c.id]=true});
@@ -943,9 +944,9 @@ function load(){try{let r=localStorage.getItem(KEY);if(r){const o=JSON.parse(r);
 const H=()=>HOMES.find(h=>h.id===S.home)||HOMES[0];
 const hb=()=>S.behind?{energy:0,regen:0,hunger:0}:H();
 const mer=id=>(S.mer&&S.mer.lv[id])||0;
-const effCap=()=>EFFORT_CAP+mer('effort')*2;
-const cap=()=>100+hb().energy+mer('stam')*3;
-const store=()=>H().store+mer('store')*25;
+const effCap=()=>EFFORT_CAP+mer('effort')*2+(S.bonF||0);
+const cap=()=>100+hb().energy+mer('stam')*3+(S.bonE||0);
+const store=()=>1e9;
 const used=()=>Object.values(S.inv).reduce((a,b)=>a+b,0);
 const gain=c=>{S.money+=c;S.stats.earned+=c;cashFx(c)};
 const pay=c=>{if(S.god)return;S.money-=c;S.stats.spentCash+=c;cashFx(-c)};
@@ -973,7 +974,9 @@ function rollSize(min,max){let tot=0;for(let s=min;s<=max;s++)tot+=1/s;let r=Mat
 function rollDrop(id){const{list,tot}=dropsFor(id);let r=Math.random()*tot;for(const d of list){r-=d.w;if(r<=0)return d.item}return list[list.length-1].item}
 function evOf(id){const{list,tot}=dropsFor(id),t=tierOf(S.skills[id].lvl);let h=0,e=0;for(let s=t.min;s<=t.max;s++){h+=1/s}for(let s=t.min;s<=t.max;s++)e+=s/s/h;e=(t.max-t.min+1)/h;return list.reduce((a,d)=>a+d.w/tot*ITEMS[d.item].base,0)*e}
 function addSkill(id){const k=S.skills[id];if(k.lvl>=10)return;k.xp++;if(k.xp>=skillNeed(k.lvl)){k.xp-=skillNeed(k.lvl);k.lvl++}}
-function levelCheck(L0){const L1=plevel(S.spent).L;if(L1>L0){toast('Level '+L1+'. Rank: '+rankOf(L1),'level');fxFlash('level');for(const k in JOBS)if(JOBS[k].lvl>L0&&JOBS[k].lvl<=L1)toast(JOBS[k].n+' is now unlocked.','gold')}}
+const LVL_REW={2:{c:250},3:{c:250,e:20},5:{c:100,m:1},7:{kit:3},8:{c:500,e:20},9:{c:500,e:50},10:{c:2000},11:{c:500,e:20},12:{c:1000,e:20},13:{c:1000,e:20},15:{c:5000},16:{c:2000,e:20},17:{bE:5},18:{c:5000,e:100},19:{bF:2},20:{c:20000},25:{c:25000}};
+function lvlReward(L){const r=LVL_REW[L];if(!r)return;const p=[];if(r.c){gain(r.c);p.push('$'+r.c.toLocaleString('en-US'))}if(r.e){S.energy=Math.min(cap(),S.energy+r.e);p.push(r.e+' energy')}if(r.m){S.bonM=(S.bonM||0)+r.m;p.push(r.m+' merit')}if(r.kit){S.inv.medkit=(S.inv.medkit||0)+r.kit;p.push(r.kit+' medkits')}if(r.bE){S.bonE=(S.bonE||0)+r.bE;p.push('+'+r.bE+' maximum energy, permanently')}if(r.bF){S.bonF=(S.bonF||0)+r.bF;p.push('+'+r.bF+' maximum effort, permanently')}toast('Level '+L+' reward: '+p.join(', ')+'.','gold');addLog('Level '+L+' reward: '+p.join(', ')+'.')}
+function levelCheck(L0){const L1=plevel(S.spent).L;if(L1>L0){const from=(S.rewTo===undefined?L0:S.rewTo);for(let L=from+1;L<=L1;L++)lvlReward(L);S.rewTo=Math.max(S.rewTo||0,L1);toast('Level '+L1+'. Rank: '+rankOf(L1),'level');fxFlash('level');for(const k in JOBS)if(JOBS[k].lvl>L0&&JOBS[k].lvl<=L1)toast(JOBS[k].n+' is now unlocked.','gold')}}
 function work(id,times){
  if(hospBlock())return;
  if(JOBS[id].special)return teach(id,times);
@@ -1328,7 +1331,7 @@ function tabHome(){
  const sk=Object.keys(JOBS).map(id=>{const k=S.skills[id],tr=tierOf(k.lvl),nd=skillNeed(k.lvl);return `<div><div class="row"><span>${JOBS[id].n} <span class="muted">level ${k.lvl}, ${tr.n}, sizes 1-${tr.max}</span></span><b>${k.lvl>=10?'Max':k.xp+' / '+nd}</b></div><div class="track"><i class="f xp" style="width:${k.lvl>=10?100:k.xp/nd*100}%"></i></div></div>`}).join('');
  const paths=PATHS.map(p=>`<div class="row"><span>${p.n}</span>${S.paths.active===p.id?'<span class="chip ok">Active</span>':S.paths.unlocked[p.id]?'<span class="chip">Unlocked</span>':'<span class="chip">Locked</span>'}</div>`).join('');
  return pageHead('Home','Your character, money, skills and stats at a glance.')+missionPanel('main')+sideMis()+`<section class="panel"><div class="body" style="display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap"><div><b>New here? Read the guide.</b><div class="muted small">How jobs, the market, homes, fights, crime and merits work, explained step by step.</div></div><button class="btn pri" data-act="tab" data-tab="guide">How to play</button></div></section><section class="fbban"><div><b>Help shape Ledger City</b><div class="small muted">It takes a minute. Tell MK what you love, what broke, or what you want next.</div></div><button class="btn pri" data-act="modal" data-m="feedback">Give feedback</button></section><div class="grid2">
- <section class="panel"><h2>Character</h2><div class="body">${kv([['Name',esc(S.name)],['Level',pl.L],['Rank',rankOf(pl.L)],['Home',h.n+(S.owned[h.id]?' (owned)':' (rented)')],['Energy cap',cap()],['Storage',used()+' / '+h.store],['Path',S.paths.active?PATHS.find(p=>p.id===S.paths.active).n:'None'],['Food slot',S.foodSlot?ITEMS[S.foodSlot].n+' x'+(S.inv[S.foodSlot]||0):'Empty']])}</div></section>
+ <section class="panel"><h2>Character</h2><div class="body">${kv([['Name',esc(S.name)],['Level',pl.L],['Rank',rankOf(pl.L)],['Home',h.n+(S.owned[h.id]?' (owned)':' (rented)')],['Energy cap',cap()],['Path',S.paths.active?PATHS.find(p=>p.id===S.paths.active).n:'None'],['Food slot',S.foodSlot?ITEMS[S.foodSlot].n+' x'+(S.inv[S.foodSlot]||0):'Empty']])}</div></section>
  <section class="panel"><h2>Battle stats</h2><div class="body">${kv([['Strength',b.str.toFixed(1)],['Defence',b.def.toFixed(1)],['Speed',b.spd.toFixed(1)],['Dexterity',b.dex.toFixed(1)],['Total',(b.str+b.def+b.spd+b.dex).toFixed(1)],['Life',Math.floor(S.life)+' / '+maxLife()],['Protection',prot()+'%'],['Best weapon',w.n+' ('+w.dmg+')'],['Fights won',S.brawl.wins]])}</div></section>
  <section class="panel"><h2>Money</h2><div class="body">${kv([['Cash',fmt(S.money)],['Total earned',fmt(st.earned)],['Total spent',fmt(st.spentCash)],['Market tax paid',fmt(st.tax)],['Rent and upkeep paid',fmt(st.rent)]])}</div></section>
  <section class="panel"><h2>Skills</h2><div class="body">${sk}</div></section>
@@ -1563,7 +1566,6 @@ function fmt0(n){return '$'+Math.floor(n).toLocaleString('en-GB')}
 const ENH=[
  {id:'effort',n:'Endurance',max:10,eff:l=>'+'+l*2+' effort capacity',d:'Store more effort before the bar stops refilling. The refill speed stays the same.'},
  {id:'stam',n:'Deep reserves',max:10,eff:l=>'+'+l*3+' max energy',d:'Raises your energy cap.'},
- {id:'store',n:'Spare room',max:10,eff:l=>'+'+l*25+' storage',d:'Extra space for your items.'},
  {id:'lucky',n:'Lucky finds',max:10,eff:l=>l*2+'% chance of a double haul',d:'Gathering shifts can return double the size.'},
  {id:'haggle',n:'Sharp haggler',max:6,eff:l=>'-'+(l*0.25)+'% market tax',d:'Lowers the tax on every market sale.'},
  {id:'bargain',n:'Bargain hunter',max:8,eff:l=>'-'+l*2+'% shop prices',d:'Cheaper stock at the City shops.'},
@@ -1574,7 +1576,7 @@ const ENH=[
  {id:'clean',n:'Clean getaway',max:8,eff:l=>'-'+(l*10)+'% jail chance on a failed job (from 5%)',d:'Failed jobs land you in jail less often.'},
  {id:'bounty',n:'Better contracts',max:10,eff:l=>'+'+l*5+'% bounty pay',d:'Bounties pay more.'}];
 const enhCost=l=>l+1,enhSpent=()=>ENH.reduce((a,e)=>{const l=mer(e.id);return a+l*(l+1)/2},0);
-const merEarned=()=>ACH.reduce((a,x)=>a+(S.ach.done[x.id]?TIERS[x.t].r:0),0),merFree=()=>merEarned()-enhSpent();
+const merEarned=()=>(S.bonM||0)+ACH.reduce((a,x)=>a+(S.ach.done[x.id]?TIERS[x.t].r:0),0),merFree=()=>merEarned()-enhSpent();
 function checkAch(){let n=0;for(const x of ACH){if(!S.ach.done[x.id]&&x.v()>=x.g){S.ach.done[x.id]=S.t;n++;
   toast((x.t==='o'?'Honor earned: ':'Achievement: ')+x.n+'. +'+TIERS[x.t].r+' merit'+(TIERS[x.t].r>1?'s':'')+'.',x.t==='o'?'epic':'gold');fxFlash(x.t==='o'?'epic':'rare');addLog((x.t==='o'?'Honor':'Achievement')+' earned: '+x.n+'.')}}
  if(n)ui.dirty=true}
@@ -1883,7 +1885,7 @@ const GUIDE=[
   ['What are skills?','Every shift trains that job\'s skill. Skill decides how big each find is: skill 1 gives stacks of 1 to 2, skill 2 gives 1 to 3, skill 5 gives 2 to 6 and skill 10 gives 2 to 10. The Jobs tab shows your current range and the next jump.'],
   ['What is the Business teacher job?','At level 15, with Business Basics and Teaching finished, you can teach classes. Each class costs 8 effort and pays on the grades your students get: 60% bad grades, 30% mid grades, 10% great grades.'],
   ['Which job pays best?','Mining ore is worth more than anything you can forage or farm, but it needs level 10 and a few tool upgrades. Farming is the safest start because most of its goods can be eaten.'],
-  ['What if my storage is full?','You cannot work until you sell or eat something. Better homes and the Spare room merit raise storage.']]],
+  ['Is there a storage limit?','No. You can carry as many items as you like.']]],
  ['market','Market and shops',()=>[
   ['How does the player market work?','Pick an item, then sell on the left or buy on the right. Quick sell fills the best buy orders first, or pays a fallback price (about 60% of market value) if nobody is bidding. You can also post a listing at your own price or a buy order and wait for it to fill.'],
   ['Is there a tax?','Yes, '+taxPct()+' comes off every market sale. Business and Haggling courses and the Haggler merit lower it.'],
@@ -1895,7 +1897,7 @@ const GUIDE=[
   ['Why can I not equip the Riot helmet?','The Riot helmet, Specialist pants and Body armour need player levels 15, 15 and 20. You will see a notice when you buy one early, and the item shows the level it needs.'],
   ['What are rarities?','Items are common, rare or epic. Rare and epic finds flash and sparkle when you get them.']]],
  ['home','Homes and rent',()=>[
-  ['Why live somewhere better?','Each home adds energy cap, energy regeneration, hunger resistance and storage. Rent is charged at midnight game time.'],
+  ['Why live somewhere better?','Each home adds energy cap, energy regeneration and hunger resistance. Rent is charged at midnight game time.'],
   ['How do I unlock homes?','Each home needs a player level, or one full day lived in the previous home. You can rent or buy. Buying costs a lot up front but you only pay upkeep afterwards.'],
   ['Can I rent my home out?','Yes. Buying a home no longer moves you in. Choose Move in, or open Rentals and list it for rent. Tenants pay every midnight in game time, an agent keeps 10% and you pay the upkeep. Higher asking rents earn more but take longer to fill.'],
   ['What if I miss the rent?','You fall behind and lose your home\'s bonuses until you pay.']]],
@@ -1917,7 +1919,7 @@ const GUIDE=[
   ['What do modules give?','Most modules add a small bonus, for example 0.25 less effort per mining shift. The course card shows your bonus now and the final bonus. Finishing a course also counts towards unlocks, like the Workshop, the Entrepreneur path and the Business teacher job.'],
   ['Which courses are there?','Pit Safety, Agronomy and Botany lower effort for their jobs. Sports Science boosts the gym. Business Basics and Business Advanced cut market tax. Haggling improves quick sell. Teaching and Industrial Studies unlock jobs and the Workshop.']]],
  ['merits','Achievements and merits',()=>[
-  ['What are merits?','Achievements award merits: 1 for medium, 2 for hard, 3 for honors. Spend them in the Achievements tab on enhancements such as more effort cap, more storage, lucky finds and lower tax.'],
+  ['What are merits?','Achievements award merits: 1 for medium, 2 for hard, 3 for honors. Spend them in the Achievements tab on enhancements such as more effort cap, lucky finds and lower tax.'],
   ['How much do upgrades cost?','An enhancement costs its next level in merits, so 1, then 2, then 3, and so on. You can reset all enhancements to refund every merit.']]],
  ['time','Time and speed',()=>[
   ['How does game time work?','One real minute is some number of game minutes, set by the speed control in the top right: Real time, 10x or 20x. Regeneration, rent and market moves all follow game time.'],
@@ -1973,6 +1975,7 @@ const QR=(()=>{
 /* title screen, modal, backup, feedback */
 /* What is new: add one entry per update at the top. The title screen and the one-time pop-up read the entry for VERSION. */
 const CHANGES=[
+  ['71',['10x is now the standard speed for new games','New level curve: the first levels are a little slower and the later ones much less steep, so level 25 takes about 30 hours at 10x','Gathering skill requirements from skill 6 to 10 grow more slowly','Storage limit removed: carry as many items as you like. The Spare room merit is gone and your merits are refunded','New ranks: Newcomer, Scavenger, Local, Established, Respected, Influential, Prominent, Legend','Level rewards: cash, energy, merits and medkits on many levels, plus +5 maximum energy at level 17 and +2 maximum effort at level 19'],'Pacing and ranks'],
  ['70',['New icon buttons at the top left: main menu, settings (gear) and profile (person)','New profile banners without the stripes: 9 designs to choose from in Profile, Customise. Classic is free and the rest cost $1,000, $2,000, $5,000 or $10,000 once to unlock'],'Banners and top buttons'],
  ['69',['Garage upgrades cost far more and each one is priced differently: weight reduction and tires are cheap, aerodynamics costs more, engine tuning and driver training cost the most. Every level costs more than the last, and better cars cost more to upgrade','Circuit races now use different tracks: an L-shaped circuit for the economy race, a figure 8 for the mid-range races and a large G-shaped circuit for the sports race','Cars now finish exactly on the start and finish line'],'Garage prices and new tracks'],
  ['68',['The City tab now has a Motor District with the Car dealership, Garage and Circuit']],
@@ -2741,9 +2744,9 @@ function homeCard(h){
  else b+=`<button class="btn pri" data-act="rent" data-id="${h.id}">Rent ${fmt(h.rent)}/day</button><button class="btn" data-act="buyhome" data-id="${h.id}">Buy ${fmt(h.price)}</button>`;
  if(own)b+=`<button class="btn dng" data-act="sellhome" data-id="${h.id}">${ck('sell:'+h.id)?'Confirm sale '+fmt(sellNet(h)):'Sell '+fmt(sellNet(h))}</button>`;
  return `<section class="panel"><h2><span>${h.n}</span><span class="chip ${lock?'warn':''}">${cur?(own?'Owned':'Renting'):own?'Owned':lock?'Locked':'Available'}</span></h2><div class="body"><p class="muted">${h.blurb}</p>${lock?`<div class="goal"><b>Locked</b><span>${homeNeed(h)} You are level ${plevel(S.spent).L}.</span></div>`:''}
- ${kv([['Energy cap','+'+h.energy],['Energy regen','+'+Math.round(h.regen*100)+'%'],['Hunger drain','-'+Math.round(h.hunger*100)+'%'],['Storage',h.store+' items']])}
+ ${kv([['Energy cap','+'+h.energy],['Energy regen','+'+Math.round(h.regen*100)+'%'],['Hunger drain','-'+Math.round(h.hunger*100)+'%']])}
  <div class="small muted">${h.price?`Rent ${fmt(h.rent)}/day. Upkeep if owned ${fmt(upkeep(h))}/day.`:`Rent ${fmt(h.rent)}/day. Not for sale.`}</div><div class="btns">${b}</div></div></section>`}
-function tabHousing(){return pageHead('Housing','Better homes give more energy, faster regeneration and more storage. Each home unlocks at a player level, or after you live one full day in the home before it. Rent and upkeep are charged at midnight game time.')+
+function tabHousing(){return pageHead('Housing','Better homes give more energy and faster regeneration. Each home unlocks at a player level, or after you live one full day in the home before it. Rent and upkeep are charged at midnight game time.')+
  `<div class="grid2">${HOMES.map(homeCard).join('')}</div><section class="panel"><h2>The small print</h2><div class="body"><p class="muted">If you cannot pay rent you move back to the shared room. If you cannot pay upkeep on a home you own, its bonuses pause until you pay. Homes sell for 90% of the price, minus market tax. Homes you own but do not live in can be let out in the Rentals tab.</p></div></section>`}
 
 const TABS={dealership:tabDealership,garage:tabGarage,circuit:tabCircuit,missions:tabMissions,home:()=>{const h=tabHome(),k=h.indexOf('<section');return k<0?h:h.slice(0,k)+dailyPanel()+h.slice(k)},guide:tabGuide,jobs:tabJobs,education:tabEducation,workshop:tabWorkshop,city:tabCity,market:tabMarket,inventory:tabInventory,gym:tabGym,loadout:tabLoadout,brawl:tabBrawl,housing:tabHousing,rentals:tabRentals,paths:tabPaths,crime:tabCrime,jail:tabJail,ach:tabAch,charity:tabCharity,hospital:tabHospital,settings:tabSettings,library:tabLibrary,profile:tabProfile,bounties:tabBounties};
