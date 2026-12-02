@@ -444,7 +444,7 @@ html.tz-s{zoom:.9}html.tz-l{zoom:1.12}html.tz-x{zoom:1.25}
   <div><div class="row"><span id="hLv">Level 1</span><b id="hXp"></b></div><div class="track"><i class="f xp" id="hXpF"></i></div><div class="sub" id="hXpS"></div></div>
  </div>
  <div class="cash"><span class="lbl">Cash</span><b id="hCash"></b><button class="rdchip" id="hRead" data-act="readnext" hidden></button></div>
- <div class="clk"><label for="speed" class="lbl">Time speed</label><select id="speed"><option value="1">Real time</option><option value="10">10x</option><option value="20">20x</option></select></div>
+ <div class="clk"><label for="speed" class="lbl">Time speed</label><select id="speed"><option value="1">Real time</option><option value="10">10x</option></select></div>
 </div></header>
 <div id="tracker"></div><div class="shell"><nav class="nav" id="nav" aria-label="Game sections"></nav><main id="main"></main></div>
 <div id="title" hidden><div id="ttSky" class="sky" aria-hidden="true"></div><div class="tt">
@@ -477,7 +477,7 @@ html.tz-s{zoom:.9}html.tz-l{zoom:1.12}html.tz-x{zoom:1.25}
 <footer class="foot" id="foot"><span class="fl">Made by MK, solo developer</span><span class="fr"><button class="link" data-act="modal" data-m="backup">Save backup</button><button class="link" data-act="modal" data-m="feedback">Feedback</button><span class="ver" id="ver"></span></span></footer><div id="toasts" aria-live="polite"></div><button class="fbfab" data-act="modal" data-m="feedback" aria-label="Give feedback"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg><span>Feedback</span></button>
 <script>(function(){
 'use strict';
-const VERSION='77',SOCIAL_URL='https://form.typeform.com/to/nPqTr07O',GAME_URL='https://ledgercity.co.uk',CREATOR='MK',SHOP_LIMIT=100;
+const VERSION='78',SOCIAL_URL='https://form.typeform.com/to/nPqTr07O',GAME_URL='https://ledgercity.co.uk',CREATOR='MK',SHOP_LIMIT=100;
 const KEY='ledger-city-v2',OLD='ledger-city-v1',COOL=30,BRAWL_COST=10,EFFORT_CAP=25;
 const $=(s,r=document)=>r.querySelector(s);
 const fmt=c=>'$'+(c/100).toLocaleString('en-GB',{minimumFractionDigits:2,maximumFractionDigits:2});
@@ -494,25 +494,39 @@ it('zinc','Zinc','Ore',75,30,'#9fb3c8','A bluish metal. Needed for bandages in t
 it('silver','Silver','Ore',120,20,'#cfd6dd','A bright, valuable metal.');
 it('gold','Gold','Ore',250,8,'#e0b84a','Rare and heavy. A solid payday when you find it.');
 it('diamond','Diamond','Ore',800,2,'#7fd3e6','The jackpot find. Very rare.');
-it('wheat','Wheat','Farm',10,80,'#d8c27a','Raw grain. Cheap and not very filling.',{food:10});
-it('veg','Vegetables','Farm',18,60,'#7fb069','A plain, filling meal. Good for the food slot.',{food:20});
-it('eggs','Eggs','Farm',26,40,'#efe3c8','Protein-rich and filling.',{food:25});
-it('milk','Milk','Farm',40,30,'#e8eef2','A filling drink straight from the dairy.',{food:25});
-it('honey','Honey','Farm',80,6,'#e29a2b','Sweet and rich. Fills you up and gives a small burst of energy.',{food:20,energy:5});
+it('wheat','Wheat','Farm',10,80,'#d8c27a','Raw grain. Cheap and barely filling. Mill it into flour and bake bread.',{food:5});
+it('veg','Vegetables','Farm',18,60,'#7fb069','Plain and raw. Cook it into stew for a proper meal.',{food:10});
+it('eggs','Eggs','Farm',26,40,'#efe3c8','Protein-rich. Better baked into bread or stew.',{food:12});
+it('milk','Milk','Farm',40,30,'#e8eef2','A drink straight from the dairy. Better in a stew.',{food:12});
+it('honey','Honey','Farm',80,6,'#e29a2b','Sweet and rich. A small snack with a little energy. Honey cake makes far more of it.',{food:10,energy:5});
 it('wood','Wood','Forage',19,80,'#a07850','Basic building material.');
 it('cloth','Cloth','Forage',26,50,'#b78fb7','Scraps of fabric. Needed for bandages.');
 it('herbs','Herbs','Forage',38,40,'#5fa86f','Medicinal leaves. Used in tonics.');
-it('berries','Berries','Forage',28,50,'#b4586f','A light snack from the hedgerows.',{food:10});
+it('berries','Berries','Forage',28,50,'#b4586f','A light snack from the hedgerows.',{food:5});
 it('resin','Resin','Forage',70,8,'#c98b3a','Sticky tree sap used in many trades.');
 it('amber','Amber','Forage',230,2,'#e5a23a','Fossilised resin. Rare and prized.');
 it('bandage','Bandage','Medical',95,30,'#e8e1d0','Closes wounds. Restores life when used.',{heal:30});
-it('smallkit','Small medkit','Medical',112,25,'#e6a5a5','A compact kit. Restores 5% life. In hospital it cuts 20 minutes off your stay. 10 minute cooldown.',{med:{pct:5,cut:20,cd:10}});
-it('medkit','Medkit','Medical',560,12,'#e0605a','A full field kit. Restores 10% life. In hospital it cuts 40 minutes off your stay. 15 minute cooldown.',{med:{pct:10,cut:40,cd:15}});
+it('smallkit','Small medkit','Medical',120,25,'#e6a5a5','A compact kit. Restores 5% life. In hospital it cuts 20 minutes off your stay. 10 minute cooldown.',{med:{pct:5,cut:20,cd:10}});
+it('medkit','Medkit','Medical',590,12,'#e0605a','A full field kit. Restores 10% life. In hospital it cuts 40 minutes off your stay. 15 minute cooldown.',{med:{pct:10,cut:40,cd:15}});
 it('morphine','Morphine syringe','Medical',1344,6,'#8fc1d9','Powerful pain relief. Restores 15% life. In hospital it cuts 70 minutes off your stay. 20 minute cooldown.',{med:{pct:15,cut:70,cd:20}});
 it('b1','Common Sense Primer','Book',250,60,'#c9a46a','A thin paperback for people who never read. Reading it gives 1 Intelligence. The book is used up. 15 minute cooldown.',{book:{gain:1,cd:15,ireq:0}});
 it('b2','The Ledger Method','Book',2500,25,'#6aa0c9','Dense and practical. Needs 30 Intelligence. Reading it gives 5 Intelligence. The book is used up. 25 minute cooldown.',{book:{gain:5,cd:25,ireq:30}});
 it('b3','Mind Over Markets','Book',15000,10,'#b08ad9','A heavy hardback the best traders keep on their desks. Needs 150 Intelligence. Reading it gives 10 Intelligence. The book is used up. 45 minute cooldown.',{book:{gain:10,cd:45,ireq:150}});
-it('tonic','Herbal tonic','Medical',190,15,'#7ac7a0','A bitter brew that gives an energy boost.',{energy:10});
+it('tonic','Herbal tonic','Medical',215,15,'#7ac7a0','A bitter brew that gives an energy boost.',{energy:10});
+it('plank','Plank','Refined',50,60,'#c9a06a','Sawn timber. The base of every build.');
+it('flour','Flour','Refined',40,60,'#efe6cf','Milled wheat. Bake it into bread.');
+it('bread','Bread','Refined',85,40,'#d9a86a','A hot loaf. Fills you up far better than raw grain.',{food:40});
+it('stew','Stew','Refined',130,30,'#b0703c','Vegetables, egg and milk, slow cooked. A proper meal.',{food:60});
+it('cake','Honey cake','Refined',240,15,'#e8b04a','Sweet and filling, with a small energy lift.',{food:70,energy:10});
+it('ironi','Iron ingot','Refined',115,40,'#9aa3ac','Smelted iron, ready to work.');
+it('copperi','Copper ingot','Refined',130,30,'#c98652','Smelted copper.');
+it('zinci','Zinc ingot','Refined',195,20,'#aebfd1','Smelted zinc.');
+it('silveri','Silver ingot','Refined',310,12,'#dfe5ea','A bar of fine silver.');
+it('goldb','Gold bar','Refined',650,5,'#e8c04e','A heavy bar of gold.');
+it('steel','Steel ingot','Refined',340,20,'#7d8996','Iron hardened with coal. The core of weapons and armour.');
+it('fabric','Fabric','Refined',100,40,'#c19ac1','Woven cloth for clothes, kits and armour.');
+it('varnish','Varnish','Refined',180,20,'#b9792f','Refined resin for finishing wood and leather.');
+it('tincture','Herbal tincture','Refined',185,20,'#6bb88e','A strong herbal extract. The base of medicine.');
 it('bat','Wooden bat','Weapon',120,20,'#a98a64','A basic melee weapon.',{slot:'melee',dmg:6});
 it('knife','Combat knife','Weapon',500,15,'#aab4be','A quick melee weapon.',{slot:'melee',dmg:9});
 it('machete','Machete','Weapon',1000,10,'#b8c2cc','A heavy blade. Strong melee damage.',{slot:'melee',dmg:14});
@@ -547,7 +561,7 @@ it('stash','Sealed stash','Loot',3500,2,'#8a6f9e','Pure, high-quality product fr
 it('cuffs','Handcuffs','Loot',140,10,'#9aa5b1','Standard issue. Only enforcers collect these.');
 it('radio','Police radio','Loot',260,8,'#6f8fb0','A rugged radio taken in an arrest. Enforcers get them from bounties.');
 it('crate','Seized crate','Loot',1800,2,'#a98a64','A crate of seized goods. A good payday for an enforcer.');
-const MCATS=[['Ore','Ores'],['Farm','Farm goods'],['Forage','Foraged'],['Medical','Medical'],['Book','Books'],['Weapon','Weapons'],['Armour','Armour'],['Loot','Loot']];
+const MCATS=[['Ore','Ores'],['Farm','Farm goods'],['Forage','Foraged'],['Refined','Refined goods'],['Medical','Medical'],['Book','Books'],['Weapon','Weapons'],['Armour','Armour'],['Loot','Loot']];
 const SLOTS=[['gun','Gun'],['melee','Melee'],['head','Head'],['body','Body'],['legs','Legs']];
 const SHOPS=[
  {id:'farm',n:'Farmers market',show:4,blurb:'Fresh food from local growers.',items:['wheat','veg','eggs','milk','honey','berries']},
@@ -597,7 +611,7 @@ const modHrs=(c,i)=>(HRS[c.id]||[])[i]||MOD_H;
 const INTEL_MS=[[30,15],[150,15],[300,15]];
 const eduCut=()=>INTEL_MS.reduce((a,m)=>a+((S.intel||0)>=m[0]?m[1]:0),0);
 const modMins=(c,i)=>Math.max(30,modHrs(c,i)*60-eduCut());
-const RECIPES=[{id:'bandage',inp:{cloth:2,zinc:1},out:'bandage',n:1,cost:5},{id:'tonic',inp:{herbs:3,berries:2},out:'tonic',n:1,cost:5}];
+const RECIPES=[{id:'bandage',inp:{cloth:2,zinc:1},out:'bandage',n:1,cost:5}];
 const RANKS=[[1,'Newcomer'],[3,'Scavenger'],[5,'Local'],[8,'Established'],[12,'Respected'],[16,'Influential'],[20,'Prominent'],[30,'Legend']];
 const rankOf=l=>RANKS.filter(r=>l>=r[0]).pop()[1];
 const FOCUS_ITEMS={farming:['wheat','veg'],foraging:['wood','cloth','berries'],mining:['coal','copper','iron']},FOCUS_ENERGY=15,FOCUS_UP=.10;
@@ -883,16 +897,19 @@ const MISSIONS=[
   steps:()=>[['Win a sports class race',(S.car.cw.sport||0)>=1,CIR]],bar:()=>[Math.min(1,S.car.cw.sport||0),1,'Sports wins'],cond:()=>(S.car.cw.sport||0)>=1},
  {id:'car11',t:'Racing legend',reward:{cash:200000,energy:30},body:`Win 25 races in total.`,
   steps:()=>[['Win 25 races ('+Math.min(25,S.car.wins)+' of 25)',S.car.wins>=25,CIR]],bar:()=>[Math.min(25,S.car.wins),25,'Races won'],cond:()=>S.car.wins>=25}];
+MISSIONS.push({id:'lbintro',t:'On the board',reward:{cash:20000,energy:10},body:`The Leaderboard ranks players by net worth, level and total earned. Open it and take a look. Joining is optional and needs an account.`,steps:()=>[['Open the Leaderboard tab',!!S.lbSeen,['leaderboard','Open Leaderboard']]],tip:()=>'',bar:()=>[S.lbSeen?1:0,1,'Leaderboard viewed'],cond:()=>!!S.lbSeen},
+ {id:'craft1',t:'Refine something',reward:{cash:30000,energy:15},body:`The Crafting tab turns raw goods into refined ones. Planks, fabric and ingots are what homes, gear and medicine are built from. Add some wood for fuel if you need a fire.`,steps:()=>[['Make and collect any refined good in Crafting',(S.stats.crafted||0)>=1,['crafting','Open Crafting']]],tip:()=>'Foraging gives wood and cloth. Wood makes planks at the Sawmill, and cloth makes fabric at the Tailor. Neither needs a fire.',bar:()=>[Math.min(1,S.stats.crafted||0),1,'Items crafted'],cond:()=>(S.stats.crafted||0)>=1});
 const TRK={main:{n:'Main',ids:MISSIONS.slice(0,MISSIONS.findIndex(m=>m.id==='street')+1).map(m=>m.id).concat(['l20','nw250','l25','ach15','nw1m'])},
  crime:{n:'Crime',ids:['pick','first','bail','ce20','c_junk','c_shop','ce100','c_run','ce200','c_heist','cw25','cw100']},
  car:{n:'Cars',ids:['car1','car2','car3','car4','car5','car6','car7','car8','car9','car10','car11']},
- enf:{n:'Enforcer',ids:['enfu','enfp','bnt1','ptl','bnt5','bnt_high','ptl10','bnt_boss','bnt25']}};
+ enf:{n:'Enforcer',ids:['enfu','enfp','bnt1','ptl','bnt5','bnt_high','ptl10','bnt_boss','bnt25']},
+ city:{n:'City',ids:['lbintro','craft1']}};
 const TRKL={};for(const k in TRK)TRKL[k]=TRK[k].ids.map(id=>MISSIONS.find(m=>m.id===id));
 const MTOT=Object.keys(TRK).reduce((a,k)=>a+TRK[k].ids.length,0);
 const trkN=k=>(S&&S.mt&&S.mt[k])||0;
 const trkCur=k=>{const n=trkN(k);return n<TRKL[k].length?TRKL[k][n]:null};
 const trkSum=()=>Object.keys(TRK).reduce((a,k)=>a+trkN(k),0);
-const trkOpen=k=>k==='main'||(k==='crime'?!!S.paths.unlocked.criminal||trkN('main')>=TRK.main.ids.indexOf('street')+1:k==='car'?plevel(S.spent).L>=10:plevel(S.spent).L>=15);
+const trkOpen=k=>k==='main'||(k==='crime'?!!S.paths.unlocked.criminal||trkN('main')>=TRK.main.ids.indexOf('street')+1:k==='car'?plevel(S.spent).L>=10:k==='city'?plevel(S.spent).L>=5:plevel(S.spent).L>=15);
 const allCur=()=>Object.keys(TRK).filter(trkOpen).map(k=>({k,m:trkCur(k)})).filter(x=>x.m);
 function curM(){const a=allCur();return (S.pin&&a.find(x=>x.k===S.pin))||a.find(x=>x.m.cond())||a[0]||null}
 
@@ -908,17 +925,18 @@ function restock(st,first){if(!st.shop)st.shop={};SHOPS.forEach(sh=>{let cur=st.
  else{const k=Math.max(1,Math.round(sh.show/2)),out=cur.slice().sort(()=>Math.random()-.5).slice(0,k),absent=sh.items.filter(i=>!cur.includes(i)).sort(()=>Math.random()-.5);
   const inn=absent.slice(0,k);cur=cur.filter(i=>!out.includes(i)).concat(inn);while(cur.length<sh.show){const o=sh.items.find(i=>!cur.includes(i));if(!o)break;cur.push(o)}}
  const items={};sh.items.filter(i=>cur.includes(i)).forEach(i=>items[i]={n:ri(80,300),off:ri(...(sh.off||[10,40]))});st.shop[sh.id]={items}})}
-function fresh(){const st={v:2,name:'Newcomer',t:480,real:Date.now(),speed:10,money:5000,energy:100,hunger:100,life:100,effort:25,spent:0,
+function fresh(){const st={v:2,fund:20000000,burned:0,cityD:{d:-1,n:0},gy:{d:-1,n:0},cf:{fuel:0,xp:0,job:{}},name:'Newcomer',t:480,real:Date.now(),speed:10,money:5000,energy:100,hunger:100,life:100,effort:25,spent:0,
  skills:{farming:{lvl:1,xp:0},foraging:{lvl:1,xp:0},mining:{lvl:1,xp:0},teacher:{lvl:1,xp:0}},tools:{farming:0,foraging:0,mining:0,teacher:0},inv:{},home:'room',owned:{},behind:false,mis:0,foodSlot:null,eCool:0,paths:{unlocked:{gather:true,criminal:false,entre:false,enf:false,prof:false},owned:{gather:true},cd:0,active:'gather',used:false},crime:{ce:0,wins:0,fails:0,last:null,by:{}},jail:{until:0,reason:'',mins:0,price:0,inmates:[],seq:1},car:{own:{},races:0,wins:0,cw:{low:0,mid:0,sport:0},vd:0,vc:0,race:null},enf:{tier:{mid:0,high:0,boss:0},cd:{},last:null,wins:0,shifts:0},
  bs:{str:10,def:10,spd:10,dex:10},gym:0,gyms:[true],loadout:{gun:null,melee:null,head:null,body:null,legs:null},edu:{done:{},cur:null,prog:{}},brawl:{wins:0,losses:0,n:0,last:null,pz:{w:0,l:0,t:0}},daily:{last:'',streak:0},bandKit:0,rent:{},rentTot:0,mb:{},shop:{},shopBuys:{},visits:{},focus:{},beat:null,god:null,cont:[],contNext:0,hosp:null,lib:{bought:0,card:false},intel:0,books:{},bookCd:{},medCd:{},drug:{until:0,tox:0,at:0},misV:2,
  ach:{done:{}},mer:{lv:{}},mv:3,stay:{},profile:{bio:'',motto:'',title:'',skin:2,shirt:0,acc:0,pins:[],id:1000+Math.floor(Math.random()*9000),since:480},
  stats:{shifts:0,gathered:0,sales:0,sold:0,bought:0,meals:0,earned:0,spentCash:0,tax:0,donated:0,contracts:0,meds:0,admits:0,rent:0,trained:0,gear:0,crafted:0,bails:0,taught:0,deals:0,mbuys:0},
  log:[{t:480,m:'You arrive in Ledger City with $50.00 and a bunk in a shared room.'}]};
  initMarket(st);restock(st,true);return st}
-function ensure(st){if(!st.misV){if(st.mis>=15)st.mis++;st.misV=1}if(st.hosp===undefined)st.hosp=null;if(st.intel===undefined)st.intel=0;if(st.mk&&!st.mk.bk){st.mk.bk=1;['b1','b2','b3'].forEach(k=>{if(ITEMS[k]){st.mk.price[k]=Math.round(ITEMS[k].base*1.6);st.mk.stock[k]=Math.round(eqOf(k)/1.8)}})}if(!st.lib)st.lib={bought:0,card:false};if(st.books){Object.keys(st.books).forEach(k=>{if(st.books[k])st.inv[k]=(st.inv[k]||0)+1});delete st.books}if(!st.bookCd)st.bookCd={};if(!st.medCd)st.medCd={};if(!st.drug)st.drug={until:0,tox:0,at:0};if(st.beat===undefined)st.beat=null;if(st.god===undefined)st.god=null;if(st.stats&&st.stats.donated===undefined)st.stats.donated=0;if(!st.focus)st.focus={};if(!st.visits)st.visits={};if(!st.shopBuys)st.shopBuys={};for(const id in ITEMS){if(!st.mk.price[id]){st.mk.price[id]=ITEMS[id].base;st.mk.book[id]=null}}
+function ensure(st){if(st.fund===undefined)st.fund=20000000;if(st.burned===undefined)st.burned=0;if(!st.cityD)st.cityD={d:-1,n:0};if(!st.gy)st.gy={d:-1,n:0};if(!st.cf)st.cf={fuel:0,xp:0,job:{}};if(!st.misV){if(st.mis>=15)st.mis++;st.misV=1}if(st.hosp===undefined)st.hosp=null;if(st.intel===undefined)st.intel=0;if(st.mk&&!st.mk.bk){st.mk.bk=1;['b1','b2','b3'].forEach(k=>{if(ITEMS[k]){st.mk.price[k]=Math.round(ITEMS[k].base*1.6);st.mk.stock[k]=Math.round(eqOf(k)/1.8)}})}if(!st.lib)st.lib={bought:0,card:false};if(st.books){Object.keys(st.books).forEach(k=>{if(st.books[k])st.inv[k]=(st.inv[k]||0)+1});delete st.books}if(!st.bookCd)st.bookCd={};if(!st.medCd)st.medCd={};if(!st.drug)st.drug={until:0,tox:0,at:0};if(st.beat===undefined)st.beat=null;if(st.god===undefined)st.god=null;if(st.stats&&st.stats.donated===undefined)st.stats.donated=0;if(!st.focus)st.focus={};if(!st.visits)st.visits={};if(!st.shopBuys)st.shopBuys={};for(const id in ITEMS){if(!st.mk.price[id]){st.mk.price[id]=ITEMS[id].base;st.mk.book[id]=null}}
  {const mk=st.mk;if(!mk.stock)mk.stock={};if(!mk.dem)mk.dem={};if(!mk.sup)mk.sup={};if(!mk.ev)mk.ev=[];for(const id in ITEMS){if(mk.stock[id]===undefined)mk.stock[id]=eqOf(id);if(mk.dem[id]===undefined)mk.dem[id]=1;if(mk.sup[id]===undefined)mk.sup[id]=1}}
+ for(const id in ITEMS){if(st.mk.price[id]===undefined)st.mk.price[id]=ITEMS[id].base;if(st.mk.book[id]===undefined)st.mk.book[id]=null}
  let moved=false;for(const id in ITEMS){const b=ITEMS[id].base,p=st.mk.price[id];if(p<b*.4||p>b*2.2){st.mk.price[id]=Math.round(clamp(p,b*.4,b*2.2));st.mk.book[id]=null;moved=true}}
- if(!st.mk.orders)st.mk.orders=[];if(![1,10,20].includes(st.speed))st.speed=10;if(st.effort===undefined)st.effort=EFFORT_CAP;if(Object.values(st.mk.book).some(b=>!b))refreshBooks(st);
+ if(!st.mk.orders)st.mk.orders=[];if(![1,10].includes(st.speed))st.speed=10;if(st.effort===undefined)st.effort=EFFORT_CAP;if(Object.values(st.mk.book).some(b=>!b))refreshBooks(st);
  const d=fresh();['paths','crime','jail','enf','ach','mer','stay','profile'].forEach(k=>{if(!st[k])st[k]=d[k]});st.stats=Object.assign(d.stats,st.stats);if(!st.cont)st.cont=[];if(st.contNext===undefined)st.contNext=0;if(!st.paths.unlocked)st.paths.unlocked={};st.paths.unlocked.gather=true;if(st.paths.used===undefined)st.paths.used=!!(st.paths.active&&st.paths.active!=='gather');if(!st.paths.active)st.paths.active='gather';
  for(const k in JOBS){if(!st.skills[k])st.skills[k]={lvl:1,xp:0};if(st.tools[k]===undefined)st.tools[k]=0}
  if(!st.edu.prog)st.edu.prog={};COURSES.forEach(c=>{if(st.edu.done[c.id])st.edu.prog[c.id]=c.mods.length;else if(st.edu.prog[c.id]>=c.mods.length)st.edu.done[c.id]=true});
@@ -936,7 +954,7 @@ const ui={det:{},tab:'home',sel:'coal',mcat:'Ore',qSell:'1',pList:'',qBuy:'1',pB
 function save(){if(window.__noSave)return;try{S.real=Date.now();localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 function load(){try{let r=localStorage.getItem(KEY);if(r){const o=JSON.parse(r);if(o&&o.v===2){if(o.mv!==3){const OM=o.mv===2?['welcome','sell','eat','skill','roof','slot','trade','gear','loadout','punch','gym','dig','books','brawler','street','pick','first']:['welcome','sell','eat','skill','roof','slot','gear','loadout','punch','gym','books','street','pick','first'],dn=OM.slice(0,o.mis);let k=MISSIONS.findIndex(m=>!dn.includes(m.id));o.mis=k<0?MISSIONS.length:k;o.mv=3}return ensure(Object.assign(fresh(),o))}}
  r=localStorage.getItem(OLD);if(r){const o=JSON.parse(r),st=fresh();
-  ['t','speed','money','energy','hunger','spent','skills','tools','inv','home','owned','behind','mis','log'].forEach(k=>{if(o[k]!==undefined)st[k]=o[k]});if(![1,10,20].includes(st.speed))st.speed=20;
+  ['t','speed','money','energy','hunger','spent','skills','tools','inv','home','owned','behind','mis','log'].forEach(k=>{if(o[k]!==undefined)st[k]=o[k]});if(![1,10].includes(st.speed))st.speed=10;
   st.stats=Object.assign(st.stats,o.stats||{});st.log.unshift({t:st.t,m:'Your save was carried over to the new version.'});return ensure(st)}}catch(e){}return null}
 
 
@@ -982,6 +1000,10 @@ function levelModal(L1,got){if(ui.title||ui.end)return;const m=document.getEleme
  const here=LVL_UNLOCKS.filter(u=>u[0]===L1).map(u=>u[1]),nx=LVL_UNLOCKS.find(u=>u[0]>L1);
  openModal(`<h2>Level ${L1}</h2><p class="muted">Rank: <b>${rankOf(L1)}</b></p>${got.length?`<div class="sec">Reward</div><div>${got.map(esc).join('<br>')}</div>`:''}${here.length?`<div class="sec">Unlocked now</div><div>${here.map(esc).join('<br>')}</div>`:''}${nx?`<div class="sec">Next unlock, level ${nx[0]}</div><div class="muted">${esc(nx[1])}</div>`:''}<div class="btns" style="margin-top:12px"><button class="btn pri" data-act="closemodal">Continue</button></div>`)}
 function levelCheck(L0){const L1=plevel(S.spent).L;if(L1>L0){const from=(S.rewTo===undefined?L0:S.rewTo),got=[];for(let L=from+1;L<=L1;L++){const t=lvlReward(L);if(t)got.push((L1>L0+1?'Level '+L+': ':'')+t)}S.rewTo=Math.max(S.rewTo||0,L1);toast('Level '+L1+'. Rank: '+rankOf(L1),'level');fxFlash('level');for(const k in JOBS)if(JOBS[k].lvl>L0&&JOBS[k].lvl<=L1)toast(JOBS[k].n+' is now unlocked.','gold');for(const id in PRIZE_LV)if(PRIZE_LV[id]>L0&&PRIZE_LV[id]<=L1){const pz=PRIZES.find(x=>x.id===id);if(pz)toast('Prize fights unlocked: '+pz.n+'.','gold')}try{levelModal(L1,got)}catch(e){}}}
+const SOFT1=300,SOFT2=600;
+const gToday=()=>S.gy&&S.gy.d===dayNo()?S.gy.n:0;
+const yieldF=()=>{const g=gToday();return g>=SOFT2?.9:g>=SOFT1?.95:1};
+const gDay=n=>{S.gy={d:dayNo(),n:gToday()+n}};
 function work(id,times){
  if(hospBlock())return;
  if(JOBS[id].special)return teach(id,times);
@@ -992,8 +1014,8 @@ function work(id,times){
   if(fe&&S.energy<fe){noEn=true;break}
   if(used()>=store()){full=true;break}
   S.effort-=cost;S.spent+=cost*2;if(fe){S.energy-=fe;S.spent+=fe}
-  const T=tierOf(S.skills[id].lvl);let size=rollSize(T.min,T.max);if(Math.random()<mer('lucky')*0.02)size*=2;const item=rollDrop(id);
-  S.inv[item]=(S.inv[item]||0)+size;found[item]=(found[item]||0)+size;S.stats.gathered+=size;S.stats.shifts++;n++;addSkill(id);
+  const T=tierOf(S.skills[id].lvl);let size=rollSize(T.min,T.max);if(Math.random()<mer('lucky')*0.02)size*=2;const yf=yieldF();if(yf<1)size=Math.max(1,Math.floor(size*yf+Math.random()));const item=rollDrop(id);
+  S.inv[item]=(S.inv[item]||0)+size;found[item]=(found[item]||0)+size;S.stats.gathered+=size;gDay(size);S.stats.shifts++;n++;addSkill(id);
  }
  if(!n){toast(full?'Storage is full. Sell or eat something first.':noEn?'Not enough energy. A focused shift costs '+FOCUS_ENERGY+' energy.':'Not enough effort. A shift costs '+cost+'.','bad');return}
  const txt=Object.entries(found).map(([k,v])=>ITEMS[k].n+' x'+v).join(', ');
@@ -1039,7 +1061,16 @@ function shopBuy(sid,id,n){const sh=SHOPS.find(s=>s.id===sid),si=shopItem(sid,id
 const bids=id=>S.mk.book[id].bids.filter(o=>o.q>0).sort((a,b)=>b.p-a.p);
 const askList=id=>S.mk.book[id].asks.filter(o=>o.q>0).sort((a,b)=>a.p-b.p);
 const fallback=id=>Math.floor(S.mk.price[id]*(0.6+perk('haggle')));
-const MASS={Book:2,Ore:6,Farm:6,Forage:6,Medical:3,Weapon:2,Armour:2,Loot:1.2};
+/* city fund: tax pays for a price floor */
+const FUND_SEED=20000000,CITY_CAP=100,FLOOR_PCT=0.6,TAX_BURN=1/3;
+const dayNo=()=>Math.floor(S.t/1440);
+function toFund(tax){tax=Math.round(tax);if(tax<=0)return;const f=Math.round(tax*(1-TAX_BURN));S.fund=(S.fund||0)+f;S.burned=(S.burned||0)+(tax-f)}
+const cityCap=()=>Math.floor(CITY_CAP*clamp((S.fund||0)/FUND_SEED,0,1));
+const cityUsed=()=>S.cityD&&S.cityD.d===dayNo()?S.cityD.n:0;
+const cityRoom=()=>Math.max(0,cityCap()-cityUsed());
+const floorP=id=>Math.floor(ITEMS[id].base*(FLOOR_PCT+perk('haggle')));
+function cityTop(id,n){const per=Math.max(0,floorP(id)-fallback(id));if(!per||n<=0)return{per:0,units:0,pay:0};const units=Math.min(n,cityRoom(),Math.floor((S.fund||0)/per));return{per,units,pay:units*per}}
+const MASS={Book:2,Ore:6,Farm:6,Forage:6,Refined:3,Medical:3,Weapon:2,Armour:2,Loot:1.2};
 function eqOf(id){const x=ITEMS[id];return Math.max(3,Math.round(x.scale*(MASS[x.cat]||2)))}
 const evMul=(id,k)=>{let m=1;for(const e of S.mk.ev)if(e.until>S.t&&(e.item===id||e.cat===ITEMS[id].cat))m*=e[k];return m};
 const BOOK_DM=1.8,dmOf=id=>(S.mk.dem[id]||1)*evMul(id,'dm')*(ITEMS[id].book?BOOK_DM:1),smOf=id=>(S.mk.sup[id]||1)*evMul(id,'sm');
@@ -1049,12 +1080,12 @@ const targetP=id=>{const b=ITEMS[id].base;return clamp(b*pressure(id,stockOf(id)
 function impact(id,n,dir){const x=ITEMS[id],s0=stockOf(id),s1=clamp(s0+(dir<0?n:-n),0,eqOf(id)*8),r=clamp(pressure(id,s1)/pressure(id,s0),.6,1.6);S.mk.stock[id]=s1;S.mk.price[id]=Math.round(clamp(S.mk.price[id]*r,x.base*.4,x.base*2.2))}
 function quickQuote(id,n){const fb=fallback(id),k=1-taxR();let left=n,gross=0;const parts=[];
  for(const o of bids(id)){if(left<=0||o.p*k<=fb)break;const take=Math.min(left,o.q);parts.push({o,take});gross+=o.p*take;left-=take}
- const tax=Math.round(gross*taxR());return{parts,gross,tax,game:left,fb,gameTotal:left*fb,net:gross-tax+left*fb}}
-function settle(id,n,p){const g=p*n,tax=Math.round(g*taxR());gain(g-tax);S.stats.tax+=tax;S.stats.sales++;S.stats.sold+=n;
+ const tax=Math.round(gross*taxR()),top=cityTop(id,left);return{parts,gross,tax,game:left,fb,gameTotal:left*fb,top,net:gross-tax+left*fb+top.pay}}
+function settle(id,n,p){const g=p*n,tax=Math.round(g*taxR());gain(g-tax);S.stats.tax+=tax;toFund(tax);S.stats.sales++;S.stats.sold+=n;
  addLog('Sold '+n+' '+ITEMS[id].n+' at '+fmt(p)+' each. Tax '+fmt(tax)+'. Received '+fmt(g-tax)+'.')}
 function quickSell(id,n){const own=S.inv[id]||0;if(!own)return toast('You have none to sell.','bad');n=qty(n,own);
  const q=quickQuote(id,n);q.parts.forEach(x=>x.o.q-=x.take);takeInv(id,n);
- gain(q.net);S.stats.tax+=q.tax;S.stats.sales++;S.stats.sold+=n;impact(id,n,-1);
+ gain(q.net);S.stats.tax+=q.tax;toFund(q.tax);if(q.top.units){S.fund-=q.top.pay;S.cityD={d:dayNo(),n:cityUsed()+q.top.units}}S.stats.sales++;S.stats.sold+=n;impact(id,n,-1);
  addLog('Quick sold '+n+' '+ITEMS[id].n+'. Tax '+fmt(q.tax)+'. Received '+fmt(q.net)+'.');toast('Sold '+n+' '+ITEMS[id].n+' for '+fmt(q.net))}
 function listItem(id,n,p){const own=S.inv[id]||0;if(!own)return toast('You have none to list.','bad');n=qty(n,own);if(!(p>=1))return toast('Enter a price.','bad');
  takeInv(id,n);let left=n,instant=0;
@@ -1120,7 +1151,7 @@ const wsOpen=()=>wsReq().every(r=>r[1]>=r[2]);
 function craft(id){const r=RECIPES.find(x=>x.id===id);if(!wsOpen())return;if(S.energy<r.cost)return toast('Crafting costs '+r.cost+' energy.','bad');const fee=Math.round(ITEMS[r.out].base*r.n*commR());if(S.money<fee)return toast('The workshop commission is '+fmt(fee)+'.','bad');
  for(const k in r.inp)if((S.inv[k]||0)<r.inp[k])return toast('Missing '+ITEMS[k].n+'.','bad');
  if(used()-Object.values(r.inp).reduce((a,b)=>a+b,0)+r.n>store())return toast('Not enough storage.','bad');
- const L0=plevel(S.spent).L;S.energy-=r.cost;S.spent+=r.cost;pay(fee);for(const k in r.inp)takeInv(k,r.inp[k]);S.inv[r.out]=(S.inv[r.out]||0)+r.n;S.stats.crafted+=r.n;
+ const L0=plevel(S.spent).L;S.energy-=r.cost;S.spent+=r.cost;pay(fee);toFund(fee);for(const k in r.inp)takeInv(k,r.inp[k]);S.inv[r.out]=(S.inv[r.out]||0)+r.n;S.stats.crafted+=r.n;
  toast('Crafted '+r.n+' '+ITEMS[r.out].n);addLog('Crafted '+r.n+' '+ITEMS[r.out].n+'.');levelCheck(L0)}
 
 /* housing */
@@ -1131,9 +1162,10 @@ const homeNeed=h=>'Reach level '+h.lvl+', or live one full day in the '+HOMES.fi
 function rentHome(id){const h=HOMES.find(x=>x.id===id);if(!homeOpen(h))return toast(h.n+' is locked. '+homeNeed(h),'bad');if(S.money<h.rent)return toast('Not enough cash for the first day.','bad');pay(h.rent);S.stats.rent+=h.rent;S.home=id;S.behind=false;S.energy=Math.min(S.energy,cap());addLog('Moved into the '+h.n+' (rent '+fmt(h.rent)+' per day).');toast('Moved into the '+h.n)}
 function buyHome(id){const h=HOMES.find(x=>x.id===id);if(!homeOpen(h))return toast(h.n+' is locked. '+homeNeed(h),'bad');if(S.money<h.price)return toast('Not enough cash.','bad');pay(h.price);S.owned[id]=true;addLog('Bought the '+h.n+' for '+fmt(h.price)+'.');toast('You own the '+h.n+'. Move in, or rent it out.','gold')}
 function moveIn(id){if(S.rent&&S.rent[id]&&S.rent[id].on)evictTenant(id,true);S.home=id;S.behind=false;S.energy=Math.min(S.energy,cap());addLog('Moved into the '+(HOMES.find(x=>x.id===id)||{}).n+'.');toast('Moved in.')}
-function sellHome(id){const h=HOMES.find(x=>x.id===id);if(S.rent&&S.rent[id])evictTenant(id,true);delete S.owned[id];if(S.home===id)S.home='room';gain(sellNet(h));S.energy=Math.min(S.energy,cap());addLog('Sold the '+h.n+' for '+fmt(sellNet(h))+' after tax.');toast('Sold the '+h.n)}
+function sellHome(id){const h=HOMES.find(x=>x.id===id);if(S.rent&&S.rent[id])evictTenant(id,true);delete S.owned[id];if(S.home===id)S.home='room';gain(sellNet(h));toFund(Math.round(h.price*0.9*taxR()));S.energy=Math.min(S.energy,cap());addLog('Sold the '+h.n+' for '+fmt(sellNet(h))+' after tax.');toast('Sold the '+h.n)}
 function payNow(){const h=H(),a=S.owned[h.id]?upkeep(h):h.rent;if(S.money<a)return toast('Not enough cash.','bad');pay(a);S.stats.rent+=a;S.behind=false;toast('Upkeep paid. Bonuses are back.')}
-function dayRollover(){S.shopBuys={};S.lib={bought:0,card:false};try{rentDay()}catch(e){}const h=H(),own=!!S.owned[h.id],a=own?upkeep(h):h.rent;
+function histDay(){if(!S.mk.hist)S.mk.hist={};for(const id in ITEMS){const a=S.mk.hist[id]||(S.mk.hist[id]=[]);a.push(S.mk.price[id]);if(a.length>14)a.shift()}}
+function dayRollover(){try{histDay()}catch(e){}S.shopBuys={};S.lib={bought:0,card:false};try{rentDay()}catch(e){}const h=H(),own=!!S.owned[h.id],a=own?upkeep(h):h.rent;
  if(S.money>=a){pay(a);S.stats.rent+=a;S.behind=false;S.stay[h.id]=(S.stay[h.id]||0)+1;addLog((own?'Upkeep ':'Rent ')+fmt(a)+' paid for the '+h.n+'.')}
  else if(!own&&h.id!=='room'){S.home='room';addLog('Could not pay rent. You were moved to the shared room.');toast('Could not pay rent. Moved to the shared room.','bad')}
  else if(own){S.behind=true;addLog('Could not pay upkeep. Home bonuses are paused.');toast('Upkeep unpaid. Home bonuses paused.','bad')}
@@ -1295,7 +1327,7 @@ function itemInfo(id){const x=ITEMS[id],l=[];
  if(x.dmg)l.push(['Damage',x.dmg+' ('+x.slot+' slot)']);if(x.prot)l.push(['Protection',x.prot+'% ('+x.slot+' slot)']);if(x.req)l.push(['Required level',x.req+(plevel(S.spent).L<x.req?' (you are level '+plevel(S.spent).L+')':'')]);if(x.med){l.push(['Restores',x.med.pct+'% life']);l.push(['Hospital','-'+x.med.cut+' min per use']);l.push(['Cooldown',x.med.cd+' min'])}if(x.drug){l.push(['Energy','+'+x.drug.energy]);l.push(['Effect','Gym gains -15% for '+gm(x.drug.mins)]);l.push(['Overdose risk if used now',Math.round(drugRisk(id)*100)+'%'])}l.push(['Base value',fmt(x.base)]);
  return `<div class="info"><h3>${sw(id)}${x.n}</h3><p>${x.desc}</p>${kv(l)}</div>`}
 const infoBox=()=>ui.info?`<section class="panel"><h2><span>Item details</span><button class="btn sm" data-act="info" data-id="${ui.info}">Close</button></h2><div class="body">${itemInfo(ui.info)}</div></section>`:'';
-function updateCd(){const r=(60-S.t%60)/S.speed*60;document.querySelectorAll('.cdShop').forEach(e=>e.textContent='Restocks in '+mm(r));
+function updateCd(){if(typeof updateCraft==='function')updateCraft();const r=(60-S.t%60)/S.speed*60;document.querySelectorAll('.cdShop').forEach(e=>e.textContent='Restocks in '+mm(r));
  const c=S.edu.cur;document.querySelectorAll('.cdEdu').forEach(e=>e.textContent=c?mm((c.end-S.t)/S.speed*60)+' left':'');document.querySelectorAll('.cdJail').forEach(e=>e.textContent=jailed()?mm((S.jail.until-S.t)/S.speed*60)+' left':'');document.querySelectorAll('.cdHosp').forEach(e=>e.textContent=hospitalised()?mm((S.hosp.until-S.t)/S.speed*60)+' left':'')}
 function refreshWork(){document.querySelectorAll('.wmax').forEach(e=>{const id=e.dataset.id;if(!JOBS[id])return;const cost=jobCost(id),fi=JOBS[id].special?null:focusItem(id),can=Math.min(Math.floor(S.effort/cost),fi?Math.floor(S.energy/FOCUS_ENERGY):1e9),t=e.dataset.lbl+' max ('+can+')';if(e.textContent!==t)e.textContent=t})}
 function setT(id,v){const e=document.getElementById(id);if(e&&e.textContent!==v)e.textContent=v}
@@ -1933,7 +1965,7 @@ const GUIDE=[
   ['What are merits?','Achievements award merits: 1 for medium, 2 for hard, 3 for honors. Spend them in the Achievements tab on enhancements such as more effort cap, lucky finds and lower tax.'],
   ['How much do upgrades cost?','An enhancement costs its next level in merits, so 1, then 2, then 3, and so on. You can reset all enhancements to refund every merit.']]],
  ['time','Time and speed',()=>[
-  ['How does game time work?','One real minute is some number of game minutes, set by the speed control in the top right: Real time, 10x or 20x. Regeneration, rent and market moves all follow game time.'],
+  ['How does game time work?','One real minute is some number of game minutes, set by the speed control in the top right: Real time or 10x. Regeneration, rent and market moves all follow game time.'],
   ['What happens while I am away?','When you come back, the game catches up the time you missed, up to two game days, so effort and energy refill and rent is charged.']]],
  ['tips','Tips for new players',()=>[
   ['Early game','Work farming until the first missions are done, eat when hungry and rent the Studio as soon as you can.'],
@@ -1986,6 +2018,7 @@ const QR=(()=>{
 /* title screen, modal, backup, feedback */
 /* What is new: add one entry per update at the top. The title screen and the one-time pop-up read the entry for VERSION. */
 const CHANGES=[
+  ['78',['New Crafting tab, open to everyone: Sawmill, Cookhouse, Forge, Tailor and Herbalist turn raw goods into planks, flour, bread, stew, honey cake, ingots, steel, fabric, varnish, tinctures and tonics','Each item takes game time. Batches hold up to 50, you collect items as they finish and start the next batch yourself. The Cookhouse and Forge need fire: wood burns 1 hour, coal 3','A crafting skill makes everything faster, up to 40% at level 10','Raw food now fills about half as much as before. Bread, stew and honey cake fill far more than the raw goods they are made from','Herbal tonic, Small medkit and Medkit are worth a little more','City fund: two thirds of all tax goes into a fund and a third is destroyed. The city tops up quick sells to 60% of an item normal price when the market falls below that, up to 100 items a day','The market shows how many units are listed and a price history, and heavy gathering in one day gives slightly less','Game speed is now Real time or 10x. 20x is gone','New City missions: On the board and Refine something'],'Crafting'],
   ['77',['New Leaderboard tab: join to show your name, level, net worth and total earned, and see the top 50 by net worth, level or total earned. Needs an account, and scores are not verified yet','Every mission line has a Track this line button that pins it to the tracker at the top','The Win the pot mission now comes right after A new trade, so it no longer waits for level 5 on its own'],'Leaderboard'],
   ['76',['Prize fights now unlock by pool: the $100 pool at level 5, the $500 pool at level 10 and the $1,000 pool at level 15','The Win the pot mission now asks you to reach level 5 first'],'Prize pool levels'],
   ['75',['New level-up screen: shows your reward, what unlocked and what comes next','Prize fight opponents now unlock by level: the tougher fighters in each pool are locked until you reach them, and you are told when one opens','Clearer message when cloud saves fail because of a permission problem'],'Level-up screen'],
@@ -2486,7 +2519,7 @@ function tabSettings(){
  ${tgl('calm','Reduce motion','Turns off most animations and transitions.')}${tgl('fx','Screen flashes and confetti','Level up and big win effects.')}${tgl('cashanim','Cash count-up animation','Off shows your cash instantly.')}
  <div class="setrow col"><div class="setl"><b>Notification length</b></div><small class="muted">How long pop-up messages stay on screen.</small>${segB('toast',[['s','Short'],['n','Normal'],['l','Long']])}</div></div></section></div>
  <div class="grid2"><section class="panel"><h2>Game</h2><div class="body">
- <div class="setrow col"><div class="setl"><b>Time speed</b></div><small class="muted">How fast game time runs. Timers like hospital and cooldowns are game minutes.</small>${[['1','Real time'],['10','10x'],['20','20x']].map(([v,l])=>0).length?`<div class="qrowc">${[[1,'Real time'],[10,'10x'],[20,'20x']].map(([v,l])=>`<button class="chip qchip ${S.speed===v?'on':''}" data-setk="speed" data-setv="${v}">${l}</button>`).join('')}</div>`:''}</div>
+ <div class="setrow col"><div class="setl"><b>Time speed</b></div><small class="muted">How fast game time runs. Timers like hospital and cooldowns are game minutes.</small>${[['1','Real time'],['10','10x']].map(([v,l])=>0).length?`<div class="qrowc">${[[1,'Real time'],[10,'10x']].map(([v,l])=>`<button class="chip qchip ${S.speed===v?'on':''}" data-setk="speed" data-setv="${v}">${l}</button>`).join('')}</div>`:''}</div>
  ${tgl('wn','Show "What is new" after updates','A short pop-up the first time you load a new version.')}</div></section>
  ${acctPanel()}
  <section class="panel"><h2>Data and help</h2><div class="body"><p class="muted small">Your progress saves automatically in this browser. Make a backup before you clear site data or switch devices.</p>
@@ -2512,11 +2545,11 @@ Object.assign(PI,{car:'<path d="M4 11l2-5h12l2 5h1.5v6H20v2h-3v-2H7v2H4v-2H2.5v-
  badge:'<path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17l-6.1 3.6 1.4-6.8L2.2 9.1l6.9-.8z"/>',
  lock:'<path fill-rule="evenodd" d="M7 10V7a5 5 0 0 1 10 0v3h2v12H5V10zm2 0h6V7a3 3 0 0 0-6 0z"/>',
  path:'<path d="M12 2l5 5h-4v5.6l5.7 5.7L21 16v6h-6l2.3-2.3L12 14.4l-5.3 5.3L9 22H3v-6l2.3 2.3L11 12.6V7H7z"/>'});
-const NAVI={dealership:'bag',garage:'wrench',circuit:'path',missions:'badge',home:'house',guide:'info',profile:'user',settings:'cog',jobs:'brief',education:'edu',workshop:'wrench',city:'hall',market:'market',inventory:'bag',library:'book',charity:'heart',hospital:'cross',gym:'gym',loadout:'shield',brawl:'fist',crime:'skull',bounties:'badge',jail:'lock',housing:'house',rentals:'house',paths:'path',ach:'cup',leaderboard:'cup'};
+const NAVI={dealership:'bag',garage:'wrench',circuit:'path',missions:'badge',home:'house',guide:'info',profile:'user',settings:'cog',jobs:'brief',education:'edu',workshop:'wrench',crafting:'wrench',city:'hall',market:'market',inventory:'bag',library:'book',charity:'heart',hospital:'cross',gym:'gym',loadout:'shield',brawl:'fist',crime:'skull',bounties:'badge',jail:'lock',housing:'house',rentals:'house',paths:'path',ach:'cup',leaderboard:'cup'};
 const nic=k=>`<svg class="ni" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor">${PI[NAVI[k]]||''}</svg>`;
 let _navc={};try{_navc=JSON.parse(localStorage.getItem('lc-navc')||'{}')}catch(e){}
 groups=function(){const P=S.paths.unlocked,law=[];if(P.criminal)law.push(['crime','Crime']);if(P.enf)law.push(['bounties','Enforcer']);law.push(['jail','Jail']);
- return [['',[['home','Home'],['missions','Missions'],['profile','Profile']]],['Work',[['jobs','Jobs'],['education','Education'],['workshop','Workshop']]],['Trade',[['city','City'],['market','Market'],['inventory','Inventory']]],['City services',[['library','Library'],['hospital','Hospital'],['charity','Charity']]],['Fight',[['gym','Gym'],['loadout','Loadout'],['brawl','Brawl']]],['Cars',[['dealership','Dealership'],['garage','Garage'],['circuit','Circuit']]],['Crime and law',law],['Living',[['housing','Housing'],['rentals','Rentals'],['paths','Paths'],['ach','Achievements'],['leaderboard','Leaderboard']]]]};
+ return [['',[['home','Home'],['missions','Missions'],['profile','Profile']]],['Work',[['jobs','Jobs'],['education','Education'],['workshop','Workshop'],['crafting','Crafting']]],['Trade',[['city','City'],['market','Market'],['inventory','Inventory']]],['City services',[['library','Library'],['hospital','Hospital'],['charity','Charity']]],['Fight',[['gym','Gym'],['loadout','Loadout'],['brawl','Brawl']]],['Cars',[['dealership','Dealership'],['garage','Garage'],['circuit','Circuit']]],['Crime and law',law],['Living',[['housing','Housing'],['rentals','Rentals'],['paths','Paths'],['ach','Achievements'],['leaderboard','Leaderboard']]]]};
 function navBadge(k,ms,done){
  if(k==='home'&&trkCur('main')&&trkCur('main').cond())return '<i class="dot" title="Mission ready"></i>';
  if(k==='missions'&&allCur().some(x=>x.k!=='main'&&x.m.cond()))return '<i class="dot" title="Mission ready"></i>';
@@ -2755,7 +2788,7 @@ async function lbLoad(force){if(LB.busy)return;if(!force&&LB.rows&&Date.now()-LB
  LB.busy=false;if(ui.tab==='leaderboard'){ui.dirty=true;renderMain()}}
 async function lbPush(){if(!AUTH||!S.lbOn)return false;try{await sbRest('POST','/rest/v1/leaderboard?on_conflict=user_id',{user_id:AUTH.uid,name:String(S.name||'Player').slice(0,24)||'Player',level:plevel(S.spent).L,net_worth:Math.max(0,Math.floor(netWorth()/100)),earned:Math.max(0,Math.floor(S.stats.earned/100)),updated_at:new Date().toISOString()});LB.err='';return true}catch(e){LB.err=e.message;return false}}
 async function lbLeave(){if(!AUTH)return;try{await sbRest('DELETE','/rest/v1/leaderboard?user_id=eq.'+AUTH.uid)}catch(e){LB.err=e.message}}
-function tabLeaderboard(){lbLoad(false);
+function tabLeaderboard(){S.lbSeen=true;lbLoad(false);
  const me=AUTH?AUTH.uid:null,rows=LB.rows||[];
  const join=!AUTH?`<p class="muted">Sign in from the title screen or Settings to join the leaderboard.</p><div class="btns"><button class="btn pri" data-act="modal" data-m="account">Sign in or create account</button></div>`
   :S.lbOn?`<p class="muted">You are on the leaderboard as <b>${esc(S.name)}</b>. Your name, level, net worth and total earned are public. Change your name in the Profile tab.</p><div class="btns"><button class="btn" data-lb="leave">Leave the leaderboard</button></div>`
@@ -2770,6 +2803,81 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-lb]'
  if(a==='join'){S.lbOn=true;save();const ok=await lbPush();toast(ok?'You are on the leaderboard.':'Could not join: '+LB.err,ok?'gold':'bad');if(!ok)S.lbOn=false;save();LB.rows=null;lbLoad(true);ui.dirty=true;renderMain();return}
  if(a==='leave'){S.lbOn=false;save();await lbLeave();toast('You left the leaderboard.');LB.rows=null;lbLoad(true);ui.dirty=true;renderMain()}});
 setInterval(()=>{if(AUTH&&S.lbOn&&!ui.title)lbPush()},120000);
+
+/* v78: tier 1 crafting, city fund panel, price history */
+const STATIONS=[
+ {id:'sawmill',n:'Sawmill',fire:false,blurb:'Saw wood into planks.'},
+ {id:'cookhouse',n:'Cookhouse',fire:true,blurb:'Mill, bake and stew. Needs a fire.'},
+ {id:'forge',n:'Forge',fire:true,blurb:'Smelt ore into ingots and steel. Needs a fire.'},
+ {id:'tailor',n:'Tailor',fire:false,blurb:'Weave cloth and refine resin.'},
+ {id:'herbalist',n:'Herbalist',fire:false,blurb:'Brew herbs and berries into tinctures and tonics.'}];
+const REF=[
+ {st:'sawmill',out:'plank',inp:{wood:2},min:6},
+ {st:'cookhouse',out:'flour',inp:{wheat:3},min:6},
+ {st:'cookhouse',out:'bread',inp:{flour:1,eggs:1},min:10},
+ {st:'cookhouse',out:'stew',inp:{veg:2,eggs:1,milk:1},min:15},
+ {st:'cookhouse',out:'cake',inp:{flour:2,honey:1,eggs:1},min:15},
+ {st:'forge',out:'ironi',inp:{iron:2},min:12},
+ {st:'forge',out:'copperi',inp:{copper:2},min:12},
+ {st:'forge',out:'zinci',inp:{zinc:2},min:15},
+ {st:'forge',out:'silveri',inp:{silver:2},min:20},
+ {st:'forge',out:'goldb',inp:{gold:2},min:30},
+ {st:'forge',out:'steel',inp:{ironi:2,coal:1},min:30},
+ {st:'tailor',out:'fabric',inp:{cloth:3},min:8},
+ {st:'tailor',out:'varnish',inp:{resin:2},min:15},
+ {st:'herbalist',out:'tincture',inp:{herbs:3,berries:1},min:12},
+ {st:'herbalist',out:'tonic',inp:{herbs:3,berries:2},min:12}];
+REF.forEach(r=>r.id=r.out);
+const FUELV={wood:60,coal:180},BATCH_MAX=50;
+const CSK=[0,500,1500,4000,9000,20000,40000,80000,150000,300000],CSAVE=[0,.03,.06,.08,.10,.16,.22,.28,.34,.40];
+const cxp=()=>S.cf.xp||0;
+const clvl=()=>{let l=1;CSK.forEach((v,i)=>{if(cxp()>=v)l=i+1});return l};
+const cSave=()=>CSAVE[clvl()-1];
+const perOf=r=>r.min*(1-cSave());
+const gmin=m=>{m=Math.round(m);return m<60?m+' min':Math.floor(m/60)+'h'+(m%60?' '+(m%60)+'m':'')};
+const stOf=id=>STATIONS.find(s=>s.id===id);
+const madeOf=j=>Math.min(j.n,Math.max(0,Math.floor((S.t-j.t0)/j.per+1e-9)));
+function cStart(rid){const r=REF.find(x=>x.id===rid);if(!r)return;const st=stOf(r.st);const n=clamp(Math.floor(Number(ui.cq))||1,1,BATCH_MAX);
+ const j=S.cf.job[r.st];if(j&&j.got<j.n)return toast('Collect or cancel the current '+st.n+' batch first.','bad');
+ for(const k in r.inp){if((S.inv[k]||0)<r.inp[k]*n)return toast('You need '+r.inp[k]*n+' '+ITEMS[k].n+' for '+n+'.','bad')}
+ const per=perOf(r),need=st.fire?Math.ceil(per*n):0;
+ if(need>S.cf.fuel)return toast('Not enough fuel. This batch needs '+gmin(need)+' of fire. Add wood (1 hour) or coal (3 hours).','bad');
+ for(const k in r.inp)takeInv(k,r.inp[k]*n);S.cf.fuel-=need;
+ S.cf.job[r.st]={rid:r.id,n,t0:S.t,per,got:0,fuel:need};
+ addLog('Started '+n+' '+ITEMS[r.out].n+' at the '+st.n+'.');toast('Started '+n+' '+ITEMS[r.out].n+'. Takes '+gmin(per*n)+' of game time.')}
+function cCollect(stid){const j=S.cf.job[stid];if(!j)return;const r=REF.find(x=>x.id===j.rid),ready=madeOf(j)-j.got;
+ if(ready<=0)return toast('Nothing is ready yet.','bad');const take=Math.min(ready,store()-used());
+ if(take<=0)return toast('Storage is full. Sell or eat something first.','bad');
+ const l0=clvl();S.inv[r.out]=(S.inv[r.out]||0)+take;j.got+=take;S.cf.xp=cxp()+take*ITEMS[r.out].v;S.stats.crafted+=take;
+ if(j.got>=j.n)delete S.cf.job[stid];
+ addLog('Collected '+take+' '+ITEMS[r.out].n+'.');toast('Collected '+take+' '+ITEMS[r.out].n+'.');
+ if(clvl()>l0)toast('Crafting skill '+clvl()+'. Crafting is '+Math.round(cSave()*100)+'% faster.','gold');ui.dirty=true}
+function cCancel(stid){const j=S.cf.job[stid];if(!j)return;const r=REF.find(x=>x.id===j.rid),m=madeOf(j),rem=j.n-m;if(rem<=0)return toast('This batch has already finished. Collect it.','bad');
+ for(const k in r.inp)S.inv[k]=(S.inv[k]||0)+r.inp[k]*rem;S.cf.fuel+=Math.round(j.fuel*rem/j.n);j.n=m;if(j.got>=j.n)delete S.cf.job[stid];
+ toast('Batch cancelled. Unused materials and fuel returned.')}
+function cFuel(item,n){const own=S.inv[item]||0;n=n>0?Math.min(n,own):own;if(!n)return toast('You have no '+ITEMS[item].n.toLowerCase()+'.','bad');
+ takeInv(item,n);S.cf.fuel+=n*FUELV[item];toast('Added '+n+' '+ITEMS[item].n.toLowerCase()+': '+gmin(n*FUELV[item])+' of fire.')}
+function updateCraft(){document.querySelectorAll('.cJob').forEach(e=>{const j=S.cf&&S.cf.job[e.dataset.st];if(!j)return;const m=madeOf(j),left=Math.max(0,(j.n*j.per-(S.t-j.t0))/S.speed*60);
+ const t=e.querySelector('.cTxt'),f=e.querySelector('.cFill');if(t)t.textContent=m+' of '+j.n+' made, '+(j.got?j.got+' collected, ':'')+(m>=j.n?'done':mm(left)+' left');if(f)f.style.width=Math.min(100,m/j.n*100+((S.t-j.t0)/j.per-m)/j.n*100*(m<j.n?1:0))+'%'})}
+function jobCard(st){const j=S.cf.job[st.id];if(!j)return '<p class="muted small">Idle.</p>';const r=REF.find(x=>x.id===j.rid),m=madeOf(j),rd=m-j.got;
+ return `<div class="cJob" data-st="${st.id}"><div class="row"><span>${sw(r.out)}<b>${ITEMS[r.out].n}</b> x ${j.n}</span><span class="cTxt small muted"></span></div><div class="track"><i class="f xp cFill" style="width:0"></i></div>
+ <div class="btns"><button class="btn pri sm" data-act="ccollect" data-st="${st.id}">Collect${rd>0?' ('+rd+')':''}</button>${m<j.n?`<button class="btn sm" data-act="ccancel" data-st="${st.id}">Cancel</button>`:''}</div></div>`}
+function tabCrafting(){const L=clvl(),nx=CSK[L]||null,base=CSK[L-1],pct=nx?Math.min(100,(cxp()-base)/(nx-base)*100):100,q=clamp(Math.floor(Number(ui.cq))||1,1,BATCH_MAX);if(!ui.cq)ui.cq='10';
+ const fh=gmin(S.cf.fuel),w=S.inv.wood||0,c=S.inv.coal||0;
+ const stat=STATIONS.map(st=>{const rows=REF.filter(r=>r.st===st.id).map(r=>{const o=ITEMS[r.out],ok=Object.keys(r.inp).every(k=>(S.inv[k]||0)>=r.inp[k]*q);
+  return `<tr><td>${sw(r.out)}${o.n}<small>${o.food?'Fills '+o.food+' hunger'+(o.energy?', +'+o.energy+' energy':''):'Worth '+fmt(o.base)}</small></td><td>${Object.keys(r.inp).map(k=>`<span class="${(S.inv[k]||0)>=r.inp[k]*q?'':'bad'}">${ITEMS[k].n} x${r.inp[k]}</span> <small class="muted">(have ${S.inv[k]||0})</small>`).join('<br>')}</td><td class="num">${gmin(perOf(r))}</td><td class="num"><button class="btn sm ${ok?'pri':''}" data-act="cstart" data-id="${r.id}">Make ${q}</button></td></tr>`}).join('');
+  return `<section class="panel"><h2><span>${st.n}</span><span class="chip">${st.fire?'Needs fire':'No fire'}</span></h2><div class="body"><p class="muted small">${st.blurb}</p>${jobCard(st)}<div class="tblwrap"><table class="tbl"><thead><tr><th>Makes</th><th>Needs (per item)</th><th class="num">Time each</th><th></th></tr></thead><tbody>${rows}</tbody></table></div></div></section>`}).join('');
+ return pageHead('Crafting','Refine raw goods into the materials everything else is built from. Open to everyone. Each item takes game time, and the Cookhouse and Forge need a fire. A batch holds up to '+BATCH_MAX+' items. Collect items as they finish, then start the next batch yourself.')+
+ `<section class="panel"><h2><span>Crafting skill</span><span class="chip">Level ${L} of 10</span></h2><div class="body"><div class="track"><i class="f xp" style="width:${pct}%"></i></div><p class="muted small">Level ${L}: ${Math.round(cSave()*100)}% faster crafting.${nx?' Next level at '+fmt0(nx)+' worth of goods crafted ('+fmt0(Math.max(0,nx-cxp()))+' to go).':' Maximum level.'}</p></div></section>
+ <section class="panel"><h2><span>Fire</span><span class="chip">${fh} of fuel</span></h2><div class="body"><p class="muted small">Wood burns for 1 game hour and coal for 3. Fuel is used up only while something is cooking or smelting. The whole batch is paid for when you start it, and unused fuel comes back if you cancel.</p>
+ <div class="btns"><button class="btn sm" data-act="cfuel" data-id="wood" data-n="1">+1 wood</button><button class="btn sm" data-act="cfuel" data-id="wood" data-n="10">+10 wood</button><button class="btn sm" data-act="cfuel" data-id="wood" data-n="0">All wood (${w})</button><button class="btn sm" data-act="cfuel" data-id="coal" data-n="1">+1 coal</button><button class="btn sm" data-act="cfuel" data-id="coal" data-n="10">+10 coal</button><button class="btn sm" data-act="cfuel" data-id="coal" data-n="0">All coal (${c})</button></div></div></section>
+ <section class="panel"><h2><span>Batch size</span></h2><div class="body"><div class="qrow"><label for="cq" class="lbl">Items per batch (1 to ${BATCH_MAX})</label><input id="cq" type="number" min="1" max="${BATCH_MAX}" inputmode="numeric" value="${ui.cq}"><div class="qchips">${[1,5,10,25,50].map(n=>`<button class="qc ${String(q)===String(n)?'on':''}" data-act="cqset" data-n="${n}">${n}</button>`).join('')}</div></div></div></section>`+stat}
+function listedQty(id){return askList(id).reduce((a,o)=>a+o.q,0)}
+function histPanel(id){const h=((S.mk.hist||{})[id]||[]).concat([S.mk.price[id]]);if(h.length<3)return '';const lo=Math.min(...h),hi=Math.max(...h),sp=Math.max(1,hi-lo);
+ const pts=h.map((v,i)=>(i/(h.length-1)*200).toFixed(1)+','+(34-(v-lo)/sp*30).toFixed(1)).join(' ');
+ return `<div class="small muted" style="margin:6px 0">Price over the last ${h.length-1} days: low ${fmt(lo)}, high ${fmt(hi)}<svg viewBox="0 0 200 38" width="100%" height="38" preserveAspectRatio="none" aria-hidden="true"><polyline points="${pts}" fill="none" stroke="currentColor" stroke-width="1.6" vector-effect="non-scaling-stroke"/></svg></div>`}
+function fundPanel(){const cap=cityCap(),left=cityRoom();
+ return `<section class="panel"><h2><span>City fund</span><span class="chip">${fmt(S.fund||0)}</span></h2><div class="body"><p class="muted small">Two thirds of all tax you pay goes into the city fund and a third is destroyed. The city uses the fund to hold a price floor: when the market falls below ${Math.round(FLOOR_PCT*100)}% of an item's normal price, quick sells are topped up to that floor. The city can buy ${cap} items a day per person at this price, fewer when the fund runs low. You can still use it for ${left} more today.</p></div></section>`}
 
 
 /* effects: counting cash, floating gains, flashes */
@@ -2799,7 +2907,7 @@ document.addEventListener('pointerup',()=>document.querySelectorAll('.down-press
 const grp=p=>p.map(x=>x.take+' x '+fmt(x.o.p)).join(', ');
 function quickPreview(id){const own=S.inv[id]||0;if(!own)return '<div class="r"><span>You have none to sell.</span></div>';const n=qty(ui.qSell,own),q=quickQuote(id,n);
  return (q.parts.length?`<div class="r"><span>Buy orders: ${grp(q.parts)}</span><b>${fmt(q.gross)}</b></div><div class="r"><span>Tax (${taxPct()})</span><b>-${fmt(q.tax)}</b></div>`:'')+
- (q.game?`<div class="r"><span>Game fallback: ${q.game} x ${fmt(q.fb)} (no tax)</span><b>${fmt(q.gameTotal)}</b></div>`:'')+`<div class="r tot"><span>You receive</span><b>${fmt(q.net)}</b></div>`}
+ (q.game?`<div class="r"><span>City buyer: ${q.game} x ${fmt(q.fb)} (no tax)</span><b>${fmt(q.gameTotal)}</b></div>`:'')+(q.top&&q.top.units?`<div class="r"><span>City price floor: ${q.top.units} x +${fmt(q.top.per)} from the city fund</span><b>${fmt(q.top.pay)}</b></div>`:'')+`<div class="r tot"><span>You receive</span><b>${fmt(q.net)}</b></div>`}
 function listPreview(id){const own=S.inv[id]||0,p=Math.round(parseFloat(ui.pList)*100);if(!own)return '<div class="r"><span>You have none to list.</span></div>';if(!(p>=1))return '<div class="r"><span>Enter a price per item.</span></div>';
  const n=qty(ui.qSell,own),g=p*n,t=Math.round(g*taxR()),med=S.mk.price[id],b=bids(id)[0];
  return `<div class="r"><span>Sale price (${n} x ${fmt(p)})</span><b>${fmt(g)}</b></div><div class="r"><span>Tax (${taxPct()})</span><b>-${fmt(t)}</b></div><div class="r tot"><span>You receive</span><b>${fmt(g-t)}</b></div><div class="small muted">${Math.round((p/med-1)*100)}% vs market price.${b&&b.p>=p?' Fills instantly against buy orders.':''}</div>`}
@@ -2816,10 +2924,10 @@ function tabMarket(){
  const lst=S.mk.listings.map(l=>`<tr><td>${sw(l.item)}${ITEMS[l.item].n}</td><td class="num">${l.qty-l.sold} of ${l.qty}</td><td class="num">${fmt(l.price)}</td><td class="num">${fmt(S.mk.price[l.item])}</td><td class="num"><button class="btn sm" data-act="cancel" data-id="${l.id}">Cancel</button></td></tr>`).join('');
  const ord=S.mk.orders.map(o=>`<tr><td>${sw(o.item)}${ITEMS[o.item].n}</td><td class="num">${o.qty-o.got} of ${o.qty}</td><td class="num">${fmt(o.price)}</td><td class="num">${fmt(S.mk.price[o.item])}</td><td class="num"><button class="btn sm" data-act="cancelorder" data-id="${o.id}">Cancel</button></td></tr>`).join('');
  const tbl=(r,t)=>r?`<div class="tblwrap"><table class="tbl"><thead><tr><th>Item</th><th class="num">Left</th><th class="num">Price</th><th class="num">Market</th><th></th></tr></thead><tbody>${r}</tbody></table></div>`:`<div class="body"><p class="muted">${t}</p></div>`;
- return pageHead('Market','Prices follow supply and demand. Selling a lot pushes a price down, buying pushes it up, and the market slowly settles. Pick a section, pick an item, then sell on the left or buy on the right. Sellers pay '+taxPct()+' tax on every sale.')+marketTop()+
+ return pageHead('Market','Prices follow supply and demand. Selling a lot pushes a price down, buying pushes it up, and the market slowly settles. Pick a section, pick an item, then sell on the left or buy on the right. Sellers pay '+taxPct()+' tax on every sale.')+marketTop()+fundPanel()+
  `<div class="tabs">${MCATS.map(([c,l])=>`<button class="btn ${ui.mcat===c?'on':''}" data-act="mcat" data-cat="${c}">${l}</button>`).join('')}</div>
  <div class="mk"><section class="panel"><h2>Price board</h2><div class="tblwrap"><table class="tbl compact"><thead><tr><th>Item</th><th class="num">Price</th><th class="num">Own</th></tr></thead><tbody>${rows}</tbody></table></div></section>
-  <div class="mkr"><div class="itembar"><span class="ibn">${sw(id)}${x.n}</span><span class="chip">You hold ${own}</span><span class="chip">Market ${fmt(S.mk.price[id])}</span></div>
+  <div class="mkr"><div class="itembar"><span class="ibn">${sw(id)}${x.n}</span><span class="chip">You hold ${own}</span><span class="chip">Market ${fmt(S.mk.price[id])}</span><span class="chip" title="Units on the market from other sellers">Listed ${listedQty(id)}</span></div>${histPanel(id)}
    <div class="trade mini">
    <section class="panel sell"><h2><span>Sell</span><span class="chip">${taxPct()} tax</span></h2><div class="body">
     <div class="qrow"><label for="qSell" class="lbl">Qty</label><input id="qSell" type="number" min="1" inputmode="numeric" value="${ui.qSell}">${qchips('qSell',ui.qSell,true)}</div>
@@ -2879,7 +2987,7 @@ function homeCard(h){
 function tabHousing(){return pageHead('Housing','Better homes give more energy and faster regeneration. Each home unlocks at a player level, or after you live one full day in the home before it. Rent and upkeep are charged at midnight game time.')+
  `<div class="grid2">${HOMES.map(homeCard).join('')}</div><section class="panel"><h2>The small print</h2><div class="body"><p class="muted">If you cannot pay rent you move back to the shared room. If you cannot pay upkeep on a home you own, its bonuses pause until you pay. Homes sell for 90% of the price, minus market tax. Homes you own but do not live in can be let out in the Rentals tab.</p></div></section>`}
 
-const TABS={dealership:tabDealership,garage:tabGarage,circuit:tabCircuit,missions:tabMissions,home:()=>{const h=tabHome(),k=h.indexOf('<section');return k<0?h:h.slice(0,k)+dailyPanel()+h.slice(k)},guide:tabGuide,jobs:tabJobs,education:tabEducation,workshop:tabWorkshop,city:tabCity,market:tabMarket,inventory:tabInventory,gym:tabGym,loadout:tabLoadout,brawl:tabBrawl,housing:tabHousing,rentals:tabRentals,paths:tabPaths,crime:tabCrime,jail:tabJail,ach:tabAch,charity:tabCharity,hospital:tabHospital,settings:tabSettings,library:tabLibrary,profile:tabProfile,bounties:tabBounties,leaderboard:tabLeaderboard};
+const TABS={dealership:tabDealership,garage:tabGarage,circuit:tabCircuit,missions:tabMissions,home:()=>{const h=tabHome(),k=h.indexOf('<section');return k<0?h:h.slice(0,k)+dailyPanel()+h.slice(k)},guide:tabGuide,jobs:tabJobs,education:tabEducation,workshop:tabWorkshop,crafting:tabCrafting,city:tabCity,market:tabMarket,inventory:tabInventory,gym:tabGym,loadout:tabLoadout,brawl:tabBrawl,housing:tabHousing,rentals:tabRentals,paths:tabPaths,crime:tabCrime,jail:tabJail,ach:tabAch,charity:tabCharity,hospital:tabHospital,settings:tabSettings,library:tabLibrary,profile:tabProfile,bounties:tabBounties,leaderboard:tabLeaderboard};
 function renderMain(){const m=$('#main');m.classList.remove('enter');m.innerHTML=TABS[ui.tab]();updateCd();if(ui.gymFx&&ui.tab==='gym')gymAnim();
  if(ui.enter){m.classList.remove('enter');void m.offsetWidth;m.classList.add('enter');ui.enter=false}
  if(ui.popSel){try{const e=m.querySelector(ui.popSel);if(e){e.classList.remove('pop');void e.offsetWidth;e.classList.add('pop')}}catch(x){}ui.popSel=null}}
@@ -2933,6 +3041,11 @@ function act(a,d){
   case 'gym':gymAct(+d.i);break;
   case 'course':startCourse(d.id);break;
   case 'craft':craft(d.id);break;
+  case 'cstart':cStart(d.id);break;
+  case 'ccollect':cCollect(d.st);break;
+  case 'ccancel':cCancel(d.st);break;
+  case 'cfuel':cFuel(d.id,+d.n);break;
+  case 'cqset':ui.cq=String(d.n);break;
   case 'mcat':selectItem(Object.keys(ITEMS).find(i=>ITEMS[i].cat===d.cat));break;
   case 'sel':selectItem(d.id);break;
   case 'sellitem':selectItem(d.id);ui.tab='market';break;
@@ -2990,6 +3103,7 @@ document.addEventListener('input',e=>{const t=e.target;
  else if(t.id==='qBid'){ui.qBid=t.value;updatePreviews()}
  else if(t.id==='pBid'){ui.pBid=t.value;updatePreviews()}
  else if(t.id==='donAmt'){ui.donAmt=t.value}
+ else if(t.id==='cq'){ui.cq=t.value}
  else if(t.id==='slotSel'){setSlot(t.value);commit()}
  else if(t.id==='weaponSel'){ui.weapon=t.value;renderMain()}
  else if(t.id==='speed'){S.speed=+t.value;save()}});
