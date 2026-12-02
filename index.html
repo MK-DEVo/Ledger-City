@@ -477,7 +477,7 @@ html.tz-s{zoom:.9}html.tz-l{zoom:1.12}html.tz-x{zoom:1.25}
 <footer class="foot" id="foot"><span class="fl">Made by MK, solo developer</span><span class="fr"><button class="link" data-act="modal" data-m="backup">Save backup</button><button class="link" data-act="modal" data-m="feedback">Feedback</button><span class="ver" id="ver"></span></span></footer><div id="toasts" aria-live="polite"></div><button class="fbfab" data-act="modal" data-m="feedback" aria-label="Give feedback"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg><span>Feedback</span></button>
 <script>(function(){
 'use strict';
-const VERSION='78',SOCIAL_URL='https://form.typeform.com/to/nPqTr07O',GAME_URL='https://ledgercity.co.uk',CREATOR='MK',SHOP_LIMIT=100;
+const VERSION='79',SOCIAL_URL='https://form.typeform.com/to/nPqTr07O',GAME_URL='https://ledgercity.co.uk',CREATOR='MK',SHOP_LIMIT=100;
 const KEY='ledger-city-v2',OLD='ledger-city-v1',COOL=30,BRAWL_COST=10,EFFORT_CAP=25;
 const $=(s,r=document)=>r.querySelector(s);
 const fmt=c=>'$'+(c/100).toLocaleString('en-GB',{minimumFractionDigits:2,maximumFractionDigits:2});
@@ -513,20 +513,21 @@ it('b1','Common Sense Primer','Book',250,60,'#c9a46a','A thin paperback for peop
 it('b2','The Ledger Method','Book',2500,25,'#6aa0c9','Dense and practical. Needs 30 Intelligence. Reading it gives 5 Intelligence. The book is used up. 25 minute cooldown.',{book:{gain:5,cd:25,ireq:30}});
 it('b3','Mind Over Markets','Book',15000,10,'#b08ad9','A heavy hardback the best traders keep on their desks. Needs 150 Intelligence. Reading it gives 10 Intelligence. The book is used up. 45 minute cooldown.',{book:{gain:10,cd:45,ireq:150}});
 it('tonic','Herbal tonic','Medical',215,15,'#7ac7a0','A bitter brew that gives an energy boost.',{energy:10});
-it('plank','Plank','Refined',50,60,'#c9a06a','Sawn timber. The base of every build.');
-it('flour','Flour','Refined',40,60,'#efe6cf','Milled wheat. Bake it into bread.');
-it('bread','Bread','Refined',85,40,'#d9a86a','A hot loaf. Fills you up far better than raw grain.',{food:40});
-it('stew','Stew','Refined',130,30,'#b0703c','Vegetables, egg and milk, slow cooked. A proper meal.',{food:60});
-it('cake','Honey cake','Refined',240,15,'#e8b04a','Sweet and filling, with a small energy lift.',{food:70,energy:10});
-it('ironi','Iron ingot','Refined',115,40,'#9aa3ac','Smelted iron, ready to work.');
-it('copperi','Copper ingot','Refined',130,30,'#c98652','Smelted copper.');
-it('zinci','Zinc ingot','Refined',195,20,'#aebfd1','Smelted zinc.');
-it('silveri','Silver ingot','Refined',310,12,'#dfe5ea','A bar of fine silver.');
-it('goldb','Gold bar','Refined',650,5,'#e8c04e','A heavy bar of gold.');
-it('steel','Steel ingot','Refined',340,20,'#7d8996','Iron hardened with coal. The core of weapons and armour.');
-it('fabric','Fabric','Refined',100,40,'#c19ac1','Woven cloth for clothes, kits and armour.');
-it('varnish','Varnish','Refined',180,20,'#b9792f','Refined resin for finishing wood and leather.');
-it('tincture','Herbal tincture','Refined',185,20,'#6bb88e','A strong herbal extract. The base of medicine.');
+it('plank','Plank','Forage',50,60,'#c9a06a','Sawn timber. The base of every build.');
+it('flour','Flour','Farm',40,60,'#efe6cf','Milled wheat. Bake it into bread.');
+it('bread','Bread','Cook',85,40,'#d9a86a','A hot loaf. Fills you up far better than raw grain.',{food:40});
+it('stew','Stew','Cook',130,30,'#b0703c','Vegetables, egg and milk, slow cooked. A proper meal.',{food:60});
+it('cake','Honey cake','Cook',240,15,'#e8b04a','Sweet and filling, with a small energy lift.',{food:70,energy:10});
+it('ironi','Iron ingot','Ore',115,40,'#9aa3ac','Smelted iron, ready to work.');
+it('copperi','Copper ingot','Ore',130,30,'#c98652','Smelted copper.');
+it('zinci','Zinc ingot','Ore',195,20,'#aebfd1','Smelted zinc.');
+it('silveri','Silver ingot','Ore',310,12,'#dfe5ea','A bar of fine silver.');
+it('goldb','Gold bar','Ore',650,5,'#e8c04e','A heavy bar of gold.');
+it('steel','Steel ingot','Ore',340,20,'#7d8996','Iron hardened with coal. The core of weapons and armour.');
+it('fabric','Fabric','Forage',100,40,'#c19ac1','Woven cloth for clothes, kits and armour.');
+it('varnish','Varnish','Forage',180,20,'#b9792f','Refined resin for finishing wood and leather.');
+it('cutd','Cut diamond','Ore',1100,2,'#9fe3f2','A brilliant cut stone. Made by a jeweller from a rough diamond.');
+it('tincture','Herbal tincture','Medical',185,20,'#6bb88e','A strong herbal extract. The base of medicine.');
 it('bat','Wooden bat','Weapon',120,20,'#a98a64','A basic melee weapon.',{slot:'melee',dmg:6});
 it('knife','Combat knife','Weapon',500,15,'#aab4be','A quick melee weapon.',{slot:'melee',dmg:9});
 it('machete','Machete','Weapon',1000,10,'#b8c2cc','A heavy blade. Strong melee damage.',{slot:'melee',dmg:14});
@@ -561,7 +562,7 @@ it('stash','Sealed stash','Loot',3500,2,'#8a6f9e','Pure, high-quality product fr
 it('cuffs','Handcuffs','Loot',140,10,'#9aa5b1','Standard issue. Only enforcers collect these.');
 it('radio','Police radio','Loot',260,8,'#6f8fb0','A rugged radio taken in an arrest. Enforcers get them from bounties.');
 it('crate','Seized crate','Loot',1800,2,'#a98a64','A crate of seized goods. A good payday for an enforcer.');
-const MCATS=[['Ore','Ores'],['Farm','Farm goods'],['Forage','Foraged'],['Refined','Refined goods'],['Medical','Medical'],['Book','Books'],['Weapon','Weapons'],['Armour','Armour'],['Loot','Loot']];
+const MCATS=[['Ore','Ores and metals'],['Farm','Farm goods'],['Cook','Cooked food'],['Forage','Wood, cloth and herbs'],['Medical','Medical'],['Book','Books'],['Weapon','Weapons'],['Armour','Armour'],['Loot','Loot']];
 const SLOTS=[['gun','Gun'],['melee','Melee'],['head','Head'],['body','Body'],['legs','Legs']];
 const SHOPS=[
  {id:'farm',n:'Farmers market',show:4,blurb:'Fresh food from local growers.',items:['wheat','veg','eggs','milk','honey','berries']},
@@ -898,7 +899,7 @@ const MISSIONS=[
  {id:'car11',t:'Racing legend',reward:{cash:200000,energy:30},body:`Win 25 races in total.`,
   steps:()=>[['Win 25 races ('+Math.min(25,S.car.wins)+' of 25)',S.car.wins>=25,CIR]],bar:()=>[Math.min(25,S.car.wins),25,'Races won'],cond:()=>S.car.wins>=25}];
 MISSIONS.push({id:'lbintro',t:'On the board',reward:{cash:20000,energy:10},body:`The Leaderboard ranks players by net worth, level and total earned. Open it and take a look. Joining is optional and needs an account.`,steps:()=>[['Open the Leaderboard tab',!!S.lbSeen,['leaderboard','Open Leaderboard']]],tip:()=>'',bar:()=>[S.lbSeen?1:0,1,'Leaderboard viewed'],cond:()=>!!S.lbSeen},
- {id:'craft1',t:'Refine something',reward:{cash:30000,energy:15},body:`The Crafting tab turns raw goods into refined ones. Planks, fabric and ingots are what homes, gear and medicine are built from. Add some wood for fuel if you need a fire.`,steps:()=>[['Make and collect any refined good in Crafting',(S.stats.crafted||0)>=1,['crafting','Open Crafting']]],tip:()=>'Foraging gives wood and cloth. Wood makes planks at the Sawmill, and cloth makes fabric at the Tailor. Neither needs a fire.',bar:()=>[Math.min(1,S.stats.crafted||0),1,'Items crafted'],cond:()=>(S.stats.crafted||0)>=1});
+ {id:'craft1',t:'Refine something',reward:{cash:30000,energy:15},body:`The Workshop turns raw goods into refined ones. Planks, fabric and ingots are what homes, gear and medicine are built from. Add some wood for fuel if you need a fire.`,steps:()=>[['Make and collect any refined good in the Workshop',(S.stats.crafted||0)>=1,['workshop','Open Workshop']]],tip:()=>'Foraging gives wood and cloth. Wood makes planks at the Sawmill, and cloth makes fabric at the Tailor. Neither needs a fire.',bar:()=>[Math.min(1,S.stats.crafted||0),1,'Items crafted'],cond:()=>(S.stats.crafted||0)>=1});
 const TRK={main:{n:'Main',ids:MISSIONS.slice(0,MISSIONS.findIndex(m=>m.id==='street')+1).map(m=>m.id).concat(['l20','nw250','l25','ach15','nw1m'])},
  crime:{n:'Crime',ids:['pick','first','bail','ce20','c_junk','c_shop','ce100','c_run','ce200','c_heist','cw25','cw100']},
  car:{n:'Cars',ids:['car1','car2','car3','car4','car5','car6','car7','car8','car9','car10','car11']},
@@ -925,14 +926,14 @@ function restock(st,first){if(!st.shop)st.shop={};SHOPS.forEach(sh=>{let cur=st.
  else{const k=Math.max(1,Math.round(sh.show/2)),out=cur.slice().sort(()=>Math.random()-.5).slice(0,k),absent=sh.items.filter(i=>!cur.includes(i)).sort(()=>Math.random()-.5);
   const inn=absent.slice(0,k);cur=cur.filter(i=>!out.includes(i)).concat(inn);while(cur.length<sh.show){const o=sh.items.find(i=>!cur.includes(i));if(!o)break;cur.push(o)}}
  const items={};sh.items.filter(i=>cur.includes(i)).forEach(i=>items[i]={n:ri(80,300),off:ri(...(sh.off||[10,40]))});st.shop[sh.id]={items}})}
-function fresh(){const st={v:2,fund:20000000,burned:0,cityD:{d:-1,n:0},gy:{d:-1,n:0},cf:{fuel:0,xp:0,job:{}},name:'Newcomer',t:480,real:Date.now(),speed:10,money:5000,energy:100,hunger:100,life:100,effort:25,spent:0,
+function fresh(){const st={v:2,fav:{},fund:20000000,burned:0,cityD:{d:-1,n:0},gy:{d:-1,n:0},cf:{fuel:0,xp:0,job:{}},name:'Newcomer',t:480,real:Date.now(),speed:10,money:5000,energy:100,hunger:100,life:100,effort:25,spent:0,
  skills:{farming:{lvl:1,xp:0},foraging:{lvl:1,xp:0},mining:{lvl:1,xp:0},teacher:{lvl:1,xp:0}},tools:{farming:0,foraging:0,mining:0,teacher:0},inv:{},home:'room',owned:{},behind:false,mis:0,foodSlot:null,eCool:0,paths:{unlocked:{gather:true,criminal:false,entre:false,enf:false,prof:false},owned:{gather:true},cd:0,active:'gather',used:false},crime:{ce:0,wins:0,fails:0,last:null,by:{}},jail:{until:0,reason:'',mins:0,price:0,inmates:[],seq:1},car:{own:{},races:0,wins:0,cw:{low:0,mid:0,sport:0},vd:0,vc:0,race:null},enf:{tier:{mid:0,high:0,boss:0},cd:{},last:null,wins:0,shifts:0},
  bs:{str:10,def:10,spd:10,dex:10},gym:0,gyms:[true],loadout:{gun:null,melee:null,head:null,body:null,legs:null},edu:{done:{},cur:null,prog:{}},brawl:{wins:0,losses:0,n:0,last:null,pz:{w:0,l:0,t:0}},daily:{last:'',streak:0},bandKit:0,rent:{},rentTot:0,mb:{},shop:{},shopBuys:{},visits:{},focus:{},beat:null,god:null,cont:[],contNext:0,hosp:null,lib:{bought:0,card:false},intel:0,books:{},bookCd:{},medCd:{},drug:{until:0,tox:0,at:0},misV:2,
  ach:{done:{}},mer:{lv:{}},mv:3,stay:{},profile:{bio:'',motto:'',title:'',skin:2,shirt:0,acc:0,pins:[],id:1000+Math.floor(Math.random()*9000),since:480},
  stats:{shifts:0,gathered:0,sales:0,sold:0,bought:0,meals:0,earned:0,spentCash:0,tax:0,donated:0,contracts:0,meds:0,admits:0,rent:0,trained:0,gear:0,crafted:0,bails:0,taught:0,deals:0,mbuys:0},
  log:[{t:480,m:'You arrive in Ledger City with $50.00 and a bunk in a shared room.'}]};
  initMarket(st);restock(st,true);return st}
-function ensure(st){if(st.fund===undefined)st.fund=20000000;if(st.burned===undefined)st.burned=0;if(!st.cityD)st.cityD={d:-1,n:0};if(!st.gy)st.gy={d:-1,n:0};if(!st.cf)st.cf={fuel:0,xp:0,job:{}};if(!st.misV){if(st.mis>=15)st.mis++;st.misV=1}if(st.hosp===undefined)st.hosp=null;if(st.intel===undefined)st.intel=0;if(st.mk&&!st.mk.bk){st.mk.bk=1;['b1','b2','b3'].forEach(k=>{if(ITEMS[k]){st.mk.price[k]=Math.round(ITEMS[k].base*1.6);st.mk.stock[k]=Math.round(eqOf(k)/1.8)}})}if(!st.lib)st.lib={bought:0,card:false};if(st.books){Object.keys(st.books).forEach(k=>{if(st.books[k])st.inv[k]=(st.inv[k]||0)+1});delete st.books}if(!st.bookCd)st.bookCd={};if(!st.medCd)st.medCd={};if(!st.drug)st.drug={until:0,tox:0,at:0};if(st.beat===undefined)st.beat=null;if(st.god===undefined)st.god=null;if(st.stats&&st.stats.donated===undefined)st.stats.donated=0;if(!st.focus)st.focus={};if(!st.visits)st.visits={};if(!st.shopBuys)st.shopBuys={};for(const id in ITEMS){if(!st.mk.price[id]){st.mk.price[id]=ITEMS[id].base;st.mk.book[id]=null}}
+function ensure(st){if(!st.fav)st.fav={};if(!st.hu)st.hu={};if(st.fund===undefined)st.fund=20000000;if(st.burned===undefined)st.burned=0;if(!st.cityD)st.cityD={d:-1,n:0};if(!st.gy)st.gy={d:-1,n:0};if(!st.cf)st.cf={fuel:0,xp:0,job:{}};if(!st.misV){if(st.mis>=15)st.mis++;st.misV=1}if(st.hosp===undefined)st.hosp=null;if(st.intel===undefined)st.intel=0;if(st.mk&&!st.mk.bk){st.mk.bk=1;['b1','b2','b3'].forEach(k=>{if(ITEMS[k]){st.mk.price[k]=Math.round(ITEMS[k].base*1.6);st.mk.stock[k]=Math.round(eqOf(k)/1.8)}})}if(!st.lib)st.lib={bought:0,card:false};if(st.books){Object.keys(st.books).forEach(k=>{if(st.books[k])st.inv[k]=(st.inv[k]||0)+1});delete st.books}if(!st.bookCd)st.bookCd={};if(!st.medCd)st.medCd={};if(!st.drug)st.drug={until:0,tox:0,at:0};if(st.beat===undefined)st.beat=null;if(st.god===undefined)st.god=null;if(st.stats&&st.stats.donated===undefined)st.stats.donated=0;if(!st.focus)st.focus={};if(!st.visits)st.visits={};if(!st.shopBuys)st.shopBuys={};for(const id in ITEMS){if(!st.mk.price[id]){st.mk.price[id]=ITEMS[id].base;st.mk.book[id]=null}}
  {const mk=st.mk;if(!mk.stock)mk.stock={};if(!mk.dem)mk.dem={};if(!mk.sup)mk.sup={};if(!mk.ev)mk.ev=[];for(const id in ITEMS){if(mk.stock[id]===undefined)mk.stock[id]=eqOf(id);if(mk.dem[id]===undefined)mk.dem[id]=1;if(mk.sup[id]===undefined)mk.sup[id]=1}}
  for(const id in ITEMS){if(st.mk.price[id]===undefined)st.mk.price[id]=ITEMS[id].base;if(st.mk.book[id]===undefined)st.mk.book[id]=null}
  let moved=false;for(const id in ITEMS){const b=ITEMS[id].base,p=st.mk.price[id];if(p<b*.4||p>b*2.2){st.mk.price[id]=Math.round(clamp(p,b*.4,b*2.2));st.mk.book[id]=null;moved=true}}
@@ -950,7 +951,7 @@ function ensure(st){if(st.fund===undefined)st.fund=20000000;if(st.burned===undef
  let sh=st.shop;if(!sh||SHOPS.some(s=>!sh[s.id]||!sh[s.id].items))restock(st,true);
  return st}
 let S;
-const ui={det:{},tab:'home',sel:'coal',mcat:'Ore',qSell:'1',pList:'',qBuy:'1',pBid:'',qBid:'1',info:null,weapon:'auto',last:{},confirm:null,dirty:false};
+const ui={det:{},tab:'home',sel:'coal',mcat:'all',mq:'',msort:'own',mside:'sell',mrange:'3d',mown:false,qSell:'1',pList:'',qBuy:'1',pBid:'',qBid:'1',info:null,weapon:'auto',last:{},confirm:null,dirty:false};
 function save(){if(window.__noSave)return;try{S.real=Date.now();localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 function load(){try{let r=localStorage.getItem(KEY);if(r){const o=JSON.parse(r);if(o&&o.v===2){if(o.mv!==3){const OM=o.mv===2?['welcome','sell','eat','skill','roof','slot','trade','gear','loadout','punch','gym','dig','books','brawler','street','pick','first']:['welcome','sell','eat','skill','roof','slot','gear','loadout','punch','gym','books','street','pick','first'],dn=OM.slice(0,o.mis);let k=MISSIONS.findIndex(m=>!dn.includes(m.id));o.mis=k<0?MISSIONS.length:k;o.mv=3}return ensure(Object.assign(fresh(),o))}}
  r=localStorage.getItem(OLD);if(r){const o=JSON.parse(r),st=fresh();
@@ -960,7 +961,7 @@ function load(){try{let r=localStorage.getItem(KEY);if(r){const o=JSON.parse(r);
 
 
 const H=()=>HOMES.find(h=>h.id===S.home)||HOMES[0];
-const hb=()=>S.behind?{energy:0,regen:0,hunger:0}:H();
+const hb=()=>S.behind?{energy:0,regen:0,hunger:0}:hbX(H());
 const mer=id=>(S.mer&&S.mer.lv[id])||0;
 const effCap=()=>EFFORT_CAP+mer('effort')*2+(S.bonF||0);
 const cap=()=>100+hb().energy+mer('stam')*3+(S.bonE||0);
@@ -1070,7 +1071,7 @@ const cityUsed=()=>S.cityD&&S.cityD.d===dayNo()?S.cityD.n:0;
 const cityRoom=()=>Math.max(0,cityCap()-cityUsed());
 const floorP=id=>Math.floor(ITEMS[id].base*(FLOOR_PCT+perk('haggle')));
 function cityTop(id,n){const per=Math.max(0,floorP(id)-fallback(id));if(!per||n<=0)return{per:0,units:0,pay:0};const units=Math.min(n,cityRoom(),Math.floor((S.fund||0)/per));return{per,units,pay:units*per}}
-const MASS={Book:2,Ore:6,Farm:6,Forage:6,Refined:3,Medical:3,Weapon:2,Armour:2,Loot:1.2};
+const MASS={Book:2,Ore:6,Farm:6,Forage:6,Cook:3,Medical:3,Weapon:2,Armour:2,Loot:1.2};
 function eqOf(id){const x=ITEMS[id];return Math.max(3,Math.round(x.scale*(MASS[x.cat]||2)))}
 const evMul=(id,k)=>{let m=1;for(const e of S.mk.ev)if(e.until>S.t&&(e.item===id||e.cat===ITEMS[id].cat))m*=e[k];return m};
 const BOOK_DM=1.8,dmOf=id=>(S.mk.dem[id]||1)*evMul(id,'dm')*(ITEMS[id].book?BOOK_DM:1),smOf=id=>(S.mk.sup[id]||1)*evMul(id,'sm');
@@ -1111,6 +1112,7 @@ function marketHour(){const pf=S.paths.active==='entre'?1.2:1;
   let d=S.mk.dem[id]||1,sp=S.mk.sup[id]||1;d=clamp(d+(1-d)*.08+(Math.random()-.5)*.07,.6,1.6);sp=clamp(sp+(1-sp)*.08+(Math.random()-.5)*.07,.6,1.6);S.mk.dem[id]=d;S.mk.sup[id]=sp;
   let st=stockOf(id);st+=(eq*smOf(id)/dmOf(id)-st)*.12+eq*(Math.random()-.5)*.03;S.mk.stock[id]=clamp(st,0,eq*8);
   let p=S.mk.price[id];p+=(targetP(id)-p)*.3+x.base*(Math.random()-.5)*.03;S.mk.price[id]=Math.round(clamp(p,x.base*.4,x.base*2.2))}
+ {const hh=S.mk.hh||(S.mk.hh={});for(const id in ITEMS){const a=hh[id]||(hh[id]=[]);a.push(S.mk.price[id]);if(a.length>72)a.shift()}}
  contractsHour();
  refreshBooks(S);const keep=[];
  for(const L of S.mk.listings){const med=S.mk.price[L.item],rem=L.qty-L.sold,a=clamp((1.2-L.price/med)/0.4*pf,0,1);
@@ -1156,7 +1158,7 @@ function craft(id){const r=RECIPES.find(x=>x.id===id);if(!wsOpen())return;if(S.e
 
 /* housing */
 const upkeep=h=>Math.round(h.price*0.001);
-const sellNet=h=>{const p=Math.round(h.price*0.9);return p-Math.round(p*taxR())};
+const sellNet=h=>{const p=Math.round(h.price*(1+hvb(h.id))*0.9);return p-Math.round(p*taxR())};
 const homeOpen=h=>h.id==='room'||S.home===h.id||!!S.owned[h.id]||plevel(S.spent).L>=h.lvl||(S.stay[h.prev]||0)>=1;
 const homeNeed=h=>'Reach level '+h.lvl+', or live one full day in the '+HOMES.find(x=>x.id===h.prev).n+'.';
 function rentHome(id){const h=HOMES.find(x=>x.id===id);if(!homeOpen(h))return toast(h.n+' is locked. '+homeNeed(h),'bad');if(S.money<h.rent)return toast('Not enough cash for the first day.','bad');pay(h.rent);S.stats.rent+=h.rent;S.home=id;S.behind=false;S.energy=Math.min(S.energy,cap());addLog('Moved into the '+h.n+' (rent '+fmt(h.rent)+' per day).');toast('Moved into the '+h.n)}
@@ -1400,7 +1402,7 @@ function teacherCard(id){
 function jobCard(id){
  const j=JOBS[id],PLv=plevel(S.spent).L;
  if(j.special)return teacherCard(id);
- if(PLv<j.lvl)return `<section class="panel locked"><h2><span>${j.n}</span><span class="chip warn">Locked</span></h2><div class="body"><p class="muted">${j.blurb}</p><div class="row"><span>Needs player level ${j.lvl}</span><b>You are level ${PLv}</b></div><div class="track"><i class="f xp" style="width:${Math.min(100,PLv/j.lvl*100)}%"></i></div><div class="small muted">Work other jobs to level up. Energy spent counts once and effort spent counts twice toward your level.</div></div></section>`;
+ if(PLv<j.lvl)return `<section class="panel locked"><h2><span>${j.n}</span><span class="chip warn">Opens at level ${j.lvl}</span></h2><div class="body"><p class="muted small" style="margin:0 0 8px">${j.blurb}</p><div class="track"><i class="f xp" style="width:${Math.min(100,PLv/j.lvl*100)}%"></i></div><div class="small muted">You are level ${PLv}. Any job you work levels you up.</div></div></section>`;
  const k=S.skills[id],tt=S.tools[id],tr=tierOf(k.lvl),nx=j.tools[tt+1],cost=jobCost(id),fi=focusItem(id),can=Math.min(Math.floor(S.effort/cost),fi?Math.floor(S.energy/FOCUS_ENERGY):1e9);
  const rows=j.drops.map(d=>{const now=d.ws[tt]||0,nxw=nx?(d.ws[tt+1]||0):null,x=ITEMS[d.item];
   const delta=nxw===null?'':nxw===now?(now?'<span class="muted">same</span>':''):nxw>now?`<span class="up">${now?'':'new '}${nxw}%</span>`:`<span class="down">${nxw}%</span>`;
@@ -1426,7 +1428,7 @@ function tabInventory(){
   return `<tr><td>${sw(i)}${x.n}<small>${effectLine(i)}</small></td><td class="num">${q}</td><td class="num">${fmt(p)}</td><td class="num">${fmt(p*q)}</td><td class="num"><button class="btn sm" data-act="info" data-id="${i}">Info</button> ${use?`<button class="btn sm" data-act="eat" data-id="${i}">${x.book?'Read':x.heal||x.med||x.drug||(x.energy&&!x.food)?'Use':'Eat'}</button> `:''}${x.slot?`<button class="btn sm" data-act="equip" data-id="${i}">Equip</button> `:''}<button class="btn sm" data-act="sellitem" data-id="${i}">Sell</button></td></tr>`}).join('')}</tbody></table></div></section>`}).join('');
  const total=ids.reduce((a,i)=>a+S.inv[i]*S.mk.price[i],0);
  return pageHead('Inventory','Everything you carry. Eat food, use items, equip gear or send things to the market.')+
- `<section class="panel"><div class="body invtop"><div><div class="row"><span>${used()} of ${store()} items used</span><b>Worth about ${fmt(total)}</b></div><div class="track"><i class="f en" style="width:${Math.min(100,used()/store()*100)}%"></i></div></div>
+ `<section class="panel"><div class="body invtop"><div><div class="row"><span>${used()} items</span><b>Worth about ${fmt(total)}</b></div></div>
  <div title="Put a plain food here. When your hunger drops far enough, the game eats one for you. Energy foods like honey cannot go in the slot."><label for="slotSel" class="lbl">Food slot (auto-eats when hungry)</label><select id="slotSel">${opts}</select><div class="small muted">${cdLeft()>0?'Energy items ready in '+mm(cdLeft()):'Energy items are ready to use.'}</div></div></div></section>`+
  (groups||`<section class="panel"><div class="body"><p class="muted">Your inventory is empty. Do a shift in the Jobs tab and your finds will show up here.</p><div class="btns"><button class="btn pri" data-act="tab" data-tab="jobs">Go to Jobs</button></div></div></section>`)+infoBox()}
 const bought=id=>S.shopBuys[id]||0;
@@ -1775,8 +1777,8 @@ function tabBrawl(){const f=ui.fight,cs=combatStats(),g=S.loadout.gun,m=S.loadou
   <div class="sec">Fight log</div><div class="log">${f.log.map(x=>`<div><em style="font-style:normal">${x}</em></div>`).join('')||'<div class="muted">Choose your first move.</div>'}</div></div></section>`}
 function tabLoadout(){const w=weaponFor('auto'),cs=combatStats(),pu=ui.pulse;ui.pulse=null;
  const cards=SLOTS.map(([k,l])=>{const eq=S.loadout[k],opts=Object.keys(S.inv).filter(i=>ITEMS[i].slot===k);
-  return `<section class="panel"><h2>${l}</h2><div class="body">${eq?`<div class="row"><span>${sw(eq)}${ITEMS[eq].n}<br><span class="small muted">${effectLine(eq)}</span></span><button class="btn sm" data-act="unequip" data-slot="${k}">Unequip</button></div>`:'<p class="muted">Nothing equipped.</p>'}
-  <div class="sec">In your inventory</div>${opts.length?opts.map(i=>`<div class="row"><span>${sw(i)}${ITEMS[i].n} x${S.inv[i]} <span class="small muted">${effectLine(i)}</span></span><button class="btn sm" data-act="equip" data-id="${i}">Equip</button></div>`).join(''):'<p class="small muted">No gear for this slot. Buy some in the City tab.</p>'}</div></section>`}).join('')+`<section class="panel"><h2><span>Bandages</span><span class="chip">${S.bandKit||0} loaded</span></h2><div class="body"><p class="muted small">Bandages in your loadout can be used mid-fight to heal ${BAND_HEAL} life. Each use takes your turn and uses one up.</p><div class="btns"><button class="btn sm pri" data-act="bandload">Load all (${S.inv.bandage||0} in inventory)</button><button class="btn sm" data-act="bandunload" ${S.bandKit?'':'disabled'}>Unload all</button></div></div></section>`;
+  return `<section class="panel"><h2>${l}</h2><div class="body">${eq?`<div class="row"><span>${sw(eq)}${ITEMS[eq].n}<br><span class="small muted">${effectLine(eq)}</span></span><button class="btn sm" data-act="unequip" data-slot="${k}">Unequip</button></div>`:opts.length?'<p class="muted">Nothing equipped.</p>':''}
+  ${opts.length?'<div class="sec">In your inventory</div>':''}${opts.length?opts.map(i=>`<div class="row"><span>${sw(i)}${ITEMS[i].n} x${S.inv[i]} <span class="small muted">${effectLine(i)}</span></span><button class="btn sm" data-act="equip" data-id="${i}">Equip</button></div>`).join(''):(eq?'':'<p class="small muted" style="margin:6px 0 0">No gear yet. Shops in the City tab sell some.</p>')}</div></section>`}).join('')+`<section class="panel"><h2><span>Bandages</span><span class="chip">${S.bandKit||0} loaded</span></h2><div class="body"><p class="muted small">Bandages in your loadout can be used mid-fight to heal ${BAND_HEAL} life. Each use takes your turn and uses one up.</p><div class="btns"><button class="btn sm pri" data-act="bandload">Load all (${S.inv.bandage||0} in inventory)</button><button class="btn sm" data-act="bandunload" ${S.bandKit?'':'disabled'}>Unload all</button></div></div></section>`;
  return pageHead('Loadout','Equip weapons and armour. Guns and melee weapons add damage. Head, body and legs add protection. Equipped items leave your inventory.')+
  `<div class="loadgrid"><div class="slots">${cards}</div><div class="loadside"><section class="panel"><h2>You</h2><div class="body"><div class="fwrap solo">${figure(S.loadout,{pulse:pu})}</div>
  ${kv([['Gun',S.loadout.gun?ITEMS[S.loadout.gun].n:'None'],['Melee',S.loadout.melee?ITEMS[S.loadout.melee].n:'Fists'],['Head',S.loadout.head?ITEMS[S.loadout.head].n:'None'],['Body',S.loadout.body?ITEMS[S.loadout.body].n:'None'],['Legs',S.loadout.legs?ITEMS[S.loadout.legs].n:'None']])}</div></section>
@@ -1839,7 +1841,7 @@ function icon(id){const x=ITEMS[id],f=ICO[id];return `<svg viewBox="0 0 24 24" c
 const SKINS=['#f1c9a5','#e0ac82','#c8a07c','#a97c57','#7c5538','#5a3a26'],SHIRTS=['#44525f','#5c6f5a','#7a4f4a','#4f5f86','#8a7a3f','#6a4f7a','#3d6a6a','#7a7a7a'],ACCENTS=['#e0ae4a','#6fc08a','#74a4e0','#e0746a','#b78fb7','#7fd3e6'];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function netWorth(){let v=S.money;for(const i in S.inv)v+=S.inv[i]*S.mk.price[i];for(const l of S.mk.listings)v+=(l.qty-l.sold)*S.mk.price[l.item];for(const o of S.mk.orders)v+=o.price*(o.qty-o.got);
- for(const h in S.owned)v+=Math.round(HOMES.find(x=>x.id===h).price*.9);for(const s in S.loadout)if(S.loadout[s])v+=S.mk.price[S.loadout[s]];return v}
+ for(const h in S.owned)v+=Math.round(HOMES.find(x=>x.id===h).price*(1+hvb(h))*.9);for(const s in S.loadout)if(S.loadout[s])v+=S.mk.price[S.loadout[s]];return v}
 const betaOK=()=>plevel(S.spent).L>=20;
 function titleOf(){const t=S.profile.title;if(t==='beta'&&betaOK())return 'Beta Tester';if(t==='beater'&&S.beat)return 'The Beater';if(t&&S.ach.done[t]){const a=ACH.find(x=>x.id===t);if(a)return a.n}return rankOf(plevel(S.spent).L)}
 function pfInput(t){const p=S.profile;
@@ -1931,6 +1933,7 @@ const GUIDE=[
   ['Is there a storage limit?','No. You can carry as many items as you like.']]],
  ['market','Market and shops',()=>[
   ['How does the player market work?','Pick an item, then sell on the left or buy on the right. Quick sell fills the best buy orders first, or pays a fallback price (about 60% of market value) if nobody is bidding. You can also post a listing at your own price or a buy order and wait for it to fill.'],
+  ['What is the city price floor?','Two thirds of all market tax goes into a city fund and a third is destroyed. When an item falls below 60% of its normal price, the city tops up quick sells to that floor, up to 100 items a day per player, fewer when the fund runs low. It stops prices crashing to nothing.'],
   ['Is there a tax?','Yes, '+taxPct()+' comes off every market sale. Business and Haggling courses and the Haggler merit lower it.'],
   ['Why do prices move?','Prices drift every game hour around each item\'s base value, with some random noise. Buy when an item is low and sell when it is high.'],
   ['What about the City shops?','The Farmers market, Weapons store, Clothing store and Pharmacy sell below the player market. Every game hour the stock changes: some items leave, new ones arrive, and each price is 10% to 40% off (5% to 20% at the Pharmacy). Look for the orange discount badges. Every shop shares one limit: each person can buy '+SHOP_LIMIT+' items per day across all city shops, and it resets at midnight.'],
@@ -2018,6 +2021,11 @@ const QR=(()=>{
 /* title screen, modal, backup, feedback */
 /* What is new: add one entry per update at the top. The title screen and the one-time pop-up read the entry for VERSION. */
 const CHANGES=[
+  ['83',['Workshop tier 2: Medical bench (bandages, medkits, morphine), Armoury (knives, armour, pistols, shotguns, rifles, body armour) and Jeweller (cut diamonds). Each recipe needs a crafting level from 3 to 10, and the stations open with the same goals as the old Advanced bench','Home upgrades: every home you own has Roof, Kitchen and Bedroom upgrades, 5 levels each. They cost planks, iron ingots, fabric and some cash, take game time to build, and add 4% to the home value and rent per level','Garage upgrades now need materials from the Workshop as well as cash, and the cash part is lower','New item: Cut diamond','Bandages are now made at the Medical bench instead of the old cloth and zinc recipe'],'Tier 2 and home upgrades'],
+  ['82',['Locked jobs, homes and courses are now short cards instead of full ones, so there is less scrolling','Inventory shows a simple item count, and the Cooldowns panel only appears when something is cooling down','Loadout slots with no gear are shorter'],'Tidy up'],
+  ['81',['Market: the city fund panel and price floor details are gone from the Market (explained in How to play instead)','Section buttons now wrap so every section is visible without scrolling'],'Market tidy'],
+  ['80',['Market redesigned: a searchable item list with pictures, price change and a mini chart, plus a detail panel with a price history chart, order book, and a simple Sell or Buy box','Items are sorted into proper sections: ingots are now under Ores and metals, cooked food has its own Cooked food section, and planks, fabric and varnish sit with wood, cloth and herbs','Watchlist stars, a Mine filter, sorting, and a compact city fund line','Your listings and buy orders are in one place below'],'Market'],
+  ['79',['Workshop and Crafting are now one tab. Each station (Sawmill, Cookhouse, Forge, Tailor, Herbalist) is a section you tap to open and close, and it shows what it is making and how many items are ready','Recipe cards show the ingredients you have against what the batch needs, how long it takes in game time and real time, and what is missing','New drawn pictures for every refined good and every station','The old Workshop is now the Advanced bench section at the bottom'],'Workshop'],
   ['78',['New Crafting tab, open to everyone: Sawmill, Cookhouse, Forge, Tailor and Herbalist turn raw goods into planks, flour, bread, stew, honey cake, ingots, steel, fabric, varnish, tinctures and tonics','Each item takes game time. Batches hold up to 50, you collect items as they finish and start the next batch yourself. The Cookhouse and Forge need fire: wood burns 1 hour, coal 3','A crafting skill makes everything faster, up to 40% at level 10','Raw food now fills about half as much as before. Bread, stew and honey cake fill far more than the raw goods they are made from','Herbal tonic, Small medkit and Medkit are worth a little more','City fund: two thirds of all tax goes into a fund and a third is destroyed. The city tops up quick sells to 60% of an item normal price when the market falls below that, up to 100 items a day','The market shows how many units are listed and a price history, and heavy gathering in one day gives slightly less','Game speed is now Real time or 10x. 20x is gone','New City missions: On the board and Refine something'],'Crafting'],
   ['77',['New Leaderboard tab: join to show your name, level, net worth and total earned, and see the top 50 by net worth, level or total earned. Needs an account, and scores are not verified yet','Every mission line has a Track this line button that pins it to the tracker at the top','The Win the pot mission now comes right after A new trade, so it no longer waits for level 5 on its own'],'Leaderboard'],
   ['76',['Prize fights now unlock by pool: the $100 pool at level 5, the $500 pool at level 10 and the $1,000 pool at level 15','The Win the pot mission now asks you to reach level 5 first'],'Prize pool levels'],
@@ -2421,7 +2429,7 @@ function tabLibrary(){const L=plevel(S.spent).L,v=intelVal();
  <section class="panel"><h2><span>Daily limit</span><span class="chip ${cardOn?'ok':''}">${cardOn?'Member x2':'Standard'}</span></h2><div class="body"><div class="lbig">${used_}<small>of ${lim} books today</small></div><div class="track"><i class="f ${used_>=lim?'xp':'en'}" style="width:${Math.min(100,used_/lim*100)}%"></i></div>
  <div class="lcard"><div><b>Day membership card</b><span class="small muted">Doubles today's limit to ${LIB_LIMIT*2}. Expires at the end of the day. ${cardOk?'':'Unlocks at '+CARD_INTEL+' Intelligence.'}</span></div>${cardOn?'<span class="chip ok">Active</span>':cardOk?`<button class="btn sm pri" data-act="buycard">${fmt(CARD_COST)}</button>`:'<span class="chip warn">&#128274; '+CARD_INTEL+' Intelligence</span>'}</div></div></section></div>`+
  `<section class="panel"><h2><span>Books</span><span class="chip">${libLeft()} left today</span></h2><div class="body"><div class="lbar"><span class="small muted">Buy quantity</span><div class="qrowc">${qb}</div></div><div class="lbooks">${BOOKS.map(bookCard).join('')}</div><p class="small muted">Books are items. Buy them here, or trade them on the Market. Reading uses up one book, and each title has its own cooldown. Level locks can only be opened by levelling up.</p></div></section>`+cdPanel()}
-{const ti=tabInventory;tabInventory=function(){return ti()+cdPanel()}}
+{const ti=tabInventory;tabInventory=function(){return ti()+(cdList().length?cdPanel():'')}}
 function readState(){const own=BOOKS.filter(b=>S.inv[b.id]>0&&intelVal()>=bookOf(b.id).ireq);if(!own.length)return null;
  const ok=own.filter(b=>(S.bookCd[b.id]||0)<=S.t);if(ok.length){const b=ok.sort((x,y)=>bookOf(y.id).gain-bookOf(x.id).gain)[0];return{ready:true,b:bookOf(b.id)}}
  const b=own.sort((x,y)=>S.bookCd[x.id]-S.bookCd[y.id])[0];return{ready:false,b:bookOf(b.id),u:S.bookCd[b.id]}}
@@ -2549,7 +2557,7 @@ const NAVI={dealership:'bag',garage:'wrench',circuit:'path',missions:'badge',hom
 const nic=k=>`<svg class="ni" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor">${PI[NAVI[k]]||''}</svg>`;
 let _navc={};try{_navc=JSON.parse(localStorage.getItem('lc-navc')||'{}')}catch(e){}
 groups=function(){const P=S.paths.unlocked,law=[];if(P.criminal)law.push(['crime','Crime']);if(P.enf)law.push(['bounties','Enforcer']);law.push(['jail','Jail']);
- return [['',[['home','Home'],['missions','Missions'],['profile','Profile']]],['Work',[['jobs','Jobs'],['education','Education'],['workshop','Workshop'],['crafting','Crafting']]],['Trade',[['city','City'],['market','Market'],['inventory','Inventory']]],['City services',[['library','Library'],['hospital','Hospital'],['charity','Charity']]],['Fight',[['gym','Gym'],['loadout','Loadout'],['brawl','Brawl']]],['Cars',[['dealership','Dealership'],['garage','Garage'],['circuit','Circuit']]],['Crime and law',law],['Living',[['housing','Housing'],['rentals','Rentals'],['paths','Paths'],['ach','Achievements'],['leaderboard','Leaderboard']]]]};
+ return [['',[['home','Home'],['missions','Missions'],['profile','Profile']]],['Work',[['jobs','Jobs'],['education','Education'],['workshop','Workshop']]],['Trade',[['city','City'],['market','Market'],['inventory','Inventory']]],['City services',[['library','Library'],['hospital','Hospital'],['charity','Charity']]],['Fight',[['gym','Gym'],['loadout','Loadout'],['brawl','Brawl']]],['Cars',[['dealership','Dealership'],['garage','Garage'],['circuit','Circuit']]],['Crime and law',law],['Living',[['housing','Housing'],['rentals','Rentals'],['paths','Paths'],['ach','Achievements'],['leaderboard','Leaderboard']]]]};
 function navBadge(k,ms,done){
  if(k==='home'&&trkCur('main')&&trkCur('main').cond())return '<i class="dot" title="Mission ready"></i>';
  if(k==='missions'&&allCur().some(x=>x.k!=='main'&&x.m.cond()))return '<i class="dot" title="Mission ready"></i>';
@@ -2571,7 +2579,7 @@ const RENT_FEE=.10,TENANTS=['Mara Quinn','Tom Okafor','Priya Nair','Sam Whitlock
 const rentable=h=>h.id!=='room'&&!!S.owned[h.id]&&S.home!==h.id;
 function rentSeed(id,off){const d=Math.floor(S.t/1440)+(off||0),h=[...id].reduce((a,c)=>a*31+c.charCodeAt(0),7),x=Math.sin(d*12.9898+h*78.233)*43758.5453;return x-Math.floor(x)}
 const rentDemand=id=>.8+.4*rentSeed(id);
-const rentMarket=id=>Math.round(HOMES.find(h=>h.id===id).rent*rentDemand(id));
+const rentMarket=id=>Math.round(HOMES.find(h=>h.id===id).rent*rentDemand(id)*(1+hvb(id)));
 const rentAsk=id=>Math.round(rentMarket(id)*((S.rent[id]||{pct:100}).pct/100));
 const rentChance=id=>clamp((.7-((S.rent[id].pct-100)/100)*1.6)*(.6+rentDemand(id)*.5),.05,.9);
 const rentNet=a=>Math.round(a*(1-RENT_FEE));
@@ -2633,11 +2641,13 @@ const carUpTot=()=>Object.keys(S.car.own).reduce((a,id)=>a+carUp(id),0);
 const carSpd=id=>carOf(id).sp*(1+UP_GAIN*carUp(id));
 const carVal=id=>Math.round(carOf(id).price+.5*S.car.own[id].spent);
 const carSell=id=>Math.round(carVal(id)*.8);
-const upCost=(id,u)=>{const c=carOf(id),r=UPG.find(x=>x[0]===u)[3],lv=S.car.own[id].up[u];return Math.round(c.price*r*Math.pow(1.25,lv)*Math.pow(c.price/1000000,.12)/5000)*5000};
+const upCost=(id,u)=>{const c=carOf(id),r=UPG.find(x=>x[0]===u)[3],lv=S.car.own[id].up[u];return Math.round(c.price*r*Math.pow(1.25,lv)*Math.pow(c.price/1000000,.12)*.6/5000)*5000};
+const UPM={wt:[['fabric',2],['zinci',1]],tr:[['varnish',1],['fabric',2]],en:[['steel',1],['copperi',2]],ae:[['fabric',2],['steel',1]],dr:[['silveri',1]]};
+const upMat=(id,u)=>{const t={low:1,mid:2,sport:3}[carOf(id).cl]||1,lv=S.car.own[id].up[u];return UPM[u].map(([k,n])=>[k,n*t*(lv+1)])};
 const hasCls=cl=>Object.keys(S.car.own).some(id=>carOf(id).cl===cl);
 function buyCar(id){const c=carOf(id);if(S.car.own[id])return;if(plevel(S.spent).L<c.lv)return toast('You need level '+c.lv+' to buy the '+c.n+'.','bad');if(S.money<c.price)return toast('The '+c.n+' costs '+fmt(c.price)+'.','bad');
  pay(c.price);S.car.own[id]={up:{wt:0,tr:0,en:0,ae:0,dr:0},spent:0};toast('You bought the '+c.n+'.','gold');addLog('Bought a car: '+c.n+' for '+fmt(c.price)+'.')}
-function upgradeCar(id,u){const o=S.car.own[id];if(!o||o.up[u]>=UP_MAX)return;const c=upCost(id,u);if(S.money<c)return toast('That upgrade costs '+fmt(c)+'.','bad');pay(c);o.spent+=c;o.up[u]++;const nm=UPG.find(x=>x[0]===u)[1];toast(nm+' fitted to the '+carOf(id).n+'.');addLog('Upgrade: '+nm+' on the '+carOf(id).n+' for '+fmt(c)+'.')}
+function upgradeCar(id,u){const o=S.car.own[id];if(!o||o.up[u]>=UP_MAX)return;const c=upCost(id,u);if(S.money<c)return toast('That upgrade costs '+fmt(c)+'.','bad');const mt=upMat(id,u);for(const [k,n] of mt){if((S.inv[k]||0)<n)return toast('You also need '+n+' '+ITEMS[k].n+'. Craft it in the Workshop.','bad')}mt.forEach(([k,n])=>takeInv(k,n));pay(c);o.spent+=c;o.up[u]++;const nm=UPG.find(x=>x[0]===u)[1];toast(nm+' fitted to the '+carOf(id).n+'.');addLog('Upgrade: '+nm+' on the '+carOf(id).n+' for '+fmt(c)+'.')}
 function sellCar(id){if(!S.car.own[id])return;const v=carSell(id);gain(v);delete S.car.own[id];toast('Sold the '+carOf(id).n+' for '+fmt(v)+'.');addLog('Sold the '+carOf(id).n+' for '+fmt(v)+'.')}
 function raceSim(r,cid){const mine=carSpd(cid),pick=[];while(pick.length<5){const n=AINAMES[ri(0,AINAMES.length-1)];if(!pick.includes(n))pick.push(n)}
  const rs=[{n:'You',me:1,sp:mine}].concat(pick.map(n=>({n,sp:r.ai[0]+Math.random()*(r.ai[1]-r.ai[0])})));
@@ -2678,8 +2688,8 @@ function tabDealership(){const L=plevel(S.spent).L;
  return pageHead('Dealership','Buy a car to enter the Circuit. Each car races in its own class. You can sell a car back later for 80% of its value, which includes half of what you spent on upgrades.')+`<div class="grid2">${cards}</div>`}
 function tabGarage(){const ids=Object.keys(S.car.own);
  if(!ids.length)return pageHead('Garage','Upgrade your cars here.')+`<section class="panel"><div class="body"><p class="muted">You do not own a car yet.</p><div class="btns"><button class="btn pri" data-act="tab" data-tab="dealership">Open Dealership</button></div></div></section>`;
- return pageHead('Garage','Each upgrade adds a small boost to your car speed, up to '+Math.round(UP_MAX*UPG.length*UP_GAIN*100)+'% in total. Speed against the field decides your chance in the Circuit.')+ids.map(id=>{const c=carOf(id),o=S.car.own[id];
-  const rows=UPG.map(([u,n,d])=>{const lv=o.up[u],max=lv>=UP_MAX;return `<tr><td>${n}<small>${d}</small></td><td class="num">${lv} / ${UP_MAX}</td><td class="num">${max?'Maxed':fmt(upCost(id,u))}</td><td class="num"><button class="btn sm ${max?'':'pri'}" data-act="upcar" data-id="${id}" data-u="${u}" ${max?'disabled':''}>${max?'Done':'Fit'}</button></td></tr>`}).join('');
+ return pageHead('Garage','Each upgrade costs cash and materials made in the Workshop, and adds a small boost to your car speed, up to '+Math.round(UP_MAX*UPG.length*UP_GAIN*100)+'% in total. Speed against the field decides your chance in the Circuit.')+ids.map(id=>{const c=carOf(id),o=S.car.own[id];
+  const rows=UPG.map(([u,n,d])=>{const lv=o.up[u],max=lv>=UP_MAX;return `<tr><td>${n}<small>${d}</small></td><td class="num">${lv} / ${UP_MAX}</td><td class="num">${max?'Maxed':fmt(upCost(id,u))+'<div class="rin" style="justify-content:flex-end;margin-top:4px">'+upMat(id,u).map(([k,n])=>{const h=S.inv[k]||0;return `<span class="ing ${h>=n?'':'no'}" title="${ITEMS[k].n}: you have ${h}, needs ${n}">${sw(k)}<span>${h}<i>/${n}</i></span></span>`}).join('')+'</div>'}</td><td class="num"><button class="btn sm ${max?'':'pri'}" data-act="upcar" data-id="${id}" data-u="${u}" ${max?'disabled':''}>${max?'Done':'Fit'}</button></td></tr>`}).join('');
   return `<section class="panel"><h2><span>${c.n}</span><span class="chip">${CLS[c.cl]} &middot; speed ${carSpd(id).toFixed(1)}</span></h2><div class="tblwrap"><table class="tbl"><thead><tr><th>Upgrade</th><th class="num">Level</th><th class="num">Cost</th><th></th></tr></thead><tbody>${rows}</tbody></table></div><div class="body">${kv([['Base speed',c.sp],['Upgrade bonus','+'+(carUp(id)*UP_GAIN*100).toFixed(0)+'%'],['Spent on upgrades',fmt(o.spent)],['Sale value',fmt(carSell(id))]])}<div class="btns"><button class="btn dng sm" data-act="sellcar" data-id="${id}">${ui.confirm==='sellcar:'+id?'Click again to sell for '+fmt(carSell(id)):'Sell car'}</button></div></div></section>`}).join('')}
 function tabCircuit(){const R=S.car.race;if(R&&!R.settled&&Date.now()>=R.start+R.dur*1000)raceSettle();
  const head=pageHead('Circuit','Five laps against five rivals in your class. Everyone pays one sixth of the prize pool and the winner takes all of it. Each race costs '+RACE_ENERGY+' energy and '+RACE_EFFORT+' effort.');
@@ -2804,13 +2814,84 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-lb]'
  if(a==='leave'){S.lbOn=false;save();await lbLeave();toast('You left the leaderboard.');LB.rows=null;lbLoad(true);ui.dirty=true;renderMain()}});
 setInterval(()=>{if(AUTH&&S.lbOn&&!ui.title)lbPush()},120000);
 
+/* v79: merged Workshop UI, custom icons */
+(()=>{const S='stroke="#000" stroke-opacity=".55" stroke-width="1.1" stroke-linejoin="round"',W='fill="#fff" fill-opacity=".38"',D='fill="#000" fill-opacity=".22"';
+ const bar=(c,x='')=>`<path d="M2.5 20 L4.5 13.5 H12.5 L14.5 20 Z" fill="${c}" ${S}/><path d="M9.5 13.5 L11.5 7 H19.5 L21.5 13.5 Z" fill="${c}" ${S}/><path d="M11.8 9 L12.6 11.5 H18.4 L18 9 Z" ${W}/><path d="M5 15.5 L5.6 17.5 H11.4 L11 15.5 Z" ${W}/>${x}`;
+ Object.assign(ICO,{
+  smallkit:c=>`<rect x="3" y="8" width="18" height="12" rx="2.5" fill="${c}" ${S}/><path d="M9 8 V6 Q9 4.5 10.5 4.5 H13.5 Q15 4.5 15 6 V8" stroke="#8a8f96" stroke-width="1.6" fill="none"/><path d="M12 11 V17 M9 14 H15" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/>`,
+  medkit:c=>`<rect x="2.5" y="7" width="19" height="13.5" rx="2.5" fill="${c}" ${S}/><path d="M8.5 7 V5.5 Q8.5 4 10 4 H14 Q15.5 4 15.5 5.5 V7" stroke="#8a8f96" stroke-width="1.8" fill="none"/><path d="M12 10 V17.5 M8.2 13.8 H15.8" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/>`,
+  morphine:c=>`<path d="M5 19 L16 8" stroke="#a2adb8" stroke-width="2" stroke-linecap="round"/><rect x="10" y="5" width="9" height="5" rx="1.2" transform="rotate(45 14.5 7.5)" fill="#dfe8ee" ${S}/><rect x="11.3" y="6.3" width="4.4" height="2.4" transform="rotate(45 13.5 7.5)" fill="${c}"/><path d="M17 3 L21 7 M15.5 4.5 L19.5 8.5" stroke="#a2adb8" stroke-width="2" stroke-linecap="round"/><path d="M3 21 L6 18" stroke="#a2adb8" stroke-width="1.4" stroke-linecap="round"/>`,
+  bodyarm:c=>`<path d="M7 3 L12 5.5 L17 3 L21 7 L18.5 10 V21 H5.5 V10 L3 7 Z" fill="${c}" ${S}/><path d="M7 11 H17 M7 14.5 H17 M7 18 H17" stroke="#fff" stroke-opacity=".35" stroke-width="1.2"/><rect x="9" y="3.5" width="6" height="2.2" fill="#000" fill-opacity=".3"/>`,
+  cutd:c=>`<path d="M6 4 H18 L22 10 L12 21.5 L2 10 Z" fill="${c}" ${S}/><path d="M2 10 H22 M9 4 L7.5 10 L12 21.5 L16.5 10 L15 4" stroke="#fff" stroke-opacity=".7" stroke-width="1.2" fill="none"/><path d="M18 2 l.6 1.4 1.4.6-1.4.6-.6 1.4-.6-1.4-1.4-.6 1.4-.6z" fill="#fff"/>`,
+  plank:c=>`<rect x="2.5" y="13.5" width="19" height="6" rx="1.2" fill="${c}" ${S}/><rect x="4.5" y="6" width="17" height="6.5" rx="1.2" fill="${c}" ${S}/><path d="M6 8.3 H14 M9 10.8 H18 M5 16 H12 M10 18 H19" stroke="#000" stroke-opacity=".3" fill="none"/><circle cx="19" cy="9.2" r=".8" fill="#000" fill-opacity=".45"/><circle cx="4.8" cy="16.5" r=".8" fill="#000" fill-opacity=".45"/>`,
+  flour:c=>`<path d="M8 3 H16 L14.8 7 Q19.8 9.6 19.8 15 Q19.8 21.2 12 21.2 Q4.2 21.2 4.2 15 Q4.2 9.6 9.2 7 Z" fill="${c}" ${S}/><path d="M8.6 7.4 Q12 9 15.4 7.4" stroke="#8a6b3a" stroke-width="1.4" fill="none"/><path d="M12 12 V18 M12 13.5 L9.6 12 M12 13.5 L14.4 12 M12 16 L9.6 14.5 M12 16 L14.4 14.5" stroke="#b79b4a" stroke-width="1.1" fill="none"/>`,
+  bread:c=>`<path d="M2.8 14.5 Q2.8 7.5 12 7.5 Q21.2 7.5 21.2 14.5 V17 Q21.2 19 19.2 19 H4.8 Q2.8 19 2.8 17 Z" fill="${c}" ${S}/><path d="M7 10.5 L9.5 15 M11.5 9.5 L14 14.5 M16 10.5 L18 15" stroke="#fff" stroke-opacity=".55" stroke-width="1.6" stroke-linecap="round" fill="none"/>`,
+  stew:c=>`<path d="M3 12 H21 Q21 20.5 12 20.5 Q3 20.5 3 12 Z" fill="#8a8f96" ${S}/><ellipse cx="12" cy="12" rx="9" ry="2.6" fill="${c}" ${S}/><circle cx="9" cy="12" r="1" fill="#7fb069"/><circle cx="13.5" cy="12.4" r="1.1" fill="#e8a064"/><circle cx="16" cy="11.6" r=".9" fill="#efe3c8"/><path d="M8.5 8.5 Q7 6.5 8.5 4.5 M12.5 8.5 Q11 6.5 12.5 4.5 M16.5 8.5 Q15 6.5 16.5 4.5" stroke="#fff" stroke-opacity=".6" stroke-width="1.3" fill="none" stroke-linecap="round"/>`,
+  cake:c=>`<path d="M3.5 12 H20.5 V19 Q20.5 20.5 19 20.5 H5 Q3.5 20.5 3.5 19 Z" fill="#d9a86a" ${S}/><path d="M3.5 12 Q3.5 6.5 12 6.5 Q20.5 6.5 20.5 12 Q19.5 14.5 18 12.5 Q17 15.5 15.5 12.5 Q14 16 12.5 12.5 Q11 15.5 9.5 12.5 Q8 15 6.5 12.5 Q5 14.5 3.5 12 Z" fill="${c}" ${S}/><path d="M8 17 H16" stroke="#fff" stroke-opacity=".5" stroke-width="1.2"/><circle cx="12" cy="4.6" r="1.4" fill="#e0605a"/>`,
+  ironi:c=>bar(c),copperi:c=>bar(c),zinci:c=>bar(c),silveri:c=>bar(c),
+  goldb:c=>bar(c,'<path d="M17 3 l.7 1.6 1.6.7-1.6.7-.7 1.6-.7-1.6-1.6-.7 1.6-.7z" fill="#fff" fill-opacity=".9"/>'),
+  steel:c=>bar(c,'<path d="M4 18.5 L7 14.5 M6.8 18.5 L9.6 14.8 M12 12.5 L14.6 8.5 M14.8 12.5 L17.4 8.8" stroke="#fff" stroke-opacity=".5" stroke-width="1" fill="none"/>'),
+  fabric:c=>`<rect x="2.5" y="6.5" width="15" height="11" rx="2" fill="${c}" ${S}/><ellipse cx="17.5" cy="12" rx="3.6" ry="5.5" fill="${c}" ${S}/><ellipse cx="17.5" cy="12" rx="1.6" ry="2.6" fill="#000" fill-opacity=".28"/><path d="M5 9.5 H15 M5 12 H15 M5 14.5 H15" stroke="#fff" stroke-opacity=".45" stroke-dasharray="2 1.6" fill="none"/>`,
+  varnish:c=>`<rect x="5" y="9" width="12" height="12" rx="2.4" fill="#f1e2bf" fill-opacity=".55" ${S}/><path d="M5 14.5 H17 V19 Q17 21 15 21 H7 Q5 21 5 19 Z" fill="${c}"/><rect x="6.5" y="6" width="9" height="3.2" rx="1" fill="#5b4632" ${S}/><path d="M19 3 L21 5 L16 11 L14.6 9.6 Z" fill="#a98a64" ${S}/><path d="M14.6 9.6 L16 11 L14.4 12.4 L13.4 10.8 Z" fill="${c}"/>`,
+  tincture:c=>`<rect x="6.5" y="9.5" width="11" height="11.5" rx="3" fill="#cfe8dc" fill-opacity=".45" ${S}/><path d="M6.5 15 H17.5 V18.5 Q17.5 21 15 21 H9 Q6.5 21 6.5 18.5 Z" fill="${c}"/><rect x="9.5" y="7" width="5" height="3" rx=".8" fill="#5b4632" ${S}/><path d="M12 2.5 Q14.2 4.5 12 7 Q9.8 4.5 12 2.5 Z" fill="#c0392b" ${S}/><rect x="8.5" y="12" width="7" height="2.6" rx=".6" fill="#fff" fill-opacity=".7"/>`
+ });
+ const ST={
+  sawmill:`<circle cx="12" cy="12" r="8.2" fill="#b8c2cc" ${S}/><path d="M12 1.5 l1.8 2.6 -1.8 .9 -1.8-.9z M22.5 12 l-2.6 1.8 -.9-1.8 .9-1.8z M12 22.5 l-1.8-2.6 1.8-.9 1.8 .9z M1.5 12 l2.6-1.8 .9 1.8 -.9 1.8z M19.4 4.6 l-.4 3.1 -2-.5 1-2.7z M19.4 19.4 l-3.1-.4 .5-2 2.7 1z M4.6 19.4 l.4-3.1 2 .5-1 2.7z M4.6 4.6 l3.1.4 -.5 2 -2.7-1z" fill="#b8c2cc" ${S}/><circle cx="12" cy="12" r="2.6" fill="#1d252c" ${S}/><path d="M12 12 L16.5 7.5" stroke="#fff" stroke-opacity=".5" stroke-width="1.4"/>`,
+  cookhouse:`<path d="M4 9 H20 V16 Q20 19 17 19 H7 Q4 19 4 16 Z" fill="#8a8f96" ${S}/><rect x="2.5" y="8" width="19" height="2.6" rx="1.2" fill="#a2a8ae" ${S}/><path d="M2 12 H4 M20 12 H22" stroke="#8a8f96" stroke-width="2" stroke-linecap="round"/><path d="M12 22.5 Q8 20.5 9.5 18 Q10 19 11 18.5 Q11 16.5 12.5 15.5 Q12.5 17.5 14.5 18.5 Q16 20.5 12 22.5 Z" fill="#e8873a" ${S}/><path d="M9 6 Q7.8 4.6 9 3 M13 6 Q11.8 4.6 13 3 M17 6 Q15.8 4.6 17 3" stroke="#fff" stroke-opacity=".6" stroke-width="1.3" fill="none" stroke-linecap="round"/>`,
+  forge:`<path d="M2.5 8 H18 Q21.5 8 21.5 10.8 Q17 11.2 15 12.5 V15.5 H17.5 V19.5 H6.5 V15.5 H9 V12.5 Q6 11 2.5 10.8 Z" fill="#7d8996" ${S}/><path d="M4 9.3 H17" stroke="#fff" stroke-opacity=".45" stroke-width="1.2"/><path d="M5 3 l.8 1.8 1.8.8-1.8.8-.8 1.8-.8-1.8-1.8-.8 1.8-.8z M11 2 l.6 1.3 1.3.6-1.3.6-.6 1.3-.6-1.3-1.3-.6 1.3-.6z" fill="#f0c260"/>`,
+  tailor:`<rect x="6" y="5" width="12" height="3" rx="1" fill="#b78fb7" ${S}/><rect x="6" y="16" width="12" height="3" rx="1" fill="#b78fb7" ${S}/><rect x="7.5" y="8" width="9" height="8" fill="#e8c06a" ${S}/><path d="M7.5 10 H16.5 M7.5 12 H16.5 M7.5 14 H16.5" stroke="#fff" stroke-opacity=".5" fill="none"/><path d="M21.5 3 L13 15.5" stroke="#cfd6dd" stroke-width="1.5" stroke-linecap="round"/><ellipse cx="20.5" cy="4.2" rx=".7" ry="1.3" transform="rotate(35 20.5 4.2)" fill="#1d252c"/>`,
+  herbalist:`<path d="M3.5 12 H20.5 Q20.5 20.5 12 20.5 Q3.5 20.5 3.5 12 Z" fill="#c9b79a" ${S}/><rect x="2.5" y="10.5" width="19" height="2.6" rx="1.2" fill="#d8c8ac" ${S}/><path d="M15.5 10.5 L20.5 2.8" stroke="#8a6b52" stroke-width="3" stroke-linecap="round"/><path d="M8 10 C4 8.5 4.5 5 8 3.5 C11.5 5 11.5 8.5 8 10 Z" fill="#5fa86f" ${S}/><path d="M8 9.5 V5" stroke="#fff" stroke-opacity=".5" fill="none"/>`,
+  bench:`<rect x="2.5" y="10.5" width="19" height="3.6" rx="1" fill="#a07850" ${S}/><path d="M5 14 V21.5 M19 14 V21.5 M5 18.5 H19" stroke="#6b4e32" stroke-width="2" fill="none"/><path d="M14 2.5 L20 4.5 L19 8 L13 6 Z" fill="#8e8a86" ${S}/><path d="M13 6 L7 10" stroke="#a98a64" stroke-width="2.4" stroke-linecap="round"/>`,
+  fire:`<path d="M12 22 Q5.5 20 7 14 Q8 16 9.5 15.5 Q9 11 12.5 3 Q13.5 8.5 16.5 11.5 Q19 15 17.5 18.5 Q16.5 21 12 22 Z" fill="#e8873a" ${S}/><path d="M12 21.5 Q9.5 20 10.5 17 Q11.5 18 12.5 17 Q12.5 15.5 13.5 14.5 Q15 18 14 20 Q13.5 21 12 21.5 Z" fill="#f4d06a"/>`,
+  clock:`<circle cx="12" cy="12" r="8.5" fill="#26303a" stroke="#a2adb8" stroke-width="1.6"/><path d="M12 6.5 V12 L15.5 14" stroke="#e9eef2" stroke-width="1.6" fill="none" stroke-linecap="round"/>`,
+  star:`<path d="M12 2.8 L14.7 9 L21.4 9.5 L16.3 13.9 L17.9 20.4 L12 16.9 L6.1 20.4 L7.7 13.9 L2.6 9.5 L9.3 9 Z" fill="#e0ae4a" ${S}/>`,
+  lock:`<rect x="5" y="10.5" width="14" height="10.5" rx="2" fill="#a2adb8" ${S}/><path d="M8 10.5 V7.5 A4 4 0 0 1 16 7.5 V10.5" stroke="#a2adb8" stroke-width="2" fill="none"/><circle cx="12" cy="15.5" r="1.6" fill="#1d252c"/>`};
+ ST.medbench=`<rect x="3" y="9" width="18" height="12" rx="2.5" fill="#e8e1d0" ${S}/><rect x="9" y="4.5" width="6" height="4.5" rx="1" fill="#c9bfa6" ${S}/><path d="M12 11.5 V18.5 M8.5 15 H15.5" stroke="#d9534f" stroke-width="2.6" stroke-linecap="round"/>`;
+ ST.armoury=`<path d="M12 2.5 L20 5.5 V12 Q20 18.5 12 21.5 Q4 18.5 4 12 V5.5 Z" fill="#8794a0" ${S}/><path d="M12 2.5 V21.5 M4 11 H20" stroke="#fff" stroke-opacity=".4" stroke-width="1.4"/>`;
+ ST.jeweller=`<path d="M6 4 H18 L22 10 L12 21.5 L2 10 Z" fill="#7fd3e6" ${S}/><path d="M2 10 H22 M9 4 L7.5 10 L12 21.5 L16.5 10 L15 4" stroke="#fff" stroke-opacity=".55" stroke-width="1.2" fill="none"/>`;
+ window.sico=(id,cls)=>`<svg viewBox="0 0 24 24" class="ico ${cls||''}" aria-hidden="true">${ST[id]||''}</svg>`;
+ const css=document.createElement('style');css.textContent=`
+.wsbar{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:10px;margin:0 0 14px}
+.wsb{background:rgba(24,32,40,.86);border:1px solid rgba(70,86,100,.75);border-radius:8px;padding:10px 12px;display:grid;gap:6px;align-content:start}
+.wsb .wh{display:flex;align-items:center;gap:8px;font-weight:600}.wsb .wh .ico{width:26px;height:26px}.wsb .wh span.chip{margin-left:auto}
+.wsb .btns{display:flex;flex-wrap:wrap;gap:6px}.wsb .btn.sm{padding:4px 10px;min-height:30px;font-size:13px}
+.wsb .qchips{display:flex;flex-wrap:wrap;gap:6px}
+.wsb input[type=number]{width:70px;background:var(--bar);border:1px solid var(--line);border-radius:6px;padding:4px 8px}
+.wst{background:rgba(24,32,40,.86);border:1px solid rgba(70,86,100,.75);border-radius:8px;margin:0 0 10px;overflow:hidden}
+.wst>details>summary{list-style:none;display:flex;align-items:center;gap:12px;padding:12px 14px;cursor:pointer;color:var(--fg);font-weight:600}
+.wst>details>summary::-webkit-details-marker{display:none}
+.wst>details>summary .sti .ico{width:38px;height:38px}
+.wst>details>summary .stn{display:grid;gap:1px;min-width:0}.wst>details>summary .stn b{font-size:16px}.wst>details>summary .stn small{color:var(--muted);font-weight:400;font-size:13px}
+.wst>details>summary .stc{margin-left:auto;display:flex;align-items:center;gap:8px}
+.wst>details>summary .arr{width:10px;height:10px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg);transition:transform .15s;margin:0 4px 4px 4px}
+.wst>details[open]>summary .arr{transform:rotate(-135deg);margin-top:6px}
+.wst>details[open]>summary{border-bottom:1px solid var(--line)}
+.wst .wsin{padding:12px 14px;display:grid;gap:12px}
+.rgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(235px,1fr));gap:10px}
+.rc{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:10px 12px;display:grid;gap:8px;align-content:start}
+.rc.dim{opacity:.78}
+.rc .rch{display:flex;align-items:center;gap:10px}.rc .rch .ico{width:46px;height:46px}.rc .rch b{display:block;font-size:15px}.rc .rch small{color:var(--muted);font-size:12.5px}
+.rc .rin{display:flex;flex-wrap:wrap;gap:6px}
+.ing{display:inline-flex;align-items:center;gap:4px;background:var(--bar);border:1px solid var(--line);border-radius:6px;padding:2px 8px 2px 4px;font-size:13px}.ing .ico{width:22px;height:22px;margin:0}.ing .ic{margin:0}.ing i{font-style:normal;color:var(--muted)}.ing.no{border-color:var(--bad);color:var(--bad)}.ing.no i{color:var(--bad)}
+.rc .rft{display:flex;align-items:center;gap:8px;justify-content:space-between;flex-wrap:wrap}.rc .rft small{color:var(--muted);font-size:12.5px}
+.rc .miss{font-size:12.5px;color:var(--bad)}
+.cJob{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:10px 12px;display:grid;gap:8px}
+.cJob .row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.wsadv .panel{border:0;box-shadow:none;background:none;backdrop-filter:none;margin:0}
+.wsadv .panel>h2{padding-left:0}
+@media(max-width:520px){.wst>details>summary{padding:10px}.wst .wsin{padding:10px}}`;
+ document.head.appendChild(css)})();
+
 /* v78: tier 1 crafting, city fund panel, price history */
 const STATIONS=[
  {id:'sawmill',n:'Sawmill',fire:false,blurb:'Saw wood into planks.'},
  {id:'cookhouse',n:'Cookhouse',fire:true,blurb:'Mill, bake and stew. Needs a fire.'},
  {id:'forge',n:'Forge',fire:true,blurb:'Smelt ore into ingots and steel. Needs a fire.'},
  {id:'tailor',n:'Tailor',fire:false,blurb:'Weave cloth and refine resin.'},
- {id:'herbalist',n:'Herbalist',fire:false,blurb:'Brew herbs and berries into tinctures and tonics.'}];
+ {id:'herbalist',n:'Herbalist',fire:false,blurb:'Brew herbs and berries into tinctures and tonics.'},
+ {id:'medbench',n:'Medical bench',fire:false,t2:true,blurb:'Turn tinctures and fabric into medical supplies.'},
+ {id:'armoury',n:'Armoury',fire:false,t2:true,blurb:'Forge blades, guns and armour from ingots, planks, fabric and varnish.'},
+ {id:'jeweller',n:'Jeweller',fire:false,t2:true,blurb:'Cut rough diamonds.'}];
 const REF=[
  {st:'sawmill',out:'plank',inp:{wood:2},min:6},
  {st:'cookhouse',out:'flour',inp:{wheat:3},min:6},
@@ -2826,23 +2907,41 @@ const REF=[
  {st:'tailor',out:'fabric',inp:{cloth:3},min:8},
  {st:'tailor',out:'varnish',inp:{resin:2},min:15},
  {st:'herbalist',out:'tincture',inp:{herbs:3,berries:1},min:12},
- {st:'herbalist',out:'tonic',inp:{herbs:3,berries:2},min:12}];
+ {st:'herbalist',out:'tonic',inp:{herbs:3,berries:2},min:12},
+ {st:'medbench',out:'bandage',q:4,lvl:3,inp:{fabric:1,tincture:1},min:30},
+ {st:'medbench',out:'smallkit',q:3,lvl:3,inp:{fabric:1,tincture:1},min:45},
+ {st:'medbench',out:'medkit',lvl:4,inp:{tincture:2,fabric:1},min:60},
+ {st:'medbench',out:'morphine',lvl:6,inp:{tincture:3,amber:1,zinci:1},min:90},
+ {st:'armoury',out:'knife',lvl:4,inp:{ironi:2,plank:1,fabric:1},min:90},
+ {st:'armoury',out:'hardhat',lvl:4,inp:{ironi:2,fabric:1},min:90},
+ {st:'armoury',out:'jacket',lvl:5,inp:{fabric:4,varnish:2},min:120},
+ {st:'armoury',out:'machete',lvl:5,inp:{steel:2,plank:1},min:120},
+ {st:'armoury',out:'pistol',lvl:6,inp:{steel:2,copperi:2,plank:1,varnish:1},min:180},
+ {st:'armoury',out:'combat',lvl:6,inp:{fabric:5,steel:1,varnish:1},min:150},
+ {st:'armoury',out:'helmet',lvl:7,inp:{steel:3,fabric:2,varnish:1},min:180},
+ {st:'armoury',out:'shotgun',lvl:8,inp:{steel:5,plank:2,varnish:2,copperi:2,silveri:1},min:300},
+ {st:'armoury',out:'rifle',lvl:9,inp:{steel:8,plank:3,varnish:3,copperi:3,silveri:2,goldb:1},min:360},
+ {st:'armoury',out:'vest',lvl:9,inp:{fabric:20,steel:10,varnish:6,silveri:4,goldb:1},min:360},
+ {st:'armoury',out:'bodyarm',lvl:10,inp:{fabric:40,steel:20,varnish:10,silveri:6,goldb:2},min:480},
+ {st:'jeweller',out:'cutd',lvl:7,inp:{diamond:1},min:60}];
 REF.forEach(r=>r.id=r.out);
 const FUELV={wood:60,coal:180},BATCH_MAX=50;
 const CSK=[0,500,1500,4000,9000,20000,40000,80000,150000,300000],CSAVE=[0,.03,.06,.08,.10,.16,.22,.28,.34,.40];
 const cxp=()=>S.cf.xp||0;
 const clvl=()=>{let l=1;CSK.forEach((v,i)=>{if(cxp()>=v)l=i+1});return l};
 const cSave=()=>CSAVE[clvl()-1];
-const perOf=r=>r.min*(1-cSave());
+const perOf=r=>r.min/(r.q||1)*(1-cSave());
+const bq=(r,n)=>{const q=r.q||1;return Math.max(q,Math.floor(n/q)*q)};
 const gmin=m=>{m=Math.round(m);return m<60?m+' min':Math.floor(m/60)+'h'+(m%60?' '+(m%60)+'m':'')};
 const stOf=id=>STATIONS.find(s=>s.id===id);
 const madeOf=j=>Math.min(j.n,Math.max(0,Math.floor((S.t-j.t0)/j.per+1e-9)));
-function cStart(rid){const r=REF.find(x=>x.id===rid);if(!r)return;const st=stOf(r.st);const n=clamp(Math.floor(Number(ui.cq))||1,1,BATCH_MAX);
+function cStart(rid){const r=REF.find(x=>x.id===rid);if(!r)return;const st=stOf(r.st);const n=bq(r,clamp(Math.floor(Number(ui.cq))||1,1,BATCH_MAX)),cr=n/(r.q||1);
+ if(st.t2&&!wsOpen())return toast('The advanced stations are locked. See the goals in the Workshop.','bad');if(clvl()<(r.lvl||0))return toast('You need crafting level '+r.lvl+' for that.','bad');
  const j=S.cf.job[r.st];if(j&&j.got<j.n)return toast('Collect or cancel the current '+st.n+' batch first.','bad');
- for(const k in r.inp){if((S.inv[k]||0)<r.inp[k]*n)return toast('You need '+r.inp[k]*n+' '+ITEMS[k].n+' for '+n+'.','bad')}
+ for(const k in r.inp){if((S.inv[k]||0)<r.inp[k]*cr)return toast('You need '+r.inp[k]*cr+' '+ITEMS[k].n+' for '+n+'.','bad')}
  const per=perOf(r),need=st.fire?Math.ceil(per*n):0;
  if(need>S.cf.fuel)return toast('Not enough fuel. This batch needs '+gmin(need)+' of fire. Add wood (1 hour) or coal (3 hours).','bad');
- for(const k in r.inp)takeInv(k,r.inp[k]*n);S.cf.fuel-=need;
+ for(const k in r.inp)takeInv(k,r.inp[k]*cr);S.cf.fuel-=need;
  S.cf.job[r.st]={rid:r.id,n,t0:S.t,per,got:0,fuel:need};
  addLog('Started '+n+' '+ITEMS[r.out].n+' at the '+st.n+'.');toast('Started '+n+' '+ITEMS[r.out].n+'. Takes '+gmin(per*n)+' of game time.')}
 function cCollect(stid){const j=S.cf.job[stid];if(!j)return;const r=REF.find(x=>x.id===j.rid),ready=madeOf(j)-j.got;
@@ -2852,32 +2951,162 @@ function cCollect(stid){const j=S.cf.job[stid];if(!j)return;const r=REF.find(x=>
  if(j.got>=j.n)delete S.cf.job[stid];
  addLog('Collected '+take+' '+ITEMS[r.out].n+'.');toast('Collected '+take+' '+ITEMS[r.out].n+'.');
  if(clvl()>l0)toast('Crafting skill '+clvl()+'. Crafting is '+Math.round(cSave()*100)+'% faster.','gold');ui.dirty=true}
-function cCancel(stid){const j=S.cf.job[stid];if(!j)return;const r=REF.find(x=>x.id===j.rid),m=madeOf(j),rem=j.n-m;if(rem<=0)return toast('This batch has already finished. Collect it.','bad');
- for(const k in r.inp)S.inv[k]=(S.inv[k]||0)+r.inp[k]*rem;S.cf.fuel+=Math.round(j.fuel*rem/j.n);j.n=m;if(j.got>=j.n)delete S.cf.job[stid];
+function cCancel(stid){const j=S.cf.job[stid];if(!j)return;const r=REF.find(x=>x.id===j.rid),m=madeOf(j),rq=r.q||1,nn=Math.ceil(m/rq)*rq,rem=j.n-nn;if(m>=j.n)return toast('This batch has already finished. Collect it.','bad');
+ if(rem<=0)return toast('The last craft is already under way. Let it finish.','bad');
+ for(const k in r.inp)S.inv[k]=(S.inv[k]||0)+r.inp[k]*rem/rq;S.cf.fuel+=Math.round(j.fuel*rem/j.n);j.n=nn;if(j.got>=j.n)delete S.cf.job[stid];
  toast('Batch cancelled. Unused materials and fuel returned.')}
 function cFuel(item,n){const own=S.inv[item]||0;n=n>0?Math.min(n,own):own;if(!n)return toast('You have no '+ITEMS[item].n.toLowerCase()+'.','bad');
  takeInv(item,n);S.cf.fuel+=n*FUELV[item];toast('Added '+n+' '+ITEMS[item].n.toLowerCase()+': '+gmin(n*FUELV[item])+' of fire.')}
-function updateCraft(){document.querySelectorAll('.cJob').forEach(e=>{const j=S.cf&&S.cf.job[e.dataset.st];if(!j)return;const m=madeOf(j),left=Math.max(0,(j.n*j.per-(S.t-j.t0))/S.speed*60);
- const t=e.querySelector('.cTxt'),f=e.querySelector('.cFill');if(t)t.textContent=m+' of '+j.n+' made, '+(j.got?j.got+' collected, ':'')+(m>=j.n?'done':mm(left)+' left');if(f)f.style.width=Math.min(100,m/j.n*100+((S.t-j.t0)/j.per-m)/j.n*100*(m<j.n?1:0))+'%'})}
-function jobCard(st){const j=S.cf.job[st.id];if(!j)return '<p class="muted small">Idle.</p>';const r=REF.find(x=>x.id===j.rid),m=madeOf(j),rd=m-j.got;
+const realTxt=gmins=>{const r=gmins/(S.speed||10);return r<1?'under a minute':r<60?'about '+Math.round(r)+' min':'about '+(r/60).toFixed(1)+' h'};
+const ST_ICO={sawmill:'sawmill',cookhouse:'cookhouse',forge:'forge',tailor:'tailor',herbalist:'herbalist',medbench:'medbench',armoury:'armoury',jeweller:'jeweller'};
+function stStatus(st){const j=S.cf.job[st.id];if(!j)return{t:'Idle',rd:0};const m=madeOf(j),rd=m-j.got,left=Math.max(0,(j.n*j.per-(S.t-j.t0))/S.speed*60),r=REF.find(x=>x.id===j.rid);
+ return{t:m>=j.n?'Finished: '+j.n+' '+ITEMS[r.out].n:'Making '+j.n+' '+ITEMS[r.out].n+', '+mm(left)+' left',rd}}
+function updateCraft(){if(!S.cf)return;document.querySelectorAll('.cSum').forEach(e=>{const st=stOf(e.dataset.st);if(!st)return;const x=stStatus(st);e.textContent=x.t;const c=e.closest('summary').querySelector('.cRdy');if(c){c.textContent=x.rd>0?x.rd+' ready':'';c.hidden=!(x.rd>0)}});
+ document.querySelectorAll('.cJob').forEach(e=>{const j=S.cf.job[e.dataset.st];if(!j)return;const m=madeOf(j),left=Math.max(0,(j.n*j.per-(S.t-j.t0))/S.speed*60);
+ const t=e.querySelector('.cTxt'),f=e.querySelector('.cFill');if(t)t.textContent=m+' of '+j.n+' made'+(j.got?', '+j.got+' collected':'')+(m>=j.n?', done':', '+mm(left)+' left');
+ if(f)f.style.width=Math.min(100,m>=j.n?100:((S.t-j.t0)/j.per)/j.n*100)+'%';
+ const cb=e.querySelector('[data-act="ccollect"]');if(cb){const rd=m-j.got;cb.textContent=rd>0?'Collect '+rd:'Collect';cb.classList.toggle('pri',rd>0)}})}
+function craftJobCard(st){const j=S.cf.job[st.id];if(!j)return '';const r=REF.find(x=>x.id===j.rid),m=madeOf(j);
  return `<div class="cJob" data-st="${st.id}"><div class="row"><span>${sw(r.out)}<b>${ITEMS[r.out].n}</b> x ${j.n}</span><span class="cTxt small muted"></span></div><div class="track"><i class="f xp cFill" style="width:0"></i></div>
- <div class="btns"><button class="btn pri sm" data-act="ccollect" data-st="${st.id}">Collect${rd>0?' ('+rd+')':''}</button>${m<j.n?`<button class="btn sm" data-act="ccancel" data-st="${st.id}">Cancel</button>`:''}</div></div>`}
-function tabCrafting(){const L=clvl(),nx=CSK[L]||null,base=CSK[L-1],pct=nx?Math.min(100,(cxp()-base)/(nx-base)*100):100,q=clamp(Math.floor(Number(ui.cq))||1,1,BATCH_MAX);if(!ui.cq)ui.cq='10';
- const fh=gmin(S.cf.fuel),w=S.inv.wood||0,c=S.inv.coal||0;
- const stat=STATIONS.map(st=>{const rows=REF.filter(r=>r.st===st.id).map(r=>{const o=ITEMS[r.out],ok=Object.keys(r.inp).every(k=>(S.inv[k]||0)>=r.inp[k]*q);
-  return `<tr><td>${sw(r.out)}${o.n}<small>${o.food?'Fills '+o.food+' hunger'+(o.energy?', +'+o.energy+' energy':''):'Worth '+fmt(o.base)}</small></td><td>${Object.keys(r.inp).map(k=>`<span class="${(S.inv[k]||0)>=r.inp[k]*q?'':'bad'}">${ITEMS[k].n} x${r.inp[k]}</span> <small class="muted">(have ${S.inv[k]||0})</small>`).join('<br>')}</td><td class="num">${gmin(perOf(r))}</td><td class="num"><button class="btn sm ${ok?'pri':''}" data-act="cstart" data-id="${r.id}">Make ${q}</button></td></tr>`}).join('');
-  return `<section class="panel"><h2><span>${st.n}</span><span class="chip">${st.fire?'Needs fire':'No fire'}</span></h2><div class="body"><p class="muted small">${st.blurb}</p>${jobCard(st)}<div class="tblwrap"><table class="tbl"><thead><tr><th>Makes</th><th>Needs (per item)</th><th class="num">Time each</th><th></th></tr></thead><tbody>${rows}</tbody></table></div></div></section>`}).join('');
- return pageHead('Crafting','Refine raw goods into the materials everything else is built from. Open to everyone. Each item takes game time, and the Cookhouse and Forge need a fire. A batch holds up to '+BATCH_MAX+' items. Collect items as they finish, then start the next batch yourself.')+
- `<section class="panel"><h2><span>Crafting skill</span><span class="chip">Level ${L} of 10</span></h2><div class="body"><div class="track"><i class="f xp" style="width:${pct}%"></i></div><p class="muted small">Level ${L}: ${Math.round(cSave()*100)}% faster crafting.${nx?' Next level at '+fmt0(nx)+' worth of goods crafted ('+fmt0(Math.max(0,nx-cxp()))+' to go).':' Maximum level.'}</p></div></section>
- <section class="panel"><h2><span>Fire</span><span class="chip">${fh} of fuel</span></h2><div class="body"><p class="muted small">Wood burns for 1 game hour and coal for 3. Fuel is used up only while something is cooking or smelting. The whole batch is paid for when you start it, and unused fuel comes back if you cancel.</p>
- <div class="btns"><button class="btn sm" data-act="cfuel" data-id="wood" data-n="1">+1 wood</button><button class="btn sm" data-act="cfuel" data-id="wood" data-n="10">+10 wood</button><button class="btn sm" data-act="cfuel" data-id="wood" data-n="0">All wood (${w})</button><button class="btn sm" data-act="cfuel" data-id="coal" data-n="1">+1 coal</button><button class="btn sm" data-act="cfuel" data-id="coal" data-n="10">+10 coal</button><button class="btn sm" data-act="cfuel" data-id="coal" data-n="0">All coal (${c})</button></div></div></section>
- <section class="panel"><h2><span>Batch size</span></h2><div class="body"><div class="qrow"><label for="cq" class="lbl">Items per batch (1 to ${BATCH_MAX})</label><input id="cq" type="number" min="1" max="${BATCH_MAX}" inputmode="numeric" value="${ui.cq}"><div class="qchips">${[1,5,10,25,50].map(n=>`<button class="qc ${String(q)===String(n)?'on':''}" data-act="cqset" data-n="${n}">${n}</button>`).join('')}</div></div></div></section>`+stat}
+ <div class="btns"><button class="btn sm" data-act="ccollect" data-st="${st.id}">Collect</button>${m<j.n?`<button class="btn sm" data-act="ccancel" data-st="${st.id}">Cancel batch</button>`:''}</div></div>`}
+function recipeCard(r,q0,busy){const o=ITEMS[r.out],per=perOf(r),q=bq(r,q0),cr=q/(r.q||1),tot=per*q,lk=clvl()<(r.lvl||0);let miss=[];
+ const ing=Object.keys(r.inp).map(k=>{const need=r.inp[k]*cr,have=S.inv[k]||0,ok=have>=need;if(!ok)miss.push((need-have)+' more '+ITEMS[k].n.toLowerCase());return `<span class="ing ${ok?'':'no'}" title="${ITEMS[k].n}: you have ${have}, this batch needs ${need}">${sw(k)}<span>${have}<i>/${need}</i></span></span>`}).join('');
+ const st=stOf(r.st);let fuelNeed=st.fire?Math.ceil(tot):0,fuelBad=fuelNeed>S.cf.fuel;
+ const eff=(o.food?'Fills '+o.food+' hunger'+(o.energy?', +'+o.energy+' energy':''):'Worth '+fmt(o.base))+(r.q?' each, '+r.q+' per craft':'');
+ return `<div class="rc ${miss.length||fuelBad||lk?'dim':''}"><div class="rch">${sw(r.out)}<div><b>${o.n}</b><small>${eff}</small></div></div>
+ <div class="rin">${ing}</div>
+ <div class="rft"><small>${gmin(tot)} game time, ${realTxt(tot)} real</small><button class="btn sm ${miss.length||fuelBad||busy||lk?'':'pri'}" data-act="cstart" data-id="${r.id}" ${busy||lk?'disabled':''} ${busy?'title="This station is busy"':''}>Make ${q}</button></div>
+ ${lk?`<div class="miss">Needs crafting level ${r.lvl}. You are level ${clvl()}.</div>`:miss.length?`<div class="miss">Need ${miss.join(', ')}</div>`:fuelBad?`<div class="miss">Needs ${gmin(fuelNeed)} of fire, you have ${gmin(S.cf.fuel)}</div>`:''}</div>`}
+function stationBlock(st,q){const x=stStatus(st),j=S.cf.job[st.id],busy=!!j,
+ sum=`<summary><span class="sti">${sico(ST_ICO[st.id])}</span><span class="stn"><b>${st.n}</b><small class="cSum" data-st="${st.id}">${x.t}</small></span><span class="stc"><span class="chip cRdy" ${x.rd>0?'':'hidden'}>${x.rd} ready</span>${st.fire?'<span class="chip">Fire</span>':''}<i class="arr"></i></span></summary>`;
+ const inner=`<div class="wsin">${craftJobCard(st)}<p class="muted small" style="margin:0">${st.blurb}${busy?' Finish or cancel the current batch before starting a new one.':''}</p><div class="rgrid">${REF.filter(r=>r.st===st.id).map(r=>recipeCard(r,q,busy)).join('')}</div></div>`;
+ return `<div class="wst"><details data-det="ws-${st.id}" ${(ui.det['ws-'+st.id]===undefined?busy:ui.det['ws-'+st.id])?'open':''}>${sum}${inner}</details></div>`}
+function advBlock(){const open=wsOpen(),inner=wsAdvHtml();
+ return `<div class="wst"><details data-det="ws-adv" ${(ui.det['ws-adv']===undefined?false:ui.det['ws-adv'])?'open':''}><summary><span class="sti">${sico(open?'bench':'lock')}</span><span class="stn"><b>Advanced stations</b><small>${open?'Medical bench, Armoury and Jeweller':'Locked. Medical bench, Armoury and Jeweller need experience and training'}</small></span><span class="stc"><span class="chip">${open?'Open':'Locked'}</span><i class="arr"></i></span></summary><div class="wsin wsadv">${inner}</div></details></div>`}
+function tabCrafting(){const L=clvl(),nx=CSK[L]||null,base=CSK[L-1],pct=nx?Math.min(100,(cxp()-base)/(nx-base)*100):100;if(!ui.cq)ui.cq='10';const q=clamp(Math.floor(Number(ui.cq))||1,1,BATCH_MAX);
+ const w=S.inv.wood||0,c=S.inv.coal||0;
+ const bars=`<div class="wsbar">
+ <div class="wsb"><div class="wh">${sico('star')}Crafting level ${L}<span class="chip">${Math.round(cSave()*100)}% faster</span></div><div class="track"><i class="f xp" style="width:${pct}%"></i></div><small class="muted">${nx?fmt0(Math.max(0,nx-cxp()))+' more worth of goods to level '+(L+1):'Maximum level'}</small></div>
+ <div class="wsb"><div class="wh">${sico('fire')}Fire<span class="chip">${gmin(S.cf.fuel)} of fuel</span></div><div class="btns"><button class="btn sm" data-act="cfuel" data-id="wood" data-n="1">+1 wood</button><button class="btn sm" data-act="cfuel" data-id="wood" data-n="10">+10 wood</button><button class="btn sm" data-act="cfuel" data-id="coal" data-n="1">+1 coal</button><button class="btn sm" data-act="cfuel" data-id="coal" data-n="10">+10 coal</button></div><small class="muted">Wood burns 1 hour, coal 3. You have ${w} wood and ${c} coal. Only the Cookhouse and Forge use fire.</small></div>
+ <div class="wsb"><div class="wh">${sico('clock')}Items per batch<span class="chip">Max ${BATCH_MAX}</span></div><div class="qchips">${[1,5,10,25,50].map(n=>`<button class="qc ${q===n?'on':''}" data-act="cqset" data-n="${n}">${n}</button>`).join('')}<input id="cq" type="number" min="1" max="${BATCH_MAX}" inputmode="numeric" value="${ui.cq}" aria-label="Items per batch"></div><small class="muted">Recipes below show the cost of ${q}.</small></div></div>`;
+ return pageHead('Workshop','Refine raw goods into materials. Tap a station to open it, pick a recipe and press Make. Items appear as they finish, so collect them whenever you like.')+bars+STATIONS.filter(s=>!s.t2).map(s=>stationBlock(s,q)).join('')+(wsOpen()?STATIONS.filter(s=>s.t2).map(s=>stationBlock(s,q)).join(''):advBlock())}
+
 function listedQty(id){return askList(id).reduce((a,o)=>a+o.q,0)}
 function histPanel(id){const h=((S.mk.hist||{})[id]||[]).concat([S.mk.price[id]]);if(h.length<3)return '';const lo=Math.min(...h),hi=Math.max(...h),sp=Math.max(1,hi-lo);
  const pts=h.map((v,i)=>(i/(h.length-1)*200).toFixed(1)+','+(34-(v-lo)/sp*30).toFixed(1)).join(' ');
  return `<div class="small muted" style="margin:6px 0">Price over the last ${h.length-1} days: low ${fmt(lo)}, high ${fmt(hi)}<svg viewBox="0 0 200 38" width="100%" height="38" preserveAspectRatio="none" aria-hidden="true"><polyline points="${pts}" fill="none" stroke="currentColor" stroke-width="1.6" vector-effect="non-scaling-stroke"/></svg></div>`}
 function fundPanel(){const cap=cityCap(),left=cityRoom();
- return `<section class="panel"><h2><span>City fund</span><span class="chip">${fmt(S.fund||0)}</span></h2><div class="body"><p class="muted small">Two thirds of all tax you pay goes into the city fund and a third is destroyed. The city uses the fund to hold a price floor: when the market falls below ${Math.round(FLOOR_PCT*100)}% of an item's normal price, quick sells are topped up to that floor. The city can buy ${cap} items a day per person at this price, fewer when the fund runs low. You can still use it for ${left} more today.</p></div></section>`}
+ return `<section class="panel"><div class="body">`+det('mk-fund','City fund '+fmt(S.fund||0)+'. Price floor '+Math.round(FLOOR_PCT*100)+'% of normal. '+left+' of '+cap+' items left today.',`<p class="muted small" style="margin:8px 0 0">Two thirds of all tax you pay goes into the city fund and a third is destroyed. The city uses the fund to hold a price floor: when the market falls below ${Math.round(FLOOR_PCT*100)}% of an item's normal price, quick sells are topped up to that floor. The city buys up to ${cap} items a day per person at this price, fewer when the fund runs low.</p>`,false)+`</div></section>`}
+
+/* v80: redesigned Market */
+const MK_ICO={Ore:'iron',Farm:'wheat',Cook:'bread',Forage:'wood',Medical:'bandage',Book:'b1',Weapon:'pistol',Armour:'vest',Loot:'watch'};
+const catLabel=c=>(MCATS.find(x=>x[0]===c)||[0,c])[1];
+const pctVs=id=>Math.round((S.mk.price[id]/ITEMS[id].base-1)*100);
+const pctTxt=p=>(p>0?'+':'')+p+'%';
+function mItems(){let ids=Object.keys(ITEMS);if(ui.mcat==='fav')ids=ids.filter(i=>S.fav[i]);else if(ui.mcat!=='all')ids=ids.filter(i=>ITEMS[i].cat===ui.mcat);if(ui.mown)ids=ids.filter(i=>(S.inv[i]||0)>0);
+ const nm=(a,b)=>ITEMS[a].n.localeCompare(ITEMS[b].n);
+ const by={name:nm,own:(a,b)=>((S.inv[b]||0)>0)-((S.inv[a]||0)>0)||nm(a,b),hi:(a,b)=>S.mk.price[b]-S.mk.price[a],lo:(a,b)=>S.mk.price[a]-S.mk.price[b],up:(a,b)=>pctVs(b)-pctVs(a),dn:(a,b)=>pctVs(a)-pctVs(b)};
+ return ids.sort(by[ui.msort]||nm)}
+function mFilter(){const q=(ui.mq||'').trim().toLowerCase();let n=0;document.querySelectorAll('.mrow').forEach(r=>{const h=!!q&&!r.dataset.mn.includes(q);r.classList.toggle('mh',h);if(!h)n++});const e=document.querySelector('.mnone');if(e)e.classList.toggle('mh',n>0)}
+function sparkSm(id){const a=((S.mk.hh||{})[id]||[]).slice(-24);if(a.length<6)return '';const lo=Math.min(...a),hi=Math.max(...a),sp=Math.max(1,hi-lo);
+ const pts=a.map((v,i)=>(i/(a.length-1)*56+2).toFixed(1)+','+(18-(v-lo)/sp*16).toFixed(1)).join(' ');
+ return `<svg viewBox="0 0 60 20" class="spk" aria-hidden="true"><polyline points="${pts}" fill="none" stroke="currentColor" stroke-width="1.4" vector-effect="non-scaling-stroke"/></svg>`}
+function mRow(id){const x=ITEMS[id],own=S.inv[id]||0,p=pctVs(id),q=(ui.mq||'').trim().toLowerCase(),hide=!!q&&!x.n.toLowerCase().includes(q);
+ return `<div class="mrow ${id===ui.sel?'on':''} ${hide?'mh':''}" data-act="sel" data-id="${id}" data-mn="${x.n.toLowerCase()}" role="button" tabindex="0"><span class="mic">${sw(id)}</span><span class="mnm"><b>${x.n}</b><small>${own?'You hold '+own:catLabel(x.cat)}</small></span>${sparkSm(id)}<span class="mpx"><b>${fmt(S.mk.price[id])}</b><small class="${p>0?'up':p<0?'dn':''}">${p>0?'&#9650;':p<0?'&#9660;':''} ${pctTxt(p)}</small></span><button class="star ${S.fav[id]?'on':''}" data-act="fav" data-id="${id}" title="Watchlist" aria-label="Watchlist">${sico('star')}</button></div>`}
+function mChart(id){const x=ITEMS[id],base=x.base,fl=floorP(id),cur=S.mk.price[id],w=ui.mrange==='14d';
+ const src=w?((S.mk.hist||{})[id]||[]).concat([cur]):((S.mk.hh||{})[id]||[]);const pts=src.length?src:[cur];
+ const lo=Math.min(...pts,base*.95),hi=Math.max(...pts,base*1.05),H=120,Wd=320,sp=Math.max(1,hi-lo),y=v=>(8+(hi-v)/sp*(H-22)).toFixed(1),xs=i=>(pts.length>1?6+i/(pts.length-1)*(Wd-12):Wd/2).toFixed(1);
+ const line=pts.length>1?`<polyline points="${pts.map((v,i)=>xs(i)+','+y(v)).join(' ')}" fill="none" stroke="var(--brass)" stroke-width="2" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>`:'';
+ const mn=Math.min(...pts),mx=Math.max(...pts);
+ return `<div class="mch"><div class="mchh"><b>Price history</b><span class="qchips"><button class="qc ${w?'':'on'}" data-act="mrange" data-r="3d">3 days</button><button class="qc ${w?'on':''}" data-act="mrange" data-r="14d">14 days</button></span></div>
+ <svg viewBox="0 0 ${Wd} ${H}" width="100%" class="chart" preserveAspectRatio="none" role="img" aria-label="Price history"><line x1="0" x2="${Wd}" y1="${y(base)}" y2="${y(base)}" stroke="#a2adb8" stroke-dasharray="4 4" stroke-opacity=".7"/>${line}<circle cx="${xs(pts.length-1)}" cy="${y(cur)}" r="3.4" fill="var(--brass)"/></svg>
+ <div class="mleg"><span><i style="background:#a2adb8"></i>Normal ${fmt(base)}</span><span><i style="background:var(--brass)"></i>Now ${fmt(cur)}</span></div>
+ ${pts.length<3?'<p class="small muted" style="margin:6px 0 0">History builds up as game time passes.</p>':`<div class="mleg"><span>Low ${fmt(mn)}</span><span>High ${fmt(mx)}</span></div>`}</div>`}
+function mBook(id){const A=askList(id).slice(0,4),B=bids(id).slice(0,4),mx=Math.max(1,...A.map(o=>o.q),...B.map(o=>o.q));
+ const col=(l,t,c)=>`<div><div class="lbl">${t}</div>${l.map(o=>`<div class="bk ${c}"><i style="width:${Math.max(6,o.q/mx*100)}%"></i><span>${o.q} units</span><b>${fmt(o.p)}</b></div>`).join('')||'<div class="small muted">None right now</div>'}</div>`;
+ return `<div class="bkg">${col(A,'Sellers, you can buy','ask')}${col(B,'Buyers, you can sell to','bid')}</div>`}
+function mTrade(id){const own=S.inv[id]||0,side=ui.mside==='buy'?'buy':'sell';
+ const seg=`<div class="seg"><button class="${side==='sell'?'on':''}" data-act="mside" data-s="sell">Sell</button><button class="${side==='buy'?'on':''}" data-act="mside" data-s="buy">Buy</button></div>`;
+ const sell=`<div class="body">
+  <div class="qrow"><label for="qSell" class="lbl">Qty</label><input id="qSell" type="number" min="1" inputmode="numeric" value="${ui.qSell}">${qchips('qSell',ui.qSell,true)}</div>
+  <div class="pv" id="pvQuick">${quickPreview(id)}</div><div class="btns"><button class="btn pri" data-act="qsell">Quick sell</button><button class="btn sm" data-act="sellall">All ${own}</button></div>
+  <p class="small muted" style="margin:0">Quick sell fills buy orders first, then the city buyer.</p>
+  ${det('mk-list','Set your own price',`<div class="dbody"><div class="qrow"><label for="pList" class="lbl">Price each ($)</label><input id="pList" type="number" min="0.01" step="0.01" inputmode="decimal" value="${ui.pList}"></div><div class="pv" id="pvList">${listPreview(id)}</div><div class="btns"><button class="btn" data-act="list">List on market</button></div></div>`,false)}</div>`;
+ const buyb=`<div class="body">
+  <div class="qrow"><label for="qBuy" class="lbl">Qty</label><input id="qBuy" type="number" min="1" inputmode="numeric" value="${ui.qBuy}">${qchips('qBuy',ui.qBuy,true)}</div>
+  <div class="pv" id="pvBuy">${buyPreview(id)}</div><div class="btns"><button class="btn pri" data-act="buy">Buy now</button></div>
+  ${det('mk-bid','Place a buy order',`<div class="dbody"><div class="qrow"><label for="qBid" class="lbl">Qty</label><input id="qBid" type="number" min="1" inputmode="numeric" value="${ui.qBid}"><label for="pBid" class="lbl">Price ($)</label><input id="pBid" type="number" min="0.01" step="0.01" inputmode="decimal" value="${ui.pBid}"></div>${qchips('qBid',ui.qBid,false)}<div class="pv" id="pvBid">${bidPreview(id)}</div><div class="btns"><button class="btn" data-act="bid">Place buy order</button></div></div>`,false)}</div>`;
+ return `<section class="panel mtr"><h2><span>Trade</span><span class="chip">${fmt(S.money)} cash &middot; ${used()}/${store()} stored</span></h2>${seg}${side==='sell'?sell:buyb}</section>`}
+function mDetail(id){const x=ITEMS[id],own=S.inv[id]||0,p=pctVs(id),eq=eqOf(id),sl=supLab(stockOf(id)/eq),dl=demLab(dmOf(id)),ev=itemEvents(id);
+ return `<div class="mkd" id="mkDetail"><section class="panel mkh"><div class="mkhh"><span class="big">${sw(id)}</span><div class="mkt"><h2>${x.n}</h2><p class="muted small">${x.desc} <span>${effectLine(id)||''}</span></p></div><button class="star ${S.fav[id]?'on':''}" data-act="fav" data-id="${id}" title="Watchlist" aria-label="Watchlist">${sico('star')}</button></div>
+  <div class="mchips"><span class="chip big2">${fmt(S.mk.price[id])}</span><span class="chip ${p>0?'upc':p<0?'dnc':''}">${p?pctTxt(p)+' vs normal':'At normal price'}</span><span class="chip" style="border-color:${sl[1]};color:${sl[1]}">Supply ${sl[0]}</span><span class="chip" style="border-color:${dl[1]};color:${dl[1]}">Demand ${dl[0]}</span>${own?`<span class="chip">You hold ${own}</span>`:''}${ev.map(e=>`<span class="chip ${e.up?'ok':'warn'}" title="${gm(e.until-S.t)} left">${e.txt}</span>`).join('')}</div></section>
+  ${mTrade(id)}${mChart(id)}${mBook(id)}${det('mk-supply','Supply and demand details',stockStat(id),false)}</div>`}
+function myTrades(){const lst=S.mk.listings.map(l=>`<tr><td>${sw(l.item)}${ITEMS[l.item].n}</td><td class="num">${l.qty-l.sold} of ${l.qty}</td><td class="num">${fmt(l.price)}</td><td class="num">${fmt(S.mk.price[l.item])}</td><td class="num"><button class="btn sm" data-act="cancel" data-id="${l.id}">Cancel</button></td></tr>`).join('');
+ const ord=S.mk.orders.map(o=>`<tr><td>${sw(o.item)}${ITEMS[o.item].n}</td><td class="num">${o.qty-o.got} of ${o.qty}</td><td class="num">${fmt(o.price)}</td><td class="num">${fmt(S.mk.price[o.item])}</td><td class="num"><button class="btn sm" data-act="cancelorder" data-id="${o.id}">Cancel</button></td></tr>`).join('');
+ const tbl=(r,t)=>r?`<div class="tblwrap"><table class="tbl"><thead><tr><th>Item</th><th class="num">Left</th><th class="num">Price</th><th class="num">Market</th><th></th></tr></thead><tbody>${r}</tbody></table></div>`:`<div class="body"><p class="muted small">${t}</p></div>`;
+ return `<div class="grid2"><section class="panel"><h2><span>Your listings</span><span class="chip">${S.mk.listings.length}</span></h2>${tbl(lst,'No active listings. Listed items sell over time, and cheaper listings sell faster.')}</section>
+ <section class="panel"><h2><span>Your buy orders</span><span class="chip">${S.mk.orders.length}</span></h2>${tbl(ord,'No buy orders. Place one and sellers will fill it over time if your price is fair.')}</section></div>`}
+function tabMarket(){const id=ui.sel,ids=mItems(),all=Object.keys(ITEMS),cnt=c=>c==='all'?all.length:c==='fav'?all.filter(i=>S.fav[i]).length:all.filter(i=>ITEMS[i].cat===c).length;
+ const cats=[['all','All items'],['fav','Watchlist']].concat(MCATS),ic=c=>c==='fav'?sico('star'):c==='all'?'':sw(MK_ICO[c]);
+ const catBtns=cats.map(([c,l])=>`<button class="cat ${ui.mcat===c?'on':''}" data-act="mcat" data-cat="${c}">${ic(c)}<span>${l}</span><em>${cnt(c)}</em></button>`).join('');
+ const sortOpts=[['own','Your items first'],['name','Name'],['hi','Price, high to low'],['lo','Price, low to high'],['up','Biggest rise'],['dn','Biggest fall']].map(([v,l])=>`<option value="${v}" ${ui.msort===v?'selected':''}>${l}</option>`).join('');
+ const empty=!ids.length;
+ return pageHead('Market','Find an item, check its price, then buy or sell. Prices move with supply and demand. Sellers pay '+taxPct()+' tax on every sale.')+marketTop()+
+ `<div class="mk2"><section class="panel mkl"><div class="mtool"><input id="mq" type="search" placeholder="Search items" value="${esc(ui.mq||'')}" aria-label="Search items" autocomplete="off"><select id="msort" aria-label="Sort">${sortOpts}</select><button class="btn sm ${ui.mown?'pri':''}" data-act="mown" title="Show only items you hold">Mine</button></div>
+ <div class="cats">${catBtns}</div>
+ <div class="mlist">${ids.map(mRow).join('')}<p class="muted small mnone ${empty?'':'mh'}" style="padding:12px">${ui.mcat==='fav'?'Your watchlist is empty. Tap the star on any item to add it.':ui.mown?'You are not holding anything in this section.':'Nothing here.'}</p></div></section>
+ ${mDetail(id)}</div>`+myTrades()}
+(()=>{const css=document.createElement('style');css.textContent=`
+.mk2{display:grid;grid-template-columns:minmax(300px,390px) minmax(0,1fr);gap:14px;align-items:start;margin-top:14px}
+.mkl .mtool{display:flex;gap:8px;padding:10px;flex-wrap:wrap}.mkl .mtool input{flex:1 1 140px;min-width:0;background:var(--bar);border:1px solid var(--line);border-radius:6px;padding:8px 10px}.mkl .mtool select{background:var(--bar);border:1px solid var(--line);border-radius:6px;padding:7px 8px;max-width:100%}
+.cats{display:flex;flex-wrap:wrap;gap:6px;padding:0 10px 10px}
+.cat{display:inline-flex;align-items:center;gap:6px;background:var(--bar);border:1px solid var(--line);border-radius:999px;padding:3px 9px 3px 5px;cursor:pointer;white-space:nowrap;font-size:12.5px;font-weight:600}
+.cat .ico{width:20px;height:20px;margin:0}.cat .ic{margin:0}.cat em{font-style:normal;color:var(--muted);font-weight:500}.cat.on{border-color:var(--brass);background:rgba(224,174,74,.14)}
+.mlist{max-height:640px;overflow:auto;border-top:1px solid var(--line)}
+.mrow{display:flex;align-items:center;gap:10px;padding:8px 10px;border-bottom:1px solid rgba(54,66,77,.6);cursor:pointer}.mrow:hover{background:rgba(255,255,255,.04)}.mrow.on{background:rgba(224,174,74,.12);box-shadow:inset 3px 0 0 var(--brass)}
+.mh{display:none!important}
+.mrow .mic{line-height:0}.mrow .mic .ico{width:32px;height:32px}.mrow .mic .ic{margin:0}
+.mrow .mnm{display:grid;min-width:0;flex:1}.mrow .mnm b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.mrow .mnm small{color:var(--muted);font-size:12px}
+.mrow .spk{width:54px;height:20px;color:var(--muted);flex:none}
+.mrow .mpx{display:grid;text-align:right;flex:none}.mrow .mpx small{font-size:12px;color:var(--muted)}.up{color:var(--good)!important}.dn{color:var(--bad)!important}
+.star{background:none;border:0;padding:2px;cursor:pointer;line-height:0;opacity:.3;filter:grayscale(1);flex:none}.star .ico{width:22px;height:22px;margin:0}.star.on{opacity:1;filter:none}.star:hover{opacity:.8}
+.mkd{display:grid;gap:12px}
+.mkh{padding:12px 14px;display:grid;gap:10px}.mkhh{display:flex;align-items:center;gap:12px}.mkhh .big .ico{width:60px;height:60px}.mkhh .big .ic{margin:0}.mkt{flex:1;min-width:0}.mkt h2{margin:0;font-size:20px}.mkt p{margin:2px 0 0}
+.mchips{display:flex;flex-wrap:wrap;gap:6px}.chip.big2{font-size:15px;font-weight:700;color:var(--fg);border-color:var(--brass)}.chip.upc{color:var(--good);border-color:var(--good)}.chip.dnc{color:var(--bad);border-color:var(--bad)}
+.seg{display:grid;grid-template-columns:1fr 1fr;margin:10px 14px 0;border:1px solid var(--line);border-radius:8px;overflow:hidden}.seg button{background:var(--bar);border:0;padding:9px;font-weight:700;cursor:pointer;color:var(--muted)}.seg button.on{background:linear-gradient(180deg,#f0c260,#d9a23e);color:var(--ink)}
+.mtr .body{display:grid;gap:10px}
+.mch{background:rgba(24,32,40,.86);border:1px solid rgba(70,86,100,.75);border-radius:8px;padding:12px 14px}.mchh{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}.chart{height:130px;display:block}
+.mleg{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12.5px;color:var(--muted);margin-top:6px}.mleg i{display:inline-block;width:14px;height:3px;margin-right:5px;vertical-align:middle;border-radius:2px}
+.bkg{display:grid;grid-template-columns:1fr 1fr;gap:12px;background:rgba(24,32,40,.86);border:1px solid rgba(70,86,100,.75);border-radius:8px;padding:12px 14px}
+.bk{position:relative;display:flex;justify-content:space-between;gap:8px;padding:4px 8px;margin-top:4px;border-radius:5px;overflow:hidden;font-size:13.5px;background:var(--bar)}.bk i{position:absolute;left:0;top:0;bottom:0;opacity:.28}.bk.ask i{background:var(--life)}.bk.bid i{background:var(--good)}.bk span,.bk b{position:relative}
+@media(max-width:900px){.mk2{grid-template-columns:minmax(0,1fr)}.mlist{max-height:360px}}
+@media(max-width:520px){.bkg{grid-template-columns:1fr}.mkhh .big .ico{width:48px;height:48px}}`;
+ document.head.appendChild(css)})();
+
+/* v83: home upgrades */
+const HU=[['roof','Roof and insulation','More energy regeneration',l=>'+'+l+'% energy regen'],['kit','Kitchen and pantry','Slower hunger drain',l=>'-'+l+'% hunger drain'],['bed','Bedroom','Higher energy cap',l=>'+'+l*2+' energy cap']];
+const HU_MAX=5,HU_T=[120,240,480,720,1440],HU_BASE={studio:4,apartment:8,townhouse:14,house:24,manor:40,estate:64,penthouse:100};
+function huSync(id){const u=S.hu&&S.hu[id];if(!u||!u.job||S.t<u.job.t1)return;const sl=u.job.slot,s=HU.find(x=>x[0]===sl);u[sl]++;u.job=null;
+ try{toast(s[1]+' upgrade finished in your '+HOMES.find(h=>h.id===id).n+'.','gold');addLog(s[1]+' upgrade finished ('+HOMES.find(h=>h.id===id).n+').')}catch(e){}ui.dirty=true}
+const hlv=(id,s)=>{huSync(id);const u=S.hu&&S.hu[id];return u?u[s]:0};
+const hvb=id=>{const u=S.hu&&S.hu[id];if(!u)return 0;huSync(id);return .04*(u.roof+u.kit+u.bed)};
+function hbX(h){if(!S.hu||!S.hu[h.id])return h;return Object.assign({},h,{energy:h.energy+2*hlv(h.id,'bed'),regen:h.regen+.01*hlv(h.id,'roof'),hunger:h.hunger+.01*hlv(h.id,'kit')})}
+function huCost(h,L){const b=HU_BASE[h.id]||4;return{cash:Math.round(h.price*.002*L/100)*100,mat:[['plank',b*L],['ironi',Math.ceil(b*L/2)],['fabric',Math.ceil(b*L/2)]]}}
+function huStart(id,sl){const h=HOMES.find(x=>x.id===id);if(!h||!S.owned[id]||id==='room')return;if(!S.hu)S.hu={};const u=S.hu[id]||(S.hu[id]={roof:0,kit:0,bed:0,job:null});huSync(id);
+ if(u.job)return toast('One project at a time in this home.','bad');const lv=u[sl];if(lv>=HU_MAX)return;const c=huCost(h,lv+1);
+ if(S.money<c.cash)return toast('That costs '+fmt(c.cash)+' in cash.','bad');for(const [k,n] of c.mat){if((S.inv[k]||0)<n)return toast('You need '+n+' '+ITEMS[k].n+'. Craft it in the Workshop.','bad')}
+ pay(c.cash);c.mat.forEach(([k,n])=>takeInv(k,n));u.job={slot:sl,t1:S.t+HU_T[lv]};const s=HU.find(x=>x[0]===sl);
+ toast(s[1]+' level '+(lv+1)+' started. It takes '+gmin(HU_T[lv])+' of game time.');addLog('Started '+s[1]+' level '+(lv+1)+' in the '+h.n+'.')}
+function sellHome(id){const h=HOMES.find(x=>x.id===id),net=sellNet(h),p=Math.round(h.price*(1+hvb(id))*0.9);if(S.rent&&S.rent[id])evictTenant(id,true);delete S.owned[id];if(S.hu)delete S.hu[id];if(S.home===id)S.home='room';gain(net);toFund(Math.round(p*taxR()));S.energy=Math.min(S.energy,cap());addLog('Sold the '+h.n+' for '+fmt(net)+' after tax.');toast('Sold the '+h.n)}
+function huBlock(h){const id=h.id,u=(S.hu&&S.hu[id])||{roof:0,kit:0,bed:0,job:null};huSync(id);const tot=u.roof+u.kit+u.bed,busy=!!u.job;
+ const rows=HU.map(([k,n,d,ef])=>{const lv=u[k],c=lv<HU_MAX?huCost(h,lv+1):null,run=busy&&u.job.slot===k;
+  const mats=c?c.mat.map(([m,q])=>{const hv=S.inv[m]||0;return `<span class="ing ${hv>=q?'':'no'}" title="${ITEMS[m].n}: you have ${hv}, needs ${q}">${sw(m)}<span>${hv}<i>/${q}</i></span></span>`}).join(''):'';
+  const act=lv>=HU_MAX?'<span class="chip ok">Maxed</span>':run?`<span class="chip huT" data-id="${id}">${mm(Math.max(0,(u.job.t1-S.t)/S.speed*60))} left</span>`:`<button class="btn sm ${busy?'':'pri'}" data-act="hustart" data-id="${id}" data-s="${k}" ${busy?'disabled title="One project at a time"':''}>Upgrade ${fmt(c.cash)}</button>`;
+  return `<div class="hurow"><div class="huh"><b>${n}</b><small>${lv?ef(lv):d}. Level ${lv} of ${HU_MAX}${c?', next takes '+gmin(HU_T[lv]):''}</small><div class="pips">${[1,2,3,4,5].map(i=>`<i class="${i<=lv?'on':''}"></i>`).join('')}</div></div>${c&&!run?`<div class="rin">${mats}</div>`:''}<div class="hua">${act}</div></div>`}).join('');
+ return det('hu-'+id,'Upgrades '+tot+' of 15'+(tot?', home value +'+tot*4+'%':''),`<div class="hu">${rows}<p class="small muted" style="margin:6px 0 0">Each level adds 4% to the home's value and rent. Upgrades stay with the building. One project at a time per home.</p></div>`,false)}
+{const hc=homeCard;homeCard=function(h){const s=hc(h);if(h.id==='room'||!S.owned[h.id])return s;return s.replace(/<\/div><\/section>$/,huBlock(h)+'</div></section>')}}
+{const uc=updateCraft;updateCraft=function(){uc();if(!S.hu)return;for(const id in S.hu)huSync(id);document.querySelectorAll('.huT').forEach(e=>{const u=S.hu[e.dataset.id];if(u&&u.job)e.textContent=mm(Math.max(0,(u.job.t1-S.t)/S.speed*60))+' left'})}}
+(()=>{const css=document.createElement('style');css.textContent=`.hu{display:grid;gap:10px;margin-top:8px}.hurow{display:grid;grid-template-columns:1fr auto;gap:6px 10px;align-items:center;background:var(--bar);border:1px solid var(--line);border-radius:8px;padding:8px 10px}.hurow .huh{display:grid;gap:2px}.hurow small{color:var(--muted)}.hurow .rin{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px}.hurow .hua{text-align:right}.pips{display:flex;gap:4px;margin-top:2px}.pips i{width:16px;height:5px;border-radius:3px;background:var(--line)}.pips i.on{background:var(--brass)}`;document.head.appendChild(css)})();
 
 
 /* effects: counting cash, floating gains, flashes */
@@ -2916,33 +3145,7 @@ function bidPreview(id){const p=Math.round(parseFloat(ui.pBid)*100),n=qty(ui.qBi
  return `<div class="r"><span>Cash held for ${n} x ${fmt(p)}</span><b>${fmt(p*n)}</b></div><div class="small muted">Cheaper listings fill at once and refund the difference. The rest waits for sellers. Cancel any time to get your cash back.</div>`}
 function updatePreviews(){if(ui.tab!=='market')return;const id=ui.sel;[['#pvQuick',quickPreview],['#pvList',listPreview],['#pvBuy',buyPreview],['#pvBid',bidPreview]].forEach(([s,f])=>{const e=$(s);if(e)e.innerHTML=f(id)})}
 const qchips=(f,cur,max)=>`<div class="qchips">${[1,5,10,25,100].map(n=>`<button class="qc ${String(cur)===String(n)?'on':''}" data-act="qset" data-f="${f}" data-n="${n}">${n}</button>`).join('')}${max?`<button class="qc" data-act="qset" data-f="${f}" data-n="max">Max</button>`:''}</div>`;
-function selectItem(id){ui.sel=id;ui.mcat=ITEMS[id].cat;ui.qSell=String(S.inv[id]||1);ui.pList=(S.mk.price[id]/100).toFixed(2);ui.qBuy='1';ui.pBid=(S.mk.price[id]*0.95/100).toFixed(2);ui.qBid='1'}
-function tabMarket(){
- const id=ui.sel,x=ITEMS[id],own=S.inv[id]||0,ids=Object.keys(ITEMS).filter(i=>ITEMS[i].cat===ui.mcat);
- const rows=ids.map(i=>{const b=bids(i)[0],a=askList(i)[0];return `<tr class="pick ${i===id?'on':''}" data-act="sel" data-id="${i}"><td>${sw(i)}<button class="lnk" data-act="sel" data-id="${i}">${ITEMS[i].n}</button></td><td class="num" title="Best bid ${b?fmt(b.p):'-'}, best ask ${a?fmt(a.p):'-'}">${fmt(S.mk.price[i])}</td><td class="num">${S.inv[i]||0}</td></tr>`}).join('');
- const book=(l,t)=>`<div><div class="lbl">${t}</div>${l.slice(0,3).map(o=>`<div class="row"><span>${o.q} units</span><b>${fmt(o.p)}</b></div>`).join('')||'<div class="small muted">None</div>'}</div>`;
- const lst=S.mk.listings.map(l=>`<tr><td>${sw(l.item)}${ITEMS[l.item].n}</td><td class="num">${l.qty-l.sold} of ${l.qty}</td><td class="num">${fmt(l.price)}</td><td class="num">${fmt(S.mk.price[l.item])}</td><td class="num"><button class="btn sm" data-act="cancel" data-id="${l.id}">Cancel</button></td></tr>`).join('');
- const ord=S.mk.orders.map(o=>`<tr><td>${sw(o.item)}${ITEMS[o.item].n}</td><td class="num">${o.qty-o.got} of ${o.qty}</td><td class="num">${fmt(o.price)}</td><td class="num">${fmt(S.mk.price[o.item])}</td><td class="num"><button class="btn sm" data-act="cancelorder" data-id="${o.id}">Cancel</button></td></tr>`).join('');
- const tbl=(r,t)=>r?`<div class="tblwrap"><table class="tbl"><thead><tr><th>Item</th><th class="num">Left</th><th class="num">Price</th><th class="num">Market</th><th></th></tr></thead><tbody>${r}</tbody></table></div>`:`<div class="body"><p class="muted">${t}</p></div>`;
- return pageHead('Market','Prices follow supply and demand. Selling a lot pushes a price down, buying pushes it up, and the market slowly settles. Pick a section, pick an item, then sell on the left or buy on the right. Sellers pay '+taxPct()+' tax on every sale.')+marketTop()+fundPanel()+
- `<div class="tabs">${MCATS.map(([c,l])=>`<button class="btn ${ui.mcat===c?'on':''}" data-act="mcat" data-cat="${c}">${l}</button>`).join('')}</div>
- <div class="mk"><section class="panel"><h2>Price board</h2><div class="tblwrap"><table class="tbl compact"><thead><tr><th>Item</th><th class="num">Price</th><th class="num">Own</th></tr></thead><tbody>${rows}</tbody></table></div></section>
-  <div class="mkr"><div class="itembar"><span class="ibn">${sw(id)}${x.n}</span><span class="chip">You hold ${own}</span><span class="chip">Market ${fmt(S.mk.price[id])}</span><span class="chip" title="Units on the market from other sellers">Listed ${listedQty(id)}</span></div>${histPanel(id)}
-   <div class="trade mini">
-   <section class="panel sell"><h2><span>Sell</span><span class="chip">${taxPct()} tax</span></h2><div class="body">
-    <div class="qrow"><label for="qSell" class="lbl">Qty</label><input id="qSell" type="number" min="1" inputmode="numeric" value="${ui.qSell}">${qchips('qSell',ui.qSell,true)}</div>
-    <div class="pv" id="pvQuick">${quickPreview(id)}</div><div class="btns"><button class="btn pri" data-act="qsell">Quick sell</button><button class="btn sm" data-act="sellall">All</button></div>
-    ${det('mk-list','List at your own price',`<div class="dbody"><div class="qrow"><label for="pList" class="lbl">Price each ($)</label><input id="pList" type="number" min="0.01" step="0.01" inputmode="decimal" value="${ui.pList}"></div><div class="pv" id="pvList">${listPreview(id)}</div><div class="btns"><button class="btn" data-act="list">List on market</button></div></div>`,false)}</div></section>
-   <section class="panel buy"><h2><span>Buy</span><span class="chip">${fmt(S.money)} cash</span></h2><div class="body">
-    <div class="qrow"><label for="qBuy" class="lbl">Qty</label><input id="qBuy" type="number" min="1" inputmode="numeric" value="${ui.qBuy}">${qchips('qBuy',ui.qBuy,true)}</div>
-    <div class="pv" id="pvBuy">${buyPreview(id)}</div><div class="btns"><button class="btn pri" data-act="buy">Buy now</button></div>
-    ${det('mk-bid','Place a buy order',`<div class="dbody"><div class="qrow"><label for="qBid" class="lbl">Qty</label><input id="qBid" type="number" min="1" inputmode="numeric" value="${ui.qBid}"><label for="pBid" class="lbl">Price ($)</label><input id="pBid" type="number" min="0.01" step="0.01" inputmode="decimal" value="${ui.pBid}"></div>${qchips('qBid',ui.qBid,false)}<div class="pv" id="pvBid">${bidPreview(id)}</div><div class="btns"><button class="btn" data-act="bid">Place buy order</button></div></div>`,false)}</div></section></div>
-   <section class="panel info"><h2><span>About ${x.n}</span></h2><div class="body">
-   <p class="small">${x.desc} <span class="muted">${effectLine(id)||'No direct use. A trade good.'}</span></p>
-   <div class="grid3">${book(bids(id),'Buy orders')}${book(askList(id),'Sell listings')}<div><div class="lbl">Prices</div><div class="row"><span>Market</span><b>${fmt(S.mk.price[id])}</b></div><div class="row"><span>Quick sell floor</span><b>${fmt(fallback(id))}</b></div></div></div>${stockStat(id)}</div></section></div></div>
- <div class="grid2"><section class="panel"><h2>Your listings</h2>${tbl(lst,'No active listings. Listed items sell over time, and cheaper listings sell faster.')}</section>
- <section class="panel"><h2>Your buy orders</h2>${tbl(ord,'No buy orders. Place one and sellers will fill it over time if your price is fair.')}</section></div>`}
-
+function selectItem(id){ui.sel=id;if(ui.mcat!=='all'&&ui.mcat!=='fav')ui.mcat=ITEMS[id].cat;ui.mside=(S.inv[id]||0)>0?'sell':'buy';ui.qSell=String(S.inv[id]||1);ui.pList=(S.mk.price[id]/100).toFixed(2);ui.qBuy='1';ui.pBid=(S.mk.price[id]*0.95/100).toFixed(2);ui.qBid='1'}
 /* loadout, brawl, gym */
 
 /* education and workshop */
@@ -2955,6 +3158,7 @@ function courseCard(c){
   return `<li class="${isDone?'done':isCur?'cur':isNext?'next':''}"><i class="ck">${isDone?'&#10003;':i+1}</i><div><b>${md[0]}</b><small>${modTxt(c,i)}${c.per?' &middot; '+c.sum(c.per):''}</small></div>${right}</li>`}).join('');
  const bonus=c.key==='none'?c.sum(0):c.sum(c.per*m);
  const inThis=cu&&cu.id===c.id,nm=c.mods[m],nextRow=done?'':inThis?'<div class="nextm"><div><b>Studying: '+c.mods[cu.mod][0]+'</b><small>Finishes soon. You can keep playing.</small></div><span class="chip cdEdu">In progress</span></div>':locked?'':`<div class="nextm"><div><b>Next: ${nm[0]}</b><small>${modTxt(c,m)}${c.per?' &middot; '+c.sum(c.per):''}</small></div><button class="btn sm ${busy?'':'pri'}" data-act="course" data-id="${c.id}">Enrol ${fmt(nm[2])}</button></div>`;
+ if(locked&&!m)return `<section class="panel course locked"><h2><span>${c.n}</span><span class="chip warn">Needs ${COURSES.find(x=>x.id===c.req).n}</span></h2><div class="body"><p class="muted small" style="margin:0">${c.d} ${c.key==='none'?'':'Final bonus: '+c.sum(c.per*n)+'.'}</p></div></section>`;
  return `<section class="panel course ${done?'fin':''} ${locked?'locked':''}"><h2><span>${c.n}</span><span class="chip ${done?'ok':''}">${done?'Complete':m+' / '+n+' modules'}</span></h2><div class="body"><p class="muted">${c.d}${locked?' <b>Needs '+COURSES.find(x=>x.id===c.req).n+' first.</b>':''}</p>
  <div class="track"><i class="f xp" style="width:${pct}%"></i></div>
  ${nextRow}<div class="kvline"><span>${c.key==='none'?'Reward':'Bonus now'}</span><b>${c.key==='none'?(done?'Unlocked':'On completion'):(m?bonus:'None yet')}</b></div>
@@ -2965,12 +3169,12 @@ function tabEducation(){const cu=S.edu.cur,cc=cu&&COURSES.find(c=>c.id===cu.id);
  return pageHead('Education','Courses are split into modules. Pay for one module at a time, wait for it to finish (2 to 5 game hours, shorter with Intelligence), and each one adds a little to the final bonus. You can keep playing while you study, but only one lesson can run at once.')+
  `<section class="panel"><h2><span>Current lesson</span><span class="chip cdEdu"></span></h2><div class="body">${cu?`<h3>${cc.n}: ${cc.mods[cu.mod][0]}</h3><div class="muted small">Module ${cu.mod+1} of ${cc.mods.length}</div><div class="track"><i class="f xp" style="width:${100-(cu.end-S.t)/(cu.len||MOD_H*60)*100}%"></i></div>`:'<p class="muted">You are not studying anything right now. Pick a course below and enrol in its next module.</p>'}</div></section>
  <div class="grid2">${COURSES.map(courseCard).join('')}</div>`}
-function tabWorkshop(){
+function wsAdvHtml(){
  const rq=wsReq().map(([t,a,b])=>`<div><div class="row"><span>${t}</span><b>${Math.min(a,b)} / ${b}</b></div><div class="track"><i class="f ${a>=b?'en':'xp'}" style="width:${Math.min(100,a/b*100)}%"></i></div></div>`).join('');
- if(!wsOpen())return pageHead('Workshop','Turn raw materials into finished goods. This is not easy to reach.')+`<section class="panel"><h2>Locked</h2><div class="body"><p class="muted">Manufacturing needs experience and training. Meet all three goals to unlock it.</p>${rq}</div></section>`;
+ if(!wsOpen())return `<section class="panel"><h2>Locked</h2><div class="body"><p class="muted">Manufacturing needs experience and training. Meet all three goals to unlock it.</p>${rq}</div></section>`;
  const rec=RECIPES.map(r=>{const can=Object.keys(r.inp).every(k=>(S.inv[k]||0)>=r.inp[k]);const o=ITEMS[r.out];
   return `<tr><td>${sw(r.out)}${o.n}<small>${effectLine(r.out)}</small></td><td>${Object.keys(r.inp).map(k=>ITEMS[k].n+' x'+r.inp[k]+' (have '+(S.inv[k]||0)+')').join('<br>')}</td><td class="num">${r.cost}</td><td class="num">${fmt(Math.round(ITEMS[r.out].base*r.n*commR()))}</td><td class="num"><button class="btn sm ${can?'pri':''}" data-act="craft" data-id="${r.id}">Craft</button></td></tr>`}).join('');
- return pageHead('Workshop','Turn raw materials into finished goods. Each craft costs energy and a workshop commission of '+Math.round(commR()*100)+'% of the item value.')+`<section class="panel"><h2>Recipes</h2><div class="tblwrap"><table class="tbl"><thead><tr><th>Makes</th><th>Needs</th><th class="num">Energy</th><th class="num">Fee</th><th></th></tr></thead><tbody>${rec}</tbody></table></div></section>`}
+ return `<p class="muted small" style="margin:0 0 8px">Each craft costs energy and a workshop commission of ${Math.round(commR()*100)}% of the item value.</p><section class="panel"><h2>Recipes</h2><div class="tblwrap"><table class="tbl"><thead><tr><th>Makes</th><th>Needs</th><th class="num">Energy</th><th class="num">Fee</th><th></th></tr></thead><tbody>${rec}</tbody></table></div></section>`}
 
 /* housing */
 function homeCard(h){
@@ -2981,14 +3185,15 @@ function homeCard(h){
  else if(lock)b+='<span class="chip warn">Locked</span>';
  else b+=`<button class="btn pri" data-act="rent" data-id="${h.id}">Rent ${fmt(h.rent)}/day</button><button class="btn" data-act="buyhome" data-id="${h.id}">Buy ${fmt(h.price)}</button>`;
  if(own)b+=`<button class="btn dng" data-act="sellhome" data-id="${h.id}">${ck('sell:'+h.id)?'Confirm sale '+fmt(sellNet(h)):'Sell '+fmt(sellNet(h))}</button>`;
+ if(lock)return `<section class="panel locked"><h2><span>${h.n}</span><span class="chip warn">Locked</span></h2><div class="body"><p class="muted small" style="margin:0 0 6px">${h.blurb}</p><div class="small">${homeNeed(h)} You are level ${plevel(S.spent).L}.</div><div class="small muted" style="margin-top:6px">+${h.energy} energy cap, +${Math.round(h.regen*100)}% regen, -${Math.round(h.hunger*100)}% hunger. Rent ${fmt(h.rent)}/day.</div></div></section>`;
  return `<section class="panel"><h2><span>${h.n}</span><span class="chip ${lock?'warn':''}">${cur?(own?'Owned':'Renting'):own?'Owned':lock?'Locked':'Available'}</span></h2><div class="body"><p class="muted">${h.blurb}</p>${lock?`<div class="goal"><b>Locked</b><span>${homeNeed(h)} You are level ${plevel(S.spent).L}.</span></div>`:''}
  ${kv([['Energy cap','+'+h.energy],['Energy regen','+'+Math.round(h.regen*100)+'%'],['Hunger drain','-'+Math.round(h.hunger*100)+'%']])}
  <div class="small muted">${h.price?`Rent ${fmt(h.rent)}/day. Upkeep if owned ${fmt(upkeep(h))}/day.`:`Rent ${fmt(h.rent)}/day. Not for sale.`}</div><div class="btns">${b}</div></div></section>`}
 function tabHousing(){return pageHead('Housing','Better homes give more energy and faster regeneration. Each home unlocks at a player level, or after you live one full day in the home before it. Rent and upkeep are charged at midnight game time.')+
  `<div class="grid2">${HOMES.map(homeCard).join('')}</div><section class="panel"><h2>The small print</h2><div class="body"><p class="muted">If you cannot pay rent you move back to the shared room. If you cannot pay upkeep on a home you own, its bonuses pause until you pay. Homes sell for 90% of the price, minus market tax. Homes you own but do not live in can be let out in the Rentals tab.</p></div></section>`}
 
-const TABS={dealership:tabDealership,garage:tabGarage,circuit:tabCircuit,missions:tabMissions,home:()=>{const h=tabHome(),k=h.indexOf('<section');return k<0?h:h.slice(0,k)+dailyPanel()+h.slice(k)},guide:tabGuide,jobs:tabJobs,education:tabEducation,workshop:tabWorkshop,crafting:tabCrafting,city:tabCity,market:tabMarket,inventory:tabInventory,gym:tabGym,loadout:tabLoadout,brawl:tabBrawl,housing:tabHousing,rentals:tabRentals,paths:tabPaths,crime:tabCrime,jail:tabJail,ach:tabAch,charity:tabCharity,hospital:tabHospital,settings:tabSettings,library:tabLibrary,profile:tabProfile,bounties:tabBounties,leaderboard:tabLeaderboard};
-function renderMain(){const m=$('#main');m.classList.remove('enter');m.innerHTML=TABS[ui.tab]();updateCd();if(ui.gymFx&&ui.tab==='gym')gymAnim();
+const TABS={dealership:tabDealership,garage:tabGarage,circuit:tabCircuit,missions:tabMissions,home:()=>{const h=tabHome(),k=h.indexOf('<section');return k<0?h:h.slice(0,k)+dailyPanel()+h.slice(k)},guide:tabGuide,jobs:tabJobs,education:tabEducation,workshop:tabCrafting,crafting:tabCrafting,city:tabCity,market:tabMarket,inventory:tabInventory,gym:tabGym,loadout:tabLoadout,brawl:tabBrawl,housing:tabHousing,rentals:tabRentals,paths:tabPaths,crime:tabCrime,jail:tabJail,ach:tabAch,charity:tabCharity,hospital:tabHospital,settings:tabSettings,library:tabLibrary,profile:tabProfile,bounties:tabBounties,leaderboard:tabLeaderboard};
+function renderMain(){const m=$('#main');m.classList.remove('enter');m.innerHTML=TABS[ui.tab]();updateCd();if(ui.mScroll){ui.mScroll=0;if(ui.tab==='market'&&window.innerWidth<900){const e=$('#mkDetail');if(e)e.scrollIntoView({block:'start'})}}if(ui.gymFx&&ui.tab==='gym')gymAnim();
  if(ui.enter){m.classList.remove('enter');void m.offsetWidth;m.classList.add('enter');ui.enter=false}
  if(ui.popSel){try{const e=m.querySelector(ui.popSel);if(e){e.classList.remove('pop');void e.offsetWidth;e.classList.add('pop')}}catch(x){}ui.popSel=null}}
 function commit(){checkPaths();checkAch();save();renderHeader();renderNav();renderMain()}
@@ -3041,13 +3246,18 @@ function act(a,d){
   case 'gym':gymAct(+d.i);break;
   case 'course':startCourse(d.id);break;
   case 'craft':craft(d.id);break;
+  case 'hustart':huStart(d.id,d.s);break;
   case 'cstart':cStart(d.id);break;
   case 'ccollect':cCollect(d.st);break;
   case 'ccancel':cCancel(d.st);break;
   case 'cfuel':cFuel(d.id,+d.n);break;
   case 'cqset':ui.cq=String(d.n);break;
-  case 'mcat':selectItem(Object.keys(ITEMS).find(i=>ITEMS[i].cat===d.cat));break;
-  case 'sel':selectItem(d.id);break;
+  case 'mcat':ui.mcat=d.cat;break;
+  case 'sel':selectItem(d.id);ui.mScroll=1;break;
+  case 'fav':S.fav[d.id]=!S.fav[d.id];if(!S.fav[d.id])delete S.fav[d.id];break;
+  case 'mside':ui.mside=d.s;break;
+  case 'mown':ui.mown=!ui.mown;break;
+  case 'mrange':ui.mrange=d.r;break;
   case 'sellitem':selectItem(d.id);ui.tab='market';break;
   case 'qset':{let n=d.n;if(n==='max'){const p=Math.max(1,S.mk.price[ui.sel]||1);n=d.f==='qSell'?(S.inv[ui.sel]||1):Math.max(1,Math.min(Math.floor(S.money/p),store()-used()))}ui[d.f]=String(n);break}
   case 'sellall':ui.qSell=String(S.inv[ui.sel]||1);break;
@@ -3104,6 +3314,8 @@ document.addEventListener('input',e=>{const t=e.target;
  else if(t.id==='pBid'){ui.pBid=t.value;updatePreviews()}
  else if(t.id==='donAmt'){ui.donAmt=t.value}
  else if(t.id==='cq'){ui.cq=t.value}
+ else if(t.id==='mq'){ui.mq=t.value;mFilter()}
+ else if(t.id==='msort'){ui.msort=t.value;renderMain()}
  else if(t.id==='slotSel'){setSlot(t.value);commit()}
  else if(t.id==='weaponSel'){ui.weapon=t.value;renderMain()}
  else if(t.id==='speed'){S.speed=+t.value;save()}});
